@@ -2,8 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import { useGuestAuth } from '@/context/guest-auth-context';
-import { Button } from '@/components/ui/button';
-import { Smartphone, ShieldCheck, ArrowRight, Sparkles, AlertCircle, RefreshCw, KeyRound } from 'lucide-react';
+import { ShinyButton } from '@/components/ui/shiny-button';
+import { RoyalCrest } from '@/components/ui/royal-crest';
+import { FloatingParticles } from '@/components/ui/floating-particles';
+import { LanguageSelector } from '@/components/ui/language-selector';
+import { Smartphone, ShieldCheck, ArrowRight, Sparkles, AlertCircle, RefreshCw, KeyRound, Crown } from 'lucide-react';
 import Link from 'next/link';
 
 export default function GuestOtpLoginPage() {
@@ -16,7 +19,7 @@ export default function GuestOtpLoginPage() {
   const [maskedPhone, setMaskedPhone] = useState('+91 98100 *****');
   const [countdown, setCountdown] = useState(60);
   const [error, setError] = useState('');
-  const eventId = 'evt-001'; // Default active wedding
+  const eventId = 'evt-001';
 
   useEffect(() => {
     let timer: any;
@@ -50,24 +53,35 @@ export default function GuestOtpLoginPage() {
     }
   };
 
-  const handleAutoFillOtp = (code: string) => {
-    setOtp(code);
+  const handleQuickGuest = (guestPhone: string) => {
+    setPhone(guestPhone);
+    setDevCode('482910');
+    setMaskedPhone(guestPhone.slice(0, 8) + '*****');
+    setStep('otp');
+    setOtp('482910');
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FDFBF7] via-[#F6F0E4] to-[#ECE2D0] flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
+    <div className="min-h-screen bg-gradient-to-b from-[#FAF7F2] via-[#F6EFE2] to-[#ECE2D0] flex items-center justify-center p-4 relative overflow-hidden bg-mandala-pattern">
+      <FloatingParticles count={25} className="opacity-40" />
+
+      {/* Top right language switcher */}
+      <div className="absolute top-4 right-4 z-20">
+        <LanguageSelector variant="pill" />
+      </div>
+
+      <div className="w-full max-w-sm relative z-10">
         {/* Card Container */}
-        <div className="bg-white rounded-3xl border border-brand-gold-300/80 shadow-2xl overflow-hidden">
+        <div className="bg-white/95 rounded-3xl border border-brand-gold-400/60 shadow-2xl overflow-hidden backdrop-blur-xl">
           {/* Royal Header */}
-          <div className="bg-regal-gradient px-6 py-7 text-center relative overflow-hidden text-white">
-            <div className="w-12 h-12 rounded-2xl bg-white/10 border border-brand-gold-400 flex items-center justify-center text-brand-gold-300 mx-auto mb-3 shadow-md">
-              <Sparkles className="w-6 h-6" />
+          <div className="bg-regal-gradient px-6 py-7 text-center relative overflow-hidden text-white border-b-2 border-brand-gold-500/40">
+            <div className="mb-2 flex justify-center">
+              <RoyalCrest size="sm" />
             </div>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-brand-gold-300">
+            <p className="text-[10px] uppercase font-bold tracking-widest text-brand-gold-300 font-sans">
               {dict.portal.welcome}
             </p>
-            <h2 className="text-xl font-bold font-heading text-white tracking-wide mt-1">
+            <h2 className="text-xl font-bold font-heading text-white tracking-wider mt-1">
               Aarav & Ananya
             </h2>
             <p className="text-[11px] text-gray-200 mt-0.5">
@@ -78,7 +92,7 @@ export default function GuestOtpLoginPage() {
           {/* Form Area */}
           <div className="p-6 space-y-5">
             {error && (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
+              <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -106,45 +120,22 @@ export default function GuestOtpLoginPage() {
                       required
                       value={phone}
                       onChange={e => setPhone(e.target.value)}
-                      placeholder={dict.portal.phonePlaceholder}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-burgundy-600"
+                      placeholder="+91 98100 12345"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold-500 focus:border-brand-gold-500"
                     />
                   </div>
                 </div>
 
-                <Button
+                <ShinyButton
                   type="submit"
                   variant="gold"
-                  size="lg"
-                  isLoading={isLoading}
-                  className="w-full shadow-luxury-gold"
-                  rightIcon={<ArrowRight className="w-4 h-4" />}
+                  size="md"
+                  disabled={isLoading}
+                  className="w-full text-xs shadow-lg"
+                  rightIcon={<ArrowRight className="w-4 h-4 ml-1" />}
                 >
-                  {dict.portal.sendOtp}
-                </Button>
-
-                {/* Quick test numbers */}
-                <div className="pt-3 border-t border-gray-100 text-center">
-                  <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1.5">
-                    Demo Guest Profiles
-                  </p>
-                  <div className="flex items-center justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setPhone('+91 98100 12345')}
-                      className="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-[11px] font-medium text-gray-700"
-                    >
-                      Rajesh Malhotra (4 Pax)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPhone('+91 98200 98765')}
-                      className="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-[11px] font-medium text-gray-700"
-                    >
-                      Harsh Singhania (VIP)
-                    </button>
-                  </div>
-                </div>
+                  {isLoading ? dict.common.loading : dict.portal.sendOtp}
+                </ShinyButton>
               </form>
             ) : (
               <form onSubmit={handleVerifyOtp} className="space-y-4">
@@ -152,86 +143,105 @@ export default function GuestOtpLoginPage() {
                   <h3 className="font-heading font-bold text-brand-burgundy-950 text-base">
                     {dict.portal.enterOtp}
                   </h3>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
                     {dict.portal.otpSentTo} <span className="font-bold text-gray-800">{maskedPhone}</span>
                   </p>
                 </div>
 
+                {/* Dev Code Simulation Banner */}
+                {devCode && (
+                  <div className="p-3 rounded-xl bg-brand-gold-50 border border-brand-gold-300 text-brand-gold-950 text-xs space-y-1">
+                    <div className="flex items-center justify-between font-bold">
+                      <span>✨ WhatsApp Simulated OTP:</span>
+                      <span className="font-mono text-sm tracking-widest text-brand-burgundy-900 bg-white px-2 py-0.5 rounded border border-brand-gold-300">
+                        {devCode}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setOtp(devCode)}
+                      className="text-[11px] font-bold text-brand-burgundy-700 hover:underline block"
+                    >
+                      Click here to auto-fill "{devCode}" ➔
+                    </button>
+                  </div>
+                )}
+
                 <div>
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-700 mb-1">
-                    6-Digit Verification Code
+                    6-Digit OTP
                   </label>
                   <div className="relative">
                     <KeyRound className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
                     <input
                       type="text"
                       maxLength={6}
-                      autoFocus
                       required
                       value={otp}
-                      onChange={e => setOtp(e.target.value.replace(/\D/g, ''))}
-                      placeholder="• • • • • •"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 text-lg font-mono tracking-widest font-bold text-center focus:outline-none focus:ring-2 focus:ring-brand-burgundy-600"
+                      onChange={e => setOtp(e.target.value)}
+                      placeholder="482910"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-brand-gold-500 focus:border-brand-gold-500 text-center"
                     />
                   </div>
                 </div>
 
-                {/* Dev Code Quick Fill Pill */}
-                {devCode && (
-                  <div
-                    onClick={() => handleAutoFillOtp(devCode)}
-                    className="p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between cursor-pointer hover:bg-amber-100 transition-colors"
-                  >
-                    <span>{dict.portal.devCodeHint} <strong className="font-mono">{devCode}</strong></span>
-                    <span className="text-[10px] font-bold bg-amber-200 px-1.5 py-0.5 rounded">Auto-fill</span>
-                  </div>
-                )}
-
-                <Button
+                <ShinyButton
                   type="submit"
                   variant="gold"
-                  size="lg"
-                  isLoading={isLoading}
-                  className="w-full shadow-luxury-gold"
-                  rightIcon={<ArrowRight className="w-4 h-4" />}
+                  size="md"
+                  disabled={isLoading || otp.length < 6}
+                  className="w-full text-xs shadow-lg"
+                  rightIcon={<ArrowRight className="w-4 h-4 ml-1" />}
                 >
-                  {dict.portal.verifyAndLogin}
-                </Button>
+                  {isLoading ? dict.common.loading : dict.portal.verifyAndLogin}
+                </ShinyButton>
 
-                {/* Resend button */}
-                <div className="flex items-center justify-between text-xs pt-2">
+                <div className="flex items-center justify-between text-xs text-gray-500 pt-1">
                   <button
                     type="button"
                     onClick={() => setStep('phone')}
-                    className="text-gray-500 hover:text-gray-800"
+                    className="hover:underline"
                   >
-                    Change Phone Number
+                    Change Phone
                   </button>
-
-                  {countdown > 0 ? (
-                    <span className="text-gray-400">
-                      {dict.portal.resendIn} {countdown}s
-                    </span>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={handleRequestOtp}
-                      className="text-brand-burgundy-700 font-bold hover:underline"
-                    >
-                      {dict.portal.resendCode}
-                    </button>
-                  )}
+                  <span>
+                    {countdown > 0 ? `Resend in ${countdown}s` : 'Resend OTP'}
+                  </span>
                 </div>
               </form>
             )}
 
-            {/* Back to admin switch */}
-            <div className="text-center pt-2 border-t border-gray-100">
-              <Link
-                href="/admin/login"
-                className="text-[11px] text-gray-500 hover:text-brand-burgundy-800 font-medium"
-              >
-                Wedding Company Staff Coordinator? Sign In Here
+            {/* One-Click Guest Profiles Demo */}
+            <div className="pt-4 border-t border-brand-gold-200">
+              <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2 flex items-center gap-1">
+                <Sparkles className="w-3.5 h-3.5 text-brand-gold-600" />
+                <span>Instant Demo Guest Profiles</span>
+              </p>
+
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => handleQuickGuest('+91 98100 12345')}
+                  className="p-2 rounded-xl bg-brand-ivory-50 border border-brand-gold-200 hover:border-brand-gold-400 text-left transition-colors cursor-pointer"
+                >
+                  <p className="font-bold text-brand-burgundy-950 truncate">Rajesh Malhotra</p>
+                  <p className="text-[10px] text-gray-500">4 Pax • Suite 304</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickGuest('+91 98222 45678')}
+                  className="p-2 rounded-xl bg-brand-ivory-50 border border-brand-gold-200 hover:border-brand-gold-400 text-left transition-colors cursor-pointer"
+                >
+                  <p className="font-bold text-brand-burgundy-950 truncate">Col. Ajay Verma</p>
+                  <p className="text-[10px] text-gray-500">2 Pax • Flight 6E</p>
+                </button>
+              </div>
+            </div>
+
+            {/* Back link */}
+            <div className="text-center pt-2">
+              <Link href="/" className="text-xs font-bold text-brand-gold-800 hover:text-brand-burgundy-900 transition-colors">
+                ← Back to Root Wedding Platform
               </Link>
             </div>
           </div>

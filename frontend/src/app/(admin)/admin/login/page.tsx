@@ -2,8 +2,11 @@
 
 import React, { useState } from 'react';
 import { useAdminAuth } from '@/context/admin-auth-context';
-import { Button } from '@/components/ui/button';
-import { ShieldCheck, Mail, Lock, Sparkles, ArrowRight, AlertCircle } from 'lucide-react';
+import { ShinyButton } from '@/components/ui/shiny-button';
+import { RoyalCrest } from '@/components/ui/royal-crest';
+import { FloatingParticles } from '@/components/ui/floating-particles';
+import { LanguageSelector } from '@/components/ui/language-selector';
+import { ShieldCheck, Mail, Lock, Sparkles, ArrowRight, AlertCircle, Crown } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminLoginPage() {
@@ -28,28 +31,34 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FDFBF7] via-[#F4EFE6] to-[#E9DFCE] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-gradient-to-br from-[#FAF7F2] via-[#F4EFE6] to-[#E9DFCE] flex items-center justify-center p-4 relative overflow-hidden bg-mandala-pattern">
+      <FloatingParticles count={25} className="opacity-40" />
+
+      {/* Top right language switcher */}
+      <div className="absolute top-4 right-4 z-20">
+        <LanguageSelector variant="pill" />
+      </div>
+
+      <div className="w-full max-w-md relative z-10">
         {/* Card */}
-        <div className="bg-white rounded-3xl border border-brand-gold-300/80 shadow-2xl overflow-hidden">
+        <div className="bg-white/95 rounded-3xl border border-brand-gold-400/60 shadow-2xl overflow-hidden backdrop-blur-xl">
           {/* Header Banner */}
-          <div className="bg-regal-gradient px-8 py-8 text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-brand-gold-500/10 rounded-full blur-2xl" />
-            <div className="w-12 h-12 rounded-2xl bg-white/10 border border-brand-gold-400/50 flex items-center justify-center text-brand-gold-300 mx-auto mb-3 shadow-md">
-              <ShieldCheck className="w-6 h-6" />
+          <div className="bg-regal-gradient px-8 py-8 text-center relative overflow-hidden border-b-2 border-brand-gold-500/40">
+            <div className="mb-3 flex justify-center">
+              <RoyalCrest size="md" />
             </div>
-            <h2 className="text-2xl font-black font-heading text-white tracking-wide">
+            <h2 className="text-2xl font-black font-heading text-white tracking-wider">
               SHADDI VIVAH
             </h2>
-            <p className="text-xs uppercase tracking-widest text-brand-gold-300 font-semibold mt-1">
-              Internal Ops & Staff Portal
+            <p className="text-xs uppercase tracking-widest text-brand-gold-300 font-extrabold mt-1">
+              Internal Ops & Staff Command
             </p>
           </div>
 
           {/* Form Content */}
           <div className="p-8 space-y-6">
             {error && (
-              <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
+              <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -57,7 +66,7 @@ export default function AdminLoginPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-1.5">
                   Staff Email Address
                 </label>
                 <div className="relative">
@@ -68,13 +77,13 @@ export default function AdminLoginPage() {
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder="coordinator@shaddivivah.com"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-burgundy-600 focus:border-brand-burgundy-600"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-burgundy-600 focus:border-brand-burgundy-600 font-sans"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-1.5">
                   Password
                 </label>
                 <div className="relative">
@@ -90,51 +99,50 @@ export default function AdminLoginPage() {
                 </div>
               </div>
 
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                isLoading={isLoading}
-                className="w-full mt-2"
-                rightIcon={<ArrowRight className="w-4 h-4" />}
-              >
-                Sign In to Dashboard
-              </Button>
+              <div className="pt-2">
+                <ShinyButton
+                  type="submit"
+                  variant="burgundy"
+                  size="lg"
+                  disabled={isLoading}
+                  className="w-full text-sm font-bold shadow-xl"
+                  rightIcon={<ArrowRight className="w-4 h-4 ml-1" />}
+                >
+                  {isLoading ? 'Authenticating...' : 'Enter Operations Command'}
+                </ShinyButton>
+              </div>
             </form>
 
-            {/* Quick Demo Fill Buttons */}
-            <div className="pt-4 border-t border-gray-100">
-              <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider text-center mb-2.5">
-                Quick Demo Role Sign In
-              </p>
-              <div className="grid grid-cols-2 gap-2">
+            {/* Quick Fill Credentials */}
+            <div className="pt-4 border-t border-brand-gold-200/80">
+              <div className="flex items-center gap-1.5 mb-2.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5 text-brand-gold-600" />
+                <span>One-Click Demo Roles</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs">
                 <button
                   type="button"
                   onClick={() => handleQuickFill('karan.sharma@shaddivivah.com')}
-                  className="p-2 rounded-lg border border-brand-gold-300/80 bg-brand-gold-50/50 hover:bg-brand-gold-100 text-left transition-colors text-xs font-medium text-brand-burgundy-950"
+                  className="p-2.5 rounded-xl border border-brand-gold-200 bg-brand-ivory-50 hover:bg-brand-gold-50/80 hover:border-brand-gold-400 text-left transition-colors cursor-pointer"
                 >
-                  <p className="font-bold text-[11px]">Karan (Lead)</p>
-                  <p className="text-[10px] text-gray-500">Coordinator Scope</p>
+                  <p className="font-bold text-brand-burgundy-950">Lead Planner</p>
+                  <p className="text-[10px] text-gray-500 truncate">karan.sharma</p>
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleQuickFill('pooja.verma@shaddivivah.com')}
-                  className="p-2 rounded-lg border border-brand-gold-300/80 bg-brand-gold-50/50 hover:bg-brand-gold-100 text-left transition-colors text-xs font-medium text-brand-burgundy-950"
+                  onClick={() => handleQuickFill('priya.mehta@shaddivivah.com')}
+                  className="p-2.5 rounded-xl border border-brand-gold-200 bg-brand-ivory-50 hover:bg-brand-gold-50/80 hover:border-brand-gold-400 text-left transition-colors cursor-pointer"
                 >
-                  <p className="font-bold text-[11px]">Pooja (Ground)</p>
-                  <p className="text-[10px] text-gray-500">Hospitality Desk</p>
+                  <p className="font-bold text-brand-burgundy-950">Hospitality Head</p>
+                  <p className="text-[10px] text-gray-500 truncate">priya.mehta</p>
                 </button>
               </div>
             </div>
 
-            {/* Switch to guest portal link */}
+            {/* Back link */}
             <div className="text-center pt-2">
-              <Link
-                href="/portal/login"
-                className="inline-flex items-center gap-1.5 text-xs text-brand-burgundy-700 hover:text-brand-burgundy-900 font-semibold"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-brand-gold-600" />
-                <span>Switch to Guest WhatsApp OTP Portal</span>
+              <Link href="/" className="text-xs font-bold text-brand-gold-800 hover:text-brand-burgundy-900 transition-colors">
+                ← Back to Root Wedding Platform
               </Link>
             </div>
           </div>
