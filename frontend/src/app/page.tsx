@@ -723,30 +723,41 @@ export default function RootLandingPage() {
 
         {/* Hard Privacy Isolation Section */}
         <section id="security" className="px-6 py-16 max-w-6xl mx-auto">
-          <SpotlightCard className="p-8 rounded-3xl border border-brand-gold-300/80 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white/90">
-            <div className="md:col-span-8 space-y-3">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-4 py-1.5 rounded-full border border-emerald-200 shadow-xs">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>{landing.security.badge}</span>
+          <SpotlightCard className="p-8 sm:p-10 rounded-3xl border border-brand-gold-300/80 shadow-2xl bg-white/95 backdrop-blur-xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+              <div className="lg:col-span-8 space-y-3">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-4 py-1.5 rounded-full border border-emerald-200 shadow-xs">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  <span>{landing.security.badge}</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black font-heading text-brand-burgundy-950 leading-tight">
+                  {landing.security.title}
+                </h3>
+                <p className="text-sm text-gray-700 leading-relaxed font-normal max-w-2xl">
+                  {landing.security.desc}
+                </p>
               </div>
-              <h3 className="text-2xl md:text-3xl font-black font-heading text-brand-burgundy-950">
-                {landing.security.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
-                {landing.security.desc}
-              </p>
-            </div>
 
-            <div className="md:col-span-4 p-5 rounded-2xl bg-brand-ivory-100 border border-brand-gold-300 text-xs space-y-2.5 shadow-sm">
-              <div className="flex items-center gap-2 font-bold text-brand-burgundy-900">
-                <Lock className="w-4 h-4 text-brand-burgundy-700" />
-                <span>Hard Isolation Invariants</span>
+              <div className="lg:col-span-4 p-6 rounded-2xl bg-brand-ivory-50 border border-brand-gold-300 text-xs space-y-3 shadow-sm">
+                <div className="flex items-center gap-2 font-bold text-brand-burgundy-900 text-sm">
+                  <Lock className="w-4 h-4 text-brand-burgundy-700" />
+                  <span>Hard Isolation Invariants</span>
+                </div>
+                <ul className="space-y-2 text-gray-700 text-xs font-medium">
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span>Zero vendor endpoints or data in guest scope</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span>Isolated JWT token session claims</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span>Strict 30s ephemeral WhatsApp OTP credentials</span>
+                  </li>
+                </ul>
               </div>
-              <ul className="space-y-1.5 text-gray-700">
-                <li>• No vendor queries in guest router</li>
-                <li>• Separate guest JWT session scopes</li>
-                <li>• Ephemeral 30s WhatsApp OTPs</li>
-              </ul>
             </div>
           </SpotlightCard>
         </section>

@@ -42,13 +42,13 @@ export function SpotlightCard({
     >
       {/* Dynamic Radial Spotlight Glow */}
       <div
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-0"
         style={{
           opacity,
           background: `radial-gradient(400px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 70%)`,
         }}
       />
-      <div className="relative z-10">{children}</div>
+      {children}
     </div>
   );
 }
