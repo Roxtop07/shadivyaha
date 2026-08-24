@@ -32,6 +32,7 @@ import {
   Flame,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { LanguageSelector } from '@/components/ui/language-selector';
 import { clsx } from 'clsx';
 
 export default function RootLandingPage() {
@@ -93,8 +94,10 @@ export default function RootLandingPage() {
             <a href="#security" className="hover:text-brand-burgundy-800 transition-colors">Privacy Isolation</a>
           </nav>
 
-          {/* Action CTAs */}
-          <div className="flex items-center gap-3">
+          {/* Action CTAs & Language Selector */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <LanguageSelector variant="button" />
+
             <Link href="/admin/login">
               <Button variant="outline" size="sm" className="hidden sm:inline-flex border-brand-burgundy-300 text-brand-burgundy-900">
                 Staff Login

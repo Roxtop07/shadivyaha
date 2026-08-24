@@ -28,12 +28,15 @@ import {
 } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
+import { LanguageSelector } from '@/components/ui/language-selector';
+import { useI18n } from '@/context/i18n-context';
 import { clsx } from 'clsx';
 
 function AdminLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, logout } = useAdminAuth();
+  const { dict } = useI18n();
   const { events, activeEvent, activeEventId, setActiveEventId } = useEvent();
   const [isSwitcherOpen, setIsSwitcherOpen] = useState(false);
   const [eventSearch, setEventSearch] = useState('');
@@ -46,29 +49,29 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     {
-      label: 'Guest Master',
+      label: dict.admin.nav.guests,
       href: '/admin/guests',
       icon: <Users className="w-4 h-4" />,
       badge: 'Master',
     },
     {
-      label: 'RSVP Dashboard',
+      label: dict.admin.nav.rsvp,
       href: '/admin/rsvp',
       icon: <CalendarCheck className="w-4 h-4" />,
     },
     {
-      label: 'Travel Ops Board',
+      label: dict.admin.nav.travel,
       href: '/admin/travel',
       icon: <Car className="w-4 h-4" />,
       badge: 'Live SOP',
     },
     {
-      label: 'Room Allocation',
+      label: dict.admin.nav.rooms,
       href: '/admin/rooms',
       icon: <Hotel className="w-4 h-4" />,
     },
     {
-      label: 'Notification Log',
+      label: dict.admin.nav.notifications,
       href: '/admin/notifications',
       icon: <MessageSquare className="w-4 h-4" />,
     },
@@ -127,8 +130,10 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
               </button>
             </div>
 
-            {/* Right: Staff User Profile & Actions */}
-            <div className="flex items-center gap-3">
+            {/* Right: Language Selector & Staff User Profile */}
+            <div className="flex items-center gap-2 sm:gap-3">
+              <LanguageSelector variant="pill" />
+
               <div className="hidden md:flex items-center gap-2.5 px-3 py-1 rounded-lg bg-white/10 border border-white/10">
                 <div className="w-7 h-7 rounded-full bg-brand-gold-500 text-brand-burgundy-950 font-bold text-xs flex items-center justify-center font-heading">
                   {user?.label ? user.label[0] : 'K'}

@@ -15,6 +15,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import { clsx } from 'clsx';
+import { LanguageSelector } from '@/components/ui/language-selector';
 
 function GuestPortalLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -74,14 +75,8 @@ function GuestPortalLayoutContent({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Language Switcher */}
-            <button
-              onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-brand-gold-400/40 text-[11px] font-bold text-brand-gold-200 transition-colors"
-            >
-              <Globe className="w-3 h-3" />
-              <span>{language === 'en' ? 'हिंदी' : 'English'}</span>
-            </button>
+            {/* Multilingual Selector for 10 Indian Languages */}
+            <LanguageSelector variant="pill" />
 
             {/* Logout */}
             <button
