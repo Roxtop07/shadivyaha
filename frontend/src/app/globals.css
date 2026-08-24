@@ -48,25 +48,25 @@
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(235, 210, 146, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(235, 210, 146, 0.45);
 }
 
 .glass-panel-dark {
-  background: rgba(23, 26, 33, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(203, 160, 52, 0.2);
+  background: rgba(30, 7, 14, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(203, 160, 52, 0.25);
 }
 
 .gold-border-glow {
-  border: 1px solid rgba(203, 160, 52, 0.4);
-  box-shadow: 0 0 15px rgba(203, 160, 52, 0.12);
+  border: 1px solid rgba(203, 160, 52, 0.45);
+  box-shadow: 0 0 25px rgba(203, 160, 52, 0.18);
 }
 
-/* Subtle Shimmer Animation */
+/* Shimmer & Sheen Animations */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -78,7 +78,39 @@
   animation: shimmer 2.5s infinite;
 }
 
-/* Custom Scrollbars */
+@keyframes gold-shine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-gold-shine {
+  background: linear-gradient(90deg, #CBA034 0%, #F5E6A3 25%, #DEB95D 50%, #FDF3C7 75%, #84641A 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gold-shine 5s ease infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+/* Custom Luxury Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -98,8 +130,6 @@ button, a, input, select, textarea {
   touch-action: manipulation;
 }
 
-@supports (padding: env(safe-area-inset-bottom)) {
-  .pb-safe {
-    padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
-  }
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 1rem);
 }

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ShieldCheck,
   Smartphone,
@@ -30,8 +31,13 @@ import {
   MapPin,
   Clock,
   Flame,
+  Check,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ShinyButton } from '@/components/ui/shiny-button';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
+import { FloatingParticles } from '@/components/ui/floating-particles';
+import { WeddingCountdown } from '@/components/ui/wedding-countdown';
 import { LanguageSelector } from '@/components/ui/language-selector';
 import { useI18n } from '@/context/i18n-context';
 import { clsx } from 'clsx';
@@ -139,33 +145,39 @@ export default function RootLandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FDFBF7] via-[#F9F5EC] to-[#EFE7D8] text-[#1E252B] flex flex-col justify-between selection:bg-brand-burgundy-100 selection:text-brand-burgundy-900">
-      {/* Top Banner Announcement */}
-      <div className="bg-regal-gradient text-brand-gold-200 text-xs py-2 px-4 text-center font-medium border-b border-brand-gold-500/30 flex items-center justify-center gap-2">
-        <span className="inline-flex items-center gap-1 bg-brand-gold-500/20 text-brand-gold-300 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border border-brand-gold-400/40">
+    <div className="min-h-screen bg-gradient-to-b from-[#FDFBF7] via-[#FAF6EE] to-[#EFE7D8] text-[#1E252B] flex flex-col justify-between selection:bg-brand-burgundy-100 selection:text-brand-burgundy-900 relative overflow-hidden">
+      {/* Floating Canvas Golden Dust & Sparkles */}
+      <FloatingParticles count={30} className="opacity-40" />
+
+      {/* Top Banner Announcement with Ambient Shimmer */}
+      <div className="bg-regal-gradient text-brand-gold-200 text-xs py-2.5 px-4 text-center font-medium border-b border-brand-gold-500/30 flex items-center justify-center gap-2 relative z-20 shadow-xs">
+        <span className="inline-flex items-center gap-1 bg-brand-gold-500/20 text-brand-gold-300 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border border-brand-gold-400/40 animate-pulse">
           ✨ Live Platform
         </span>
-        <span>{landing.announcement}</span>
+        <span className="font-sans font-semibold">{landing.announcement}</span>
         <span className="hidden sm:inline text-brand-gold-400/60">•</span>
         <Link href="/admin/guests" className="hidden sm:inline underline font-semibold hover:text-white transition-colors">
           {landing.openCommand}
         </Link>
       </div>
 
-      {/* Navigation Header */}
-      <header className="px-6 py-4 border-b border-brand-gold-300/40 bg-white/80 backdrop-blur-md sticky top-0 z-30 shadow-xs">
+      {/* Navigation Header with Frosted Glassmorphism */}
+      <header className="px-6 py-4 border-b border-brand-gold-300/40 bg-white/80 backdrop-blur-xl sticky top-0 z-40 shadow-xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Brand Logo */}
+          {/* Brand Logo with 3D Tilt Hover */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 rounded-2xl bg-regal-gradient flex items-center justify-center text-brand-gold-300 font-serif font-black text-2xl shadow-md border border-brand-gold-500/40 group-hover:scale-105 transition-transform">
+            <motion.div
+              whileHover={{ rotate: 5, scale: 1.05 }}
+              className="w-11 h-11 rounded-2xl bg-regal-gradient flex items-center justify-center text-brand-gold-300 font-serif font-black text-2xl shadow-md border border-brand-gold-500/40 group-hover:border-brand-gold-400 transition-all"
+            >
               SV
-            </div>
+            </motion.div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-black font-heading text-brand-burgundy-950 tracking-wide">
                   SHADDI VIVAH
                 </h1>
-                <span className="px-1.5 py-0.5 rounded bg-brand-gold-100 text-brand-gold-900 text-[10px] font-extrabold uppercase border border-brand-gold-300">
+                <span className="px-1.5 py-0.5 rounded bg-brand-gold-100 text-brand-gold-900 text-[10px] font-extrabold uppercase border border-brand-gold-300 shadow-2xs">
                   v1.0
                 </span>
               </div>
@@ -175,7 +187,7 @@ export default function RootLandingPage() {
             </div>
           </Link>
 
-          {/* Center Links */}
+          {/* Center Links with Subtle Underline Transitions */}
           <nav className="hidden lg:flex items-center gap-8 text-xs font-bold text-gray-700 tracking-wide uppercase">
             <a href="#dual-portals" className="hover:text-brand-burgundy-800 transition-colors">{landing.nav.portals}</a>
             <a href="#workflow-sop" className="hover:text-brand-burgundy-800 transition-colors">{landing.nav.sop}</a>
@@ -184,106 +196,131 @@ export default function RootLandingPage() {
           </nav>
 
           {/* Action CTAs & Language Selector */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <LanguageSelector variant="button" />
 
             <Link href="/admin/login">
-              <Button variant="outline" size="sm" className="hidden sm:inline-flex border-brand-burgundy-300 text-brand-burgundy-900">
+              <ShinyButton variant="outline" size="sm" className="hidden sm:inline-flex border-brand-burgundy-300 text-brand-burgundy-900">
                 {landing.staffLogin}
-              </Button>
+              </ShinyButton>
             </Link>
             <Link href="/portal/login">
-              <Button variant="gold" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
+              <ShinyButton variant="gold" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
                 {landing.guestLogin}
-              </Button>
+              </ShinyButton>
             </Link>
           </div>
         </div>
       </header>
 
       {/* Main Hero Section */}
-      <main className="flex-1">
-        <section className="relative px-6 pt-16 pb-20 overflow-hidden">
-          {/* Background Ambient Glow */}
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-brand-gold-200/30 rounded-full blur-3xl pointer-events-none -z-10" />
+      <main className="flex-1 relative z-10">
+        <section className="relative px-6 pt-12 pb-20 overflow-hidden">
+          {/* Radial Ambient Glows */}
+          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[550px] bg-gradient-to-tr from-brand-gold-300/30 via-brand-burgundy-300/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-glow" />
 
           <div className="max-w-6xl mx-auto text-center">
-            {/* Superbadge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold-100/90 border border-brand-gold-400 text-brand-burgundy-950 text-xs font-bold uppercase tracking-wider mb-6 shadow-2xs">
-              <Sparkles className="w-4 h-4 text-brand-gold-600 animate-pulse" />
-              <span>{landing.superbadge}</span>
+            {/* Live Wedding Countdown Ticker */}
+            <div className="mb-6 flex justify-center">
+              <WeddingCountdown />
             </div>
 
-            {/* Headline */}
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black font-heading text-brand-burgundy-950 tracking-tight leading-[1.15] max-w-4xl mx-auto">
+            {/* Superbadge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold-100/90 border border-brand-gold-400 text-brand-burgundy-950 text-xs font-bold uppercase tracking-wider mb-6 shadow-sm backdrop-blur-xs"
+            >
+              <Sparkles className="w-4 h-4 text-brand-gold-600 animate-pulse" />
+              <span>{landing.superbadge}</span>
+            </motion.div>
+
+            {/* Headline with Gold Typography Sheen */}
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-black font-heading text-brand-burgundy-950 tracking-tight leading-[1.15] max-w-4xl mx-auto"
+            >
               {landing.heroTitle}
-            </h2>
+            </motion.h2>
 
-            <p className="text-base sm:text-lg text-gray-700 mt-5 mb-8 max-w-2xl mx-auto leading-relaxed font-normal">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-base sm:text-lg text-gray-700 mt-5 mb-8 max-w-2xl mx-auto leading-relaxed font-normal"
+            >
               {landing.heroSubtitle}
-            </p>
+            </motion.p>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+            {/* Hero CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14"
+            >
               <Link href="/admin/guests" className="w-full sm:w-auto">
-                <Button
-                  variant="primary"
+                <ShinyButton
+                  variant="burgundy"
                   size="lg"
-                  className="w-full sm:w-auto px-8 shadow-luxury text-sm"
+                  className="w-full sm:w-auto px-8 shadow-xl text-sm"
                   rightIcon={<ArrowRight className="w-4 h-4 ml-2" />}
                 >
                   {landing.enterCoordinator}
-                </Button>
+                </ShinyButton>
               </Link>
 
               <Link href="/portal/home" className="w-full sm:w-auto">
-                <Button
+                <ShinyButton
                   variant="gold"
                   size="lg"
-                  className="w-full sm:w-auto px-8 shadow-luxury-gold text-sm"
+                  className="w-full sm:w-auto px-8 shadow-xl text-sm"
                   rightIcon={<Smartphone className="w-4 h-4 ml-2" />}
                 >
                   {landing.openGuest}
-                </Button>
+                </ShinyButton>
               </Link>
-            </div>
+            </motion.div>
 
-            {/* Stats Bar */}
+            {/* Stats Bar in Interactive Spotlight Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-              <div className="p-4 rounded-2xl bg-white/90 border border-brand-gold-200 shadow-xs text-center backdrop-blur-xs">
+              <SpotlightCard className="p-4 rounded-2xl text-center">
                 <div className="text-2xl lg:text-3xl font-black font-heading text-brand-burgundy-950">400+</div>
                 <div className="text-[11px] text-gray-600 font-semibold uppercase tracking-wider mt-0.5">
                   {landing.stats.guests}
                 </div>
-              </div>
-              <div className="p-4 rounded-2xl bg-white/90 border border-brand-gold-200 shadow-xs text-center backdrop-blur-xs">
+              </SpotlightCard>
+              <SpotlightCard className="p-4 rounded-2xl text-center">
                 <div className="text-2xl lg:text-3xl font-black font-heading text-emerald-800">99.4%</div>
                 <div className="text-[11px] text-gray-600 font-semibold uppercase tracking-wider mt-0.5">
                   {landing.stats.rsvpRate}
                 </div>
-              </div>
-              <div className="p-4 rounded-2xl bg-white/90 border border-brand-gold-200 shadow-xs text-center backdrop-blur-xs">
+              </SpotlightCard>
+              <SpotlightCard className="p-4 rounded-2xl text-center">
                 <div className="text-2xl lg:text-3xl font-black font-heading text-brand-gold-700">7-Step</div>
                 <div className="text-[11px] text-gray-600 font-semibold uppercase tracking-wider mt-0.5">
                   {landing.stats.sopSteps}
                 </div>
-              </div>
-              <div className="p-4 rounded-2xl bg-white/90 border border-brand-gold-200 shadow-xs text-center backdrop-blur-xs">
+              </SpotlightCard>
+              <SpotlightCard className="p-4 rounded-2xl text-center">
                 <div className="text-2xl lg:text-3xl font-black font-heading text-brand-burgundy-900">&lt; 30s</div>
                 <div className="text-[11px] text-gray-600 font-semibold uppercase tracking-wider mt-0.5">
                   {landing.stats.otpSpeed}
                 </div>
-              </div>
+              </SpotlightCard>
             </div>
           </div>
         </section>
 
         {/* Dual Portals Deep Dive Section */}
-        <section id="dual-portals" className="px-6 py-16 bg-white/60 border-y border-brand-gold-200/80">
+        <section id="dual-portals" className="px-6 py-16 bg-white/70 border-y border-brand-gold-200/80 backdrop-blur-md">
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-10">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-gold-800 bg-brand-gold-100 px-3 py-1 rounded-full mb-3">
-                <Layers className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-gold-800 bg-brand-gold-100 px-3.5 py-1.5 rounded-full mb-3 shadow-2xs border border-brand-gold-300">
+                <Layers className="w-3.5 h-3.5 text-brand-gold-700" />
                 <span>{landing.architecture.badge}</span>
               </div>
               <h3 className="text-3xl md:text-4xl font-black font-heading text-brand-burgundy-950">
@@ -294,14 +331,14 @@ export default function RootLandingPage() {
               </p>
             </div>
 
-            {/* Portal Switcher Tabs */}
+            {/* Animated Tab Switcher */}
             <div className="flex justify-center mb-8">
               <div className="p-1.5 rounded-2xl bg-brand-ivory-100 border border-brand-gold-300/80 flex items-center gap-2 shadow-inner">
                 <button
                   type="button"
                   onClick={() => setActiveTab('admin')}
                   className={clsx(
-                    'flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer',
+                    'flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer select-none',
                     activeTab === 'admin'
                       ? 'bg-regal-gradient text-white shadow-md'
                       : 'text-gray-700 hover:text-brand-burgundy-900'
@@ -314,7 +351,7 @@ export default function RootLandingPage() {
                   type="button"
                   onClick={() => setActiveTab('portal')}
                   className={clsx(
-                    'flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer',
+                    'flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer select-none',
                     activeTab === 'portal'
                       ? 'bg-regal-gradient text-white shadow-md'
                       : 'text-gray-700 hover:text-brand-burgundy-900'
@@ -328,9 +365,14 @@ export default function RootLandingPage() {
 
             {/* Tab 1: Admin Command */}
             {activeTab === 'admin' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-in fade-in duration-300">
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              >
                 <div className="lg:col-span-5 space-y-4">
-                  <div className="p-5 rounded-2xl bg-white border border-brand-gold-200 shadow-sm space-y-2">
+                  <SpotlightCard className="p-5 space-y-2">
                     <div className="flex items-center gap-2.5 text-brand-burgundy-900 font-bold font-heading text-base">
                       <Users className="w-5 h-5 text-brand-burgundy-700" />
                       <h4>{landing.architecture.guestMasterTitle}</h4>
@@ -341,9 +383,9 @@ export default function RootLandingPage() {
                     <Link href="/admin/guests" className="inline-flex items-center gap-1 text-xs font-bold text-brand-burgundy-700 hover:underline pt-1">
                       {landing.architecture.openGuestMaster}
                     </Link>
-                  </div>
+                  </SpotlightCard>
 
-                  <div className="p-5 rounded-2xl bg-white border border-brand-gold-200 shadow-sm space-y-2">
+                  <SpotlightCard className="p-5 space-y-2">
                     <div className="flex items-center gap-2.5 text-brand-burgundy-900 font-bold font-heading text-base">
                       <Car className="w-5 h-5 text-brand-burgundy-700" />
                       <h4>{landing.architecture.travelBoardTitle}</h4>
@@ -354,9 +396,9 @@ export default function RootLandingPage() {
                     <Link href="/admin/travel" className="inline-flex items-center gap-1 text-xs font-bold text-brand-burgundy-700 hover:underline pt-1">
                       {landing.architecture.openTravelBoard}
                     </Link>
-                  </div>
+                  </SpotlightCard>
 
-                  <div className="p-5 rounded-2xl bg-white border border-brand-gold-200 shadow-sm space-y-2">
+                  <SpotlightCard className="p-5 space-y-2">
                     <div className="flex items-center gap-2.5 text-brand-burgundy-900 font-bold font-heading text-base">
                       <Hotel className="w-5 h-5 text-brand-burgundy-700" />
                       <h4>{landing.architecture.roomAllocTitle}</h4>
@@ -367,7 +409,7 @@ export default function RootLandingPage() {
                     <Link href="/admin/rooms" className="inline-flex items-center gap-1 text-xs font-bold text-brand-burgundy-700 hover:underline pt-1">
                       {landing.architecture.openRooms}
                     </Link>
-                  </div>
+                  </SpotlightCard>
                 </div>
 
                 <div className="lg:col-span-7 bg-brand-burgundy-950 p-6 rounded-3xl border-2 border-brand-gold-400/40 text-white shadow-2xl space-y-4">
@@ -378,7 +420,7 @@ export default function RootLandingPage() {
                       <span className="w-3 h-3 rounded-full bg-emerald-500" />
                       <span className="text-xs font-mono text-gray-300 ml-2">shaddivivah.app/admin/guests</span>
                     </div>
-                    <span className="text-[10px] uppercase font-bold text-brand-gold-300 bg-brand-gold-500/20 px-2 py-0.5 rounded border border-brand-gold-400/40">
+                    <span className="text-[10px] uppercase font-bold text-brand-gold-300 bg-brand-gold-500/20 px-2.5 py-0.5 rounded border border-brand-gold-400/40">
                       Live Operations
                     </span>
                   </div>
@@ -390,7 +432,7 @@ export default function RootLandingPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <div className="p-2.5 rounded-lg bg-white/10 flex items-center justify-between text-xs">
+                      <div className="p-3 rounded-xl bg-white/10 flex items-center justify-between text-xs hover:bg-white/15 transition-colors">
                         <div>
                           <span className="font-bold text-white block">Col. Ajay & Neena Verma</span>
                           <span className="text-[11px] text-brand-gold-300">Flight 6E-2134 (11:30 AM) • VIP</span>
@@ -405,7 +447,7 @@ export default function RootLandingPage() {
                         </div>
                       </div>
 
-                      <div className="p-2.5 rounded-lg bg-white/10 flex items-center justify-between text-xs">
+                      <div className="p-3 rounded-xl bg-white/10 flex items-center justify-between text-xs hover:bg-white/15 transition-colors">
                         <div>
                           <span className="font-bold text-white block">Rajesh & Sunita Malhotra</span>
                           <span className="text-[11px] text-brand-gold-300">Train Shatabdi (02:00 PM) • 4 Pax</span>
@@ -425,20 +467,25 @@ export default function RootLandingPage() {
                   <div className="flex items-center justify-between pt-2">
                     <span className="text-xs text-gray-400">7-Step Checklist: 100% SOP Compliant</span>
                     <Link href="/admin/guests">
-                      <Button variant="gold" size="sm">
+                      <ShinyButton variant="gold" size="sm">
                         {landing.architecture.launchAdminSuite}
-                      </Button>
+                      </ShinyButton>
                     </Link>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {/* Tab 2: Guest Portal */}
             {activeTab === 'portal' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-in fade-in duration-300">
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              >
                 <div className="lg:col-span-5 space-y-4">
-                  <div className="p-5 rounded-2xl bg-white border border-brand-gold-200 shadow-sm space-y-2">
+                  <SpotlightCard className="p-5 space-y-2">
                     <div className="flex items-center gap-2.5 text-brand-burgundy-900 font-bold font-heading text-base">
                       <Zap className="w-5 h-5 text-brand-gold-600" />
                       <h4>30-Second WhatsApp OTP Login</h4>
@@ -449,9 +496,9 @@ export default function RootLandingPage() {
                     <Link href="/portal/login" className="inline-flex items-center gap-1 text-xs font-bold text-brand-gold-800 hover:underline pt-1">
                       Try Guest Login ➔
                     </Link>
-                  </div>
+                  </SpotlightCard>
 
-                  <div className="p-5 rounded-2xl bg-white border border-brand-gold-200 shadow-sm space-y-2">
+                  <SpotlightCard className="p-5 space-y-2">
                     <div className="flex items-center gap-2.5 text-brand-burgundy-900 font-bold font-heading text-base">
                       <Calendar className="w-5 h-5 text-brand-gold-600" />
                       <h4>Personalized Ritual Itinerary & Dress Codes</h4>
@@ -459,9 +506,9 @@ export default function RootLandingPage() {
                     <p className="text-xs text-gray-600 leading-relaxed">
                       Mehendi, Sangeet, Haldi, Varmala with maps, timings, calling times, and color palettes.
                     </p>
-                  </div>
+                  </SpotlightCard>
 
-                  <div className="p-5 rounded-2xl bg-white border border-brand-gold-200 shadow-sm space-y-2">
+                  <SpotlightCard className="p-5 space-y-2">
                     <div className="flex items-center gap-2.5 text-brand-burgundy-900 font-bold font-heading text-base">
                       <Key className="w-5 h-5 text-brand-gold-600" />
                       <h4>Digital Room Key & Document Upload</h4>
@@ -469,15 +516,18 @@ export default function RootLandingPage() {
                     <p className="text-xs text-gray-600 leading-relaxed">
                       Guests see their room number, hotel property, and can upload Aadhaar/Passport for zero-wait check-ins.
                     </p>
-                  </div>
+                  </SpotlightCard>
                 </div>
 
                 <div className="lg:col-span-7 flex justify-center">
                   {/* Phone Mockup Frame */}
-                  <div className="w-[320px] bg-brand-dark-950 p-4 rounded-[40px] shadow-2xl border-4 border-brand-gold-400">
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    className="w-[320px] bg-brand-dark-950 p-4 rounded-[40px] shadow-2xl border-4 border-brand-gold-400"
+                  >
                     <div className="w-24 h-4 bg-black rounded-full mx-auto mb-3" />
                     <div className="bg-[#FDFBF7] rounded-[28px] p-4 text-[#1A1D20] space-y-3">
-                      <div className="p-3 rounded-xl bg-regal-gradient text-white text-center">
+                      <div className="p-3 rounded-xl bg-regal-gradient text-white text-center shadow-md">
                         <span className="text-[10px] tracking-wider text-brand-gold-300 font-bold uppercase">
                           The Royal Jaipur Wedding
                         </span>
@@ -506,14 +556,14 @@ export default function RootLandingPage() {
                       </div>
 
                       <Link href="/portal/home" className="block text-center pt-1">
-                        <Button variant="gold" size="sm" className="w-full text-xs">
+                        <ShinyButton variant="gold" size="sm" className="w-full text-xs">
                           Test Interactive Portal ➔
-                        </Button>
+                        </ShinyButton>
                       </Link>
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
-              </div>
+              </motion.div>
             )}
           </div>
         </section>
@@ -521,7 +571,7 @@ export default function RootLandingPage() {
         {/* 7-Step Travel SOP Section */}
         <section id="workflow-sop" className="px-6 py-16 max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-burgundy-800 bg-brand-burgundy-50 px-3 py-1 rounded-full mb-3">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-burgundy-800 bg-brand-burgundy-50 px-3.5 py-1.5 rounded-full mb-3 border border-brand-burgundy-200">
               <CheckSquare className="w-3.5 h-3.5 text-brand-burgundy-600" />
               <span>{sop.badge}</span>
             </div>
@@ -535,11 +585,11 @@ export default function RootLandingPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {sopSteps.map((step) => (
-              <div
+              <SpotlightCard
                 key={step.num}
                 className={clsx(
-                  'p-5 rounded-2xl bg-white border transition-all hover:shadow-md relative',
-                  step.num === 1 ? 'border-brand-burgundy-400 bg-brand-burgundy-50/30' : 'border-brand-gold-200'
+                  'p-5 transition-all hover:scale-[1.02]',
+                  step.num === 1 ? 'border-brand-burgundy-400 bg-brand-burgundy-50/40' : 'border-brand-gold-200'
                 )}
               >
                 <div className="w-8 h-8 rounded-xl bg-brand-burgundy-900 text-brand-gold-300 font-heading font-black text-sm flex items-center justify-center mb-3 shadow-xs">
@@ -551,10 +601,10 @@ export default function RootLandingPage() {
                 <p className="text-xs text-gray-600 leading-relaxed">
                   {step.desc}
                 </p>
-              </div>
+              </SpotlightCard>
             ))}
 
-            <div className="p-5 rounded-2xl bg-regal-gradient text-white border border-brand-gold-400/40 flex flex-col justify-between shadow-luxury">
+            <div className="p-5 rounded-3xl bg-regal-gradient text-white border border-brand-gold-400/40 flex flex-col justify-between shadow-xl">
               <div>
                 <div className="w-8 h-8 rounded-xl bg-brand-gold-400/20 text-brand-gold-300 font-black text-sm flex items-center justify-center mb-3">
                   ✓
@@ -574,10 +624,10 @@ export default function RootLandingPage() {
         </section>
 
         {/* Two-Way WhatsApp Automation & Bot Section */}
-        <section id="whatsapp-automation" className="px-6 py-16 bg-gradient-to-br from-brand-burgundy-950 via-[#3B0A13] to-brand-burgundy-900 text-white">
+        <section id="whatsapp-automation" className="px-6 py-16 bg-gradient-to-br from-brand-burgundy-950 via-[#3B0A13] to-brand-burgundy-900 text-white relative overflow-hidden">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider">
                 <Bot className="w-3.5 h-3.5" />
                 <span>{landing.whatsapp.badge}</span>
               </div>
@@ -592,30 +642,30 @@ export default function RootLandingPage() {
 
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-3 text-xs text-gray-200">
-                  <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">✓</div>
+                  <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0">✓</div>
                   <span>{landing.whatsapp.feat1}</span>
                 </div>
                 <div className="flex items-center gap-3 text-xs text-gray-200">
-                  <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">✓</div>
+                  <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0">✓</div>
                   <span>{landing.whatsapp.feat2}</span>
                 </div>
                 <div className="flex items-center gap-3 text-xs text-gray-200">
-                  <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">✓</div>
+                  <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0">✓</div>
                   <span>{landing.whatsapp.feat3}</span>
                 </div>
               </div>
 
               <div className="pt-4 flex items-center gap-4">
                 <Link href="/admin/notifications">
-                  <Button variant="gold" size="md">
+                  <ShinyButton variant="gold" size="md">
                     {landing.whatsapp.openLog}
-                  </Button>
+                  </ShinyButton>
                 </Link>
               </div>
             </div>
 
             {/* Live WhatsApp Bot Mock Simulator */}
-            <div className="lg:col-span-6 p-6 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl space-y-4">
+            <div className="lg:col-span-6 p-6 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
                   <MessageSquare className="w-5 h-5 text-emerald-400" />
@@ -623,7 +673,7 @@ export default function RootLandingPage() {
                     {landing.whatsapp.simTitle}
                   </span>
                 </div>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
               </div>
 
               <div className="space-y-3 text-xs">
@@ -649,14 +699,14 @@ export default function RootLandingPage() {
                 <button
                   type="button"
                   onClick={() => setSimulatedRsvp('yes')}
-                  className="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-600/60 hover:bg-emerald-600 text-[11px] font-bold transition-colors cursor-pointer"
+                  className="flex-1 py-2 px-3 rounded-xl bg-emerald-600/60 hover:bg-emerald-600 text-xs font-bold transition-all cursor-pointer"
                 >
                   {landing.whatsapp.simYes}
                 </button>
                 <button
                   type="button"
                   onClick={() => setSimulatedRsvp('no')}
-                  className="flex-1 py-1.5 px-2.5 rounded-lg bg-rose-600/60 hover:bg-rose-600 text-[11px] font-bold transition-colors cursor-pointer"
+                  className="flex-1 py-2 px-3 rounded-xl bg-rose-600/60 hover:bg-rose-600 text-xs font-bold transition-all cursor-pointer"
                 >
                   {landing.whatsapp.simNo}
                 </button>
@@ -667,9 +717,9 @@ export default function RootLandingPage() {
 
         {/* Hard Privacy Isolation Section */}
         <section id="security" className="px-6 py-16 max-w-6xl mx-auto">
-          <div className="p-8 rounded-3xl bg-white border border-brand-gold-300/80 shadow-luxury grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <SpotlightCard className="p-8 rounded-3xl border border-brand-gold-300/80 shadow-luxury grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8 space-y-3">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>{landing.security.badge}</span>
               </div>
@@ -692,7 +742,7 @@ export default function RootLandingPage() {
                 <li>• Ephemeral 30s WhatsApp OTPs</li>
               </ul>
             </div>
-          </div>
+          </SpotlightCard>
         </section>
 
         {/* Feature Grid Directory */}
@@ -708,52 +758,64 @@ export default function RootLandingPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <Link href="/admin/guests" className="p-4 rounded-2xl bg-white border border-brand-gold-200 hover:border-brand-burgundy-600 transition-all group">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold font-heading text-brand-burgundy-950 text-sm">Guest Master Table</span>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-xs text-gray-500 mt-1">Excel import/export, column mapping, VIP tags, headcount breakdowns.</p>
+              <Link href="/admin/guests" className="group">
+                <SpotlightCard className="p-5 hover:border-brand-burgundy-600 transition-all h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold font-heading text-brand-burgundy-950 text-sm">Guest Master Table</span>
+                    <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">Excel import/export, column mapping, VIP tags, headcount breakdowns.</p>
+                </SpotlightCard>
               </Link>
 
-              <Link href="/admin/rsvp" className="p-4 rounded-2xl bg-white border border-brand-gold-200 hover:border-brand-burgundy-600 transition-all group">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold font-heading text-brand-burgundy-950 text-sm">RSVP Dashboard</span>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-xs text-gray-500 mt-1">Attendance confirmation rate, ceremony breakdown, bulk auto-remind.</p>
+              <Link href="/admin/rsvp" className="group">
+                <SpotlightCard className="p-5 hover:border-brand-burgundy-600 transition-all h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold font-heading text-brand-burgundy-950 text-sm">RSVP Dashboard</span>
+                    <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">Attendance confirmation rate, ceremony breakdown, bulk auto-remind.</p>
+                </SpotlightCard>
               </Link>
 
-              <Link href="/admin/travel" className="p-4 rounded-2xl bg-white border border-brand-gold-200 hover:border-brand-burgundy-600 transition-all group">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold font-heading text-brand-burgundy-950 text-sm">Travel Ops Board</span>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-xs text-gray-500 mt-1">7-step SOP checklist, flight & train live tracking, driver allocation.</p>
+              <Link href="/admin/travel" className="group">
+                <SpotlightCard className="p-5 hover:border-brand-burgundy-600 transition-all h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold font-heading text-brand-burgundy-950 text-sm">Travel Ops Board</span>
+                    <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">7-step SOP checklist, flight & train live tracking, driver allocation.</p>
+                </SpotlightCard>
               </Link>
 
-              <Link href="/admin/rooms" className="p-4 rounded-2xl bg-white border border-brand-gold-200 hover:border-brand-burgundy-600 transition-all group">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold font-heading text-brand-burgundy-950 text-sm">Room Allocation Matrix</span>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-xs text-gray-500 mt-1">Hotel room grid, unassigned party tracker, occupancy count.</p>
+              <Link href="/admin/rooms" className="group">
+                <SpotlightCard className="p-5 hover:border-brand-burgundy-600 transition-all h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold font-heading text-brand-burgundy-950 text-sm">Room Allocation Matrix</span>
+                    <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">Hotel room grid, unassigned party tracker, occupancy count.</p>
+                </SpotlightCard>
               </Link>
 
-              <Link href="/admin/notifications" className="p-4 rounded-2xl bg-white border border-brand-gold-200 hover:border-brand-burgundy-600 transition-all group">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold font-heading text-brand-burgundy-950 text-sm">WhatsApp Delivery Log</span>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-xs text-gray-500 mt-1">Real-time status feed, 2-way NLP bot tester, direct WhatsApp chat.</p>
+              <Link href="/admin/notifications" className="group">
+                <SpotlightCard className="p-5 hover:border-brand-burgundy-600 transition-all h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold font-heading text-brand-burgundy-950 text-sm">WhatsApp Delivery Log</span>
+                    <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-burgundy-700 group-hover:translate-x-1 transition-all" />
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">Real-time status feed, 2-way NLP bot tester, direct WhatsApp chat.</p>
+                </SpotlightCard>
               </Link>
 
-              <Link href="/portal/home" className="p-4 rounded-2xl bg-brand-gold-50/70 border border-brand-gold-300 hover:border-brand-gold-500 transition-all group">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold font-heading text-brand-burgundy-950 text-sm">Guest Mobile Portal</span>
-                  <ArrowRight className="w-4 h-4 text-brand-gold-700 group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-xs text-gray-600 mt-1">Ceremony cards, dress codes, travel arrival form, digital room key.</p>
+              <Link href="/portal/home" className="group">
+                <SpotlightCard className="p-5 hover:border-brand-gold-500 transition-all h-full bg-brand-gold-50/70 border-brand-gold-300">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold font-heading text-brand-burgundy-950 text-sm">Guest Mobile Portal</span>
+                    <ArrowRight className="w-4 h-4 text-brand-gold-700 group-hover:translate-x-1 transition-all" />
+                  </div>
+                  <p className="text-xs text-gray-600 mt-1">Ceremony cards, dress codes, travel arrival form, digital room key.</p>
+                </SpotlightCard>
               </Link>
             </div>
           </div>
@@ -761,10 +823,10 @@ export default function RootLandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="px-6 py-10 bg-brand-burgundy-950 text-white border-t border-brand-gold-500/30">
+      <footer className="px-6 py-10 bg-brand-burgundy-950 text-white border-t border-brand-gold-500/30 relative z-20">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gold-gradient text-brand-burgundy-950 flex items-center justify-center font-serif font-black text-xl">
+            <div className="w-9 h-9 rounded-xl bg-gold-gradient text-brand-burgundy-950 flex items-center justify-center font-serif font-black text-xl shadow-md">
               SV
             </div>
             <div>
