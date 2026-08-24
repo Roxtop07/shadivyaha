@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api/client';
 import { dictionaries, Language } from '@/lib/i18n/dictionaries';
+import { useI18n } from '@/context/i18n-context';
 import { GuestPortalOverview, GuestSessionResponse } from '@/lib/api/types';
 
 interface GuestAuthContextType {
@@ -25,12 +26,12 @@ const GuestAuthContext = createContext<GuestAuthContextType | undefined>(undefin
 
 export function GuestAuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const { language, setLanguage, dict } = useI18n();
   const [token, setToken] = useState<string | null>(null);
   const [guestName, setGuestName] = useState<string>('Rajesh Malhotra');
   const [eventName, setEventName] = useState<string>('The Royal Jaipur Celebration — Aarav & Ananya');
   const [eventCode, setEventCode] = useState<string>('AARAV-ANANYA-2026');
   const [guestId, setGuestId] = useState<string>('gst-001');
-  const [language, setLanguageState] = useState<Language>('en');
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -40,7 +41,6 @@ export function GuestAuthProvider({ children }: { children: React.ReactNode }) {
       const storedEventName = localStorage.getItem('sv_guest_event_name');
       const storedEventCode = localStorage.getItem('sv_guest_event_code');
       const storedGuestId = localStorage.getItem('sv_guest_id');
-      const storedLang = localStorage.getItem('sv_guest_lang') as Language;
 
       if (storedToken) {
         setToken(storedToken);
@@ -49,18 +49,12 @@ export function GuestAuthProvider({ children }: { children: React.ReactNode }) {
         if (storedEventCode) setEventCode(storedEventCode);
         if (storedGuestId) setGuestId(storedGuestId);
       }
-      if (storedLang) setLanguageState(storedLang);
     } catch (e) {
       console.warn('Guest auth storage error', e);
     } finally {
       setIsLoading(false);
     }
   }, []);
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem('sv_guest_lang', lang);
-  };
 
   const requestOtp = async (eventId: string, phone: string) => {
     const res = await api.requestGuestOtp(eventId, phone);
@@ -102,8 +96,6 @@ export function GuestAuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.removeItem('sv_guest_id');
     router.push('/portal/login');
   };
-
-  const dict = dictionaries[language] || dictionaries.en;
 
   return (
     <GuestAuthContext.Provider
