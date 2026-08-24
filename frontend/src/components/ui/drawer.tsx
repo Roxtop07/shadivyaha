@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { clsx } from 'clsx';
 import { X } from 'lucide-react';
 
@@ -23,6 +24,12 @@ export function Drawer({
   footer,
   width = 'lg',
 }: DrawerProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) onClose();
@@ -39,7 +46,7 @@ export function Drawer({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
   const widthClasses = {
     md: 'max-w-md',
@@ -47,18 +54,18 @@ export function Drawer({
     xl: 'max-w-2xl',
   };
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
+  const drawerContent = (
+    <div className="fixed inset-0 z-[99999] overflow-hidden">
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="absolute inset-0 bg-brand-dark-950/60 backdrop-blur-xs transition-opacity duration-300 animate-fadeIn"
+        className="absolute inset-0 bg-brand-burgundy-950/70 backdrop-blur-xs transition-opacity duration-300 animate-fadeIn"
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
         <div
           className={clsx(
-            'w-screen max-w-full bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out border-l border-brand-gold-300',
+            'w-screen max-w-full bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out border-l border-brand-gold-300 relative z-10',
             widthClasses[width]
           )}
         >
@@ -73,8 +80,9 @@ export function Drawer({
               )}
             </div>
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors shrink-0"
+              className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors shrink-0 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -95,4 +103,6 @@ export function Drawer({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(drawerContent, document.body) : null;
 }
