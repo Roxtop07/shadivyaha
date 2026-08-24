@@ -1,0 +1,54 @@
+[project]
+name = "shaddi-vivah-backend"
+version = "0.1.0"
+description = "Wedding planning operations platform — guest logistics, vendor booking, venue coordination"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "sqlalchemy[asyncio]==2.0.36",
+    "asyncpg==0.30.0",
+    "alembic==1.14.0",
+    "pydantic[email]==2.10.4",
+    "pydantic-settings==2.7.0",
+    "python-dotenv==1.0.1",
+    "PyJWT[crypto]>=2.10.1",
+    "bcrypt==4.2.1",
+    "python-multipart==0.0.20",
+    "httpx==0.28.1",
+    "openpyxl==3.1.5",
+    "boto3==1.35.90",
+    "structlog>=24.4.0",
+    "phonenumbers==8.13.52",
+    "greenlet>=3.1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.25.0",
+    "aiosqlite>=0.20.0",
+    "respx>=0.22.0",
+    "ruff>=0.8.4",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]

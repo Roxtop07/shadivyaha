@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Rozha+One&family=Yatra+One&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cinzel: 'Cinzel', 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-devanagari: 'Rozha One', 'Yatra One', serif;
+
+  --color-primary: #7F182C;
+  --color-primary-light: #9C243B;
+  --color-primary-dark: #4E0E1B;
+  --color-gold: #CBA034;
+  --color-gold-light: #DEB95D;
+  --color-gold-dark: #84641A;
+  --color-emerald: #165441;
+  --color-emerald-light: #278366;
+  --color-ivory: #F8F5EE;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FDFBF7] text-[#1E252B] font-sans antialiased selection:bg-brand-burgundy-100 selection:text-brand-burgundy-800;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-cinzel);
+  }
+}
+
+/* Custom Luxury Gradients & Glassmorphism */
+.bg-regal-gradient {
+  background: linear-gradient(135deg, #4E0E1B 0%, #7F182C 50%, #340811 100%);
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #DEB95D 0%, #CBA034 50%, #A98224 100%);
+}
+
+.bg-emerald-gradient {
+  background: linear-gradient(135deg, #165441 0%, #1B6B52 50%, #11382C 100%);
+}
+
+.bg-ivory-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(235, 210, 146, 0.35);
+}
+
+.glass-panel-dark {
+  background: rgba(23, 26, 33, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(203, 160, 52, 0.2);
+}
+
+.gold-border-glow {
+  border: 1px solid rgba(203, 160, 52, 0.4);
+  box-shadow: 0 0 15px rgba(203, 160, 52, 0.12);
+}
+
+/* Subtle Shimmer Animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EFE6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBA034;
+  border-radius: 9999px;
+}
+
+/* Touch & Mobile Viewport Enhancements */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  }
+}
