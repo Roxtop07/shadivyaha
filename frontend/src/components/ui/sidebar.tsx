@@ -3,14 +3,12 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
 import { clsx } from 'clsx';
 import {
   LayoutDashboard,
   Users,
   CheckSquare,
   Car,
-  ListChecks,
   Hotel,
   MessageSquare,
   Store,
@@ -21,9 +19,7 @@ import {
   ChevronRight,
   Sparkles,
   Heart,
-  Calendar,
   LogOut,
-  Shield,
   Home,
   FileText,
   Key,
@@ -108,7 +104,7 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
   return (
     <aside
       className={clsx(
-        'hidden md:flex flex-col justify-between border-r border-brand-gold-300/60 bg-white/95 backdrop-blur-xl transition-all duration-300 select-none z-40 sticky top-0 h-screen shadow-luxury',
+        'hidden md:flex flex-col justify-between border-r border-[#D97387]/20 bg-white/95 backdrop-blur-xl transition-all duration-300 select-none z-40 sticky top-0 h-screen shadow-luxury',
         isCollapsed ? 'w-20' : 'w-64',
         className
       )}
@@ -117,15 +113,15 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
       <div className="p-4 space-y-4">
         {/* Brand Logo / Wordmark */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-maroon-700 via-brand-maroon-800 to-brand-maroon-900 border border-brand-gold-400 flex items-center justify-center text-brand-gold-300 font-heading font-black text-sm shadow-md shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#5E3D5C] via-[#4A2C49] to-[#281327] border border-[#D97387]/50 flex items-center justify-center text-[#FAD3CE] font-heading font-black text-sm shadow-md shrink-0">
             SV
           </div>
           {!isCollapsed && (
             <div className="overflow-hidden">
-              <h1 className="font-heading font-black text-lg text-brand-maroon-900 leading-tight tracking-wide">
+              <h1 className="font-heading font-black text-lg text-[#391F38] leading-tight tracking-wide">
                 Shaadi Vibha
               </h1>
-              <p className="text-[10px] uppercase font-bold tracking-widest text-brand-gold-700">
+              <p className="text-[10px] uppercase font-bold tracking-widest text-[#D97387]">
                 Wedding Command
               </p>
             </div>
@@ -137,21 +133,21 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
           <div className="relative">
             <button
               onClick={() => setShowEventDropdown(!showEventDropdown)}
-              className="w-full p-2.5 rounded-2xl bg-brand-ivory-100/90 hover:bg-brand-ivory-200 border border-brand-gold-300/80 text-left flex items-center justify-between transition-all group"
+              className="w-full p-2.5 rounded-2xl bg-[#FFF9F8] hover:bg-[#FCE5E2] border border-[#D97387]/30 text-left flex items-center justify-between transition-all group"
             >
               <div className="truncate pr-2">
-                <span className="text-[9px] uppercase font-bold text-brand-gold-800 block tracking-wider">
+                <span className="text-[9px] uppercase font-bold text-[#D97387] block tracking-wider font-sans">
                   Active Wedding
                 </span>
-                <span className="text-xs font-black font-heading text-brand-maroon-950 truncate block">
+                <span className="text-xs font-black font-heading text-[#391F38] truncate block">
                   {activeEvent ? `${activeEvent.bride_name?.split(' ')[0]} & ${activeEvent.groom_name?.split(' ')[0]}` : 'Ananya & Aarav'}
                 </span>
               </div>
-              <Sparkles className="w-3.5 h-3.5 text-brand-gold-600 shrink-0 group-hover:rotate-12 transition-transform" />
+              <Sparkles className="w-3.5 h-3.5 text-[#D97387] shrink-0 group-hover:rotate-12 transition-transform" />
             </button>
 
             {showEventDropdown && (
-              <div className="absolute top-full left-0 right-0 mt-1 p-1.5 rounded-2xl bg-white border border-brand-gold-300 shadow-xl z-50 space-y-1">
+              <div className="absolute top-full left-0 right-0 mt-1 p-1.5 rounded-2xl bg-white border border-[#D97387]/30 shadow-xl z-50 space-y-1">
                 {events.map((evt) => (
                   <button
                     key={evt.id}
@@ -162,12 +158,12 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
                     className={clsx(
                       'w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all',
                       evt.id === activeEvent?.id
-                        ? 'bg-brand-maroon-700 text-white'
-                        : 'text-gray-700 hover:bg-brand-ivory-100'
+                        ? 'bg-[#5E3D5C] text-white'
+                        : 'text-gray-700 hover:bg-[#FFF9F8]'
                     )}
                   >
                     <div className="font-heading font-bold">{evt.name}</div>
-                    <div className="text-[10px] opacity-80">{evt.primary_city || 'Jaipur'}</div>
+                    <div className="text-[10px] opacity-80 font-sans">{evt.primary_city || 'Jaipur'}</div>
                   </button>
                 ))}
               </div>
@@ -175,7 +171,7 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
           </div>
         ) : (
           <div className="flex justify-center">
-            <span className="w-8 h-8 rounded-xl bg-brand-ivory-100 border border-brand-gold-300 flex items-center justify-center text-brand-gold-700 text-[10px] font-bold">
+            <span className="w-8 h-8 rounded-xl bg-[#FFF9F8] border border-[#D97387]/30 flex items-center justify-center text-[#5E3D5C] text-[10px] font-bold">
               {activeEvent?.code || 'SV'}
             </span>
           </div>
@@ -217,8 +213,8 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
                 className={clsx(
                   'flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold transition-all group relative',
                   isActive
-                    ? 'bg-brand-maroon-700 text-white shadow-md'
-                    : 'text-gray-700 hover:bg-brand-ivory-100 hover:text-brand-maroon-900',
+                    ? 'bg-[#5E3D5C] text-white shadow-md'
+                    : 'text-gray-700 hover:bg-[#FFF9F8] hover:text-[#5E3D5C]',
                   isCollapsed && 'justify-center'
                 )}
                 title={item.label}
@@ -226,7 +222,7 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
                 <Icon
                   className={clsx(
                     'w-4 h-4 shrink-0 transition-transform group-hover:scale-110',
-                    isActive ? 'text-brand-gold-300' : 'text-brand-gold-700'
+                    isActive ? 'text-[#FAD3CE]' : 'text-[#D97387]'
                   )}
                 />
                 {!isCollapsed && (
@@ -239,20 +235,20 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
       </div>
 
       {/* Bottom Footer: User Status & Collapse Toggle */}
-      <div className="p-3 border-t border-brand-gold-200/80 space-y-2">
+      <div className="p-3 border-t border-[#D97387]/20 space-y-2">
         {!isCollapsed && (
-          <div className="flex items-center justify-between p-2 rounded-2xl bg-brand-ivory-100/70 border border-brand-gold-200/60">
+          <div className="flex items-center justify-between p-2 rounded-2xl bg-[#FFF9F8] border border-[#D97387]/20">
             <div className="truncate pr-2">
-              <span className="text-[11px] font-bold text-brand-maroon-950 block truncate">
+              <span className="text-[11px] font-bold text-[#391F38] block truncate font-sans">
                 {user?.label || 'Staff Coordinator'}
               </span>
-              <span className="text-[9px] text-gray-500 block uppercase font-mono">
+              <span className="text-[9px] text-[#7D7992] block uppercase font-mono">
                 {user?.role || 'Lead Ops'}
               </span>
             </div>
             <button
               onClick={logout}
-              className="p-1.5 rounded-xl hover:bg-white text-gray-500 hover:text-brand-rose-600 transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl hover:bg-white text-gray-500 hover:text-[#D97387] transition-colors cursor-pointer"
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />
@@ -262,13 +258,13 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
 
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="w-full flex items-center justify-center gap-2 p-2 rounded-2xl bg-brand-ivory-50 hover:bg-brand-ivory-200 text-gray-600 hover:text-brand-maroon-950 text-xs font-bold transition-all cursor-pointer border border-brand-gold-200/60"
+          className="w-full flex items-center justify-center gap-2 p-2 rounded-2xl bg-[#FAF6F6] hover:bg-[#FCE5E2] text-gray-600 hover:text-[#5E3D5C] text-xs font-bold transition-all cursor-pointer border border-[#D97387]/20 font-sans"
         >
           {isCollapsed ? (
-            <ChevronRight className="w-4 h-4 text-brand-gold-700" />
+            <ChevronRight className="w-4 h-4 text-[#D97387]" />
           ) : (
             <>
-              <ChevronLeft className="w-4 h-4 text-brand-gold-700" />
+              <ChevronLeft className="w-4 h-4 text-[#D97387]" />
               <span>Collapse Menu</span>
             </>
           )}
@@ -293,21 +289,21 @@ export function GuestSidebar({ className }: { className?: string }) {
   return (
     <aside
       className={clsx(
-        'hidden md:flex flex-col justify-between w-60 border-r border-brand-gold-300/60 bg-white/95 backdrop-blur-xl sticky top-0 h-screen shadow-luxury p-4 select-none z-40',
+        'hidden md:flex flex-col justify-between w-60 border-r border-[#D97387]/20 bg-white/95 backdrop-blur-xl sticky top-0 h-screen shadow-luxury p-4 select-none z-40',
         className
       )}
     >
       <div className="space-y-4">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-2xl bg-brand-maroon-700 border border-brand-gold-400 flex items-center justify-center text-brand-gold-300 font-heading font-black text-xs shadow-md shrink-0">
+          <div className="w-9 h-9 rounded-2xl bg-[#5E3D5C] border border-[#D97387]/50 flex items-center justify-center text-[#FAD3CE] font-heading font-black text-xs shadow-md shrink-0">
             SV
           </div>
           <div>
-            <h1 className="font-heading font-black text-base text-brand-maroon-900 leading-tight">
+            <h1 className="font-heading font-black text-base text-[#391F38] leading-tight">
               Shaadi Vibha
             </h1>
-            <p className="text-[9px] uppercase font-bold tracking-widest text-brand-gold-700">
+            <p className="text-[9px] uppercase font-bold tracking-widest text-[#D97387]">
               Guest Digital Pass
             </p>
           </div>
@@ -324,29 +320,29 @@ export function GuestSidebar({ className }: { className?: string }) {
                 key={item.href}
                 href={item.href}
                 className={clsx(
-                  'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all group',
+                  'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all group font-sans',
                   isActive
-                    ? 'bg-brand-maroon-700 text-white shadow-md'
-                    : 'text-gray-700 hover:bg-brand-ivory-100 hover:text-brand-maroon-900'
+                    ? 'bg-[#5E3D5C] text-white shadow-md'
+                    : 'text-gray-700 hover:bg-[#FFF9F8] hover:text-[#5E3D5C]'
                 )}
               >
                 <Icon
                   className={clsx(
                     'w-4 h-4 shrink-0 transition-transform group-hover:scale-110',
-                    isActive ? 'text-brand-gold-300' : 'text-brand-gold-700'
+                    isActive ? 'text-[#FAD3CE]' : 'text-[#D97387]'
                   )}
                 />
-                <span className="font-sans">{item.label}</span>
+                <span>{item.label}</span>
               </Link>
             );
           })}
         </nav>
       </div>
 
-      <div className="pt-3 border-t border-brand-gold-200/80">
+      <div className="pt-3 border-t border-[#D97387]/20">
         <button
           onClick={logout}
-          className="w-full flex items-center justify-center gap-2 p-2.5 rounded-2xl bg-brand-ivory-100 hover:bg-brand-rose-50 text-gray-600 hover:text-brand-rose-700 text-xs font-bold transition-all cursor-pointer border border-brand-gold-200/60"
+          className="w-full flex items-center justify-center gap-2 p-2.5 rounded-2xl bg-[#FFF9F8] hover:bg-[#FCE5E2] text-gray-600 hover:text-[#D97387] text-xs font-bold transition-all cursor-pointer border border-[#D97387]/20 font-sans"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>Exit Guest Pass</span>

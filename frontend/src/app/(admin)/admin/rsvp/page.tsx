@@ -65,34 +65,34 @@ export default function RsvpDashboardPage() {
 
   const confirmationPercent = Math.round((confirmedPax / totalPax) * 100);
 
-  // Desaturated Proportional Bar Segments (Option A)
+  // Soft Tones Palette Proportional Bar Segments (Purple, Rose, Slate, Blush)
   const rsvpSegments: StackedSegment[] = [
     {
       id: 'confirmed',
       label: 'Confirmed Coming',
       count: confirmedPax,
       color: '#2E6F54', // Soft Sage Green
-      description: 'Accepted all rituals',
+      description: 'Accepted all ceremonies',
     },
     {
       id: 'pending',
       label: 'Awaiting Reply',
       count: pendingPax,
-      color: '#C86D51', // Warm Terracotta
+      color: '#D97387', // Vibrant Cherry Blossom Pink
       description: 'Invite sent, reminder queued',
     },
     {
       id: 'tentative',
       label: 'Maybe / Reviewing',
       count: tentativePax,
-      color: '#C9A15C', // Muted Gold
-      description: 'Finalizing dates',
+      color: '#7D7992', // Slate Lavender Grey
+      description: 'Reviewing travel dates',
     },
     {
       id: 'declined',
       label: 'Cannot Attend',
       count: declinedPax,
-      color: '#A3485E', // Dusty Rose
+      color: '#873142', // Dusty Mauve Rose
       description: 'Sent warm wishes',
     },
   ];
@@ -110,25 +110,27 @@ export default function RsvpDashboardPage() {
 
   return (
     <div className="space-y-6 select-none">
-      {/* Top Welcome Card with AI Illustrated Artwork */}
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-brand-maroon-900 via-brand-maroon-800 to-brand-maroon-950 text-white p-6 sm:p-8 shadow-luxury border border-brand-gold-400/40">
-        {/* Subtle AI background texture */}
-        <div className="absolute inset-0 opacity-15 mix-blend-overlay pointer-events-none">
+      {/* 🌸 Breathtaking Hero Card with Twilight Cherry Blossom Palace Image */}
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#281327] via-[#4A2C49] to-[#5E3D5C] text-white p-6 sm:p-8 shadow-luxury border border-[#D97387]/40 min-h-[190px] flex flex-col justify-end">
+        {/* Cherry Blossom Backdrop */}
+        <div className="absolute inset-0 opacity-40 mix-blend-screen pointer-events-none">
           <Image
-            src="/images/hero_bg.jpg"
-            alt="Wedding Mood"
+            src="/images/cherry_hero.jpg"
+            alt="Cherry Blossom Palace"
             fill
-            className="object-cover"
+            priority
+            className="object-cover object-center"
           />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#281327]/90 via-[#4A2C49]/70 to-transparent" />
         </div>
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-brand-gold-400/20 text-brand-gold-300 text-[10px] font-extrabold uppercase tracking-widest border border-brand-gold-400/30">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#D97387]/30 text-[#FAD3CE] text-[10px] font-extrabold uppercase tracking-widest border border-[#D97387]/40 font-sans backdrop-blur-xs">
                 Live Overview
               </span>
-              <span className="text-xs text-brand-gold-200">
+              <span className="text-xs text-[#FAD3CE] font-sans font-medium">
                 Oct 24–26, 2026 • Jaipur
               </span>
             </div>
@@ -137,13 +139,13 @@ export default function RsvpDashboardPage() {
               {activeEvent ? activeEvent.name : 'Ananya & Aarav Wedding'}
             </h2>
             <p className="text-xs sm:text-sm text-gray-200 font-sans max-w-xl">
-              Everything happening for this wedding in one simple glance.
+              Everything happening for this royal wedding in one elegant, simple glance.
             </p>
           </div>
 
           <div className="flex items-center gap-2.5">
             <ShinyButton
-              variant="gold"
+              variant="rose"
               size="md"
               onClick={handleRemindAllPending}
               icon={<Send className="w-4 h-4" />}
@@ -154,26 +156,26 @@ export default function RsvpDashboardPage() {
         </div>
       </div>
 
-      {/* 🌟 HERO STAT: One Headline Stat in Plain Words */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-brand-gold-300/80 shadow-luxury space-y-6">
+      {/* 🌸 HERO STAT: One Headline Stat in Plain Words */}
+      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D97387]/20 shadow-luxury space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-sage-700 bg-brand-sage-100 px-3 py-1 rounded-full border border-brand-sage-200 inline-flex items-center gap-1.5 font-sans">
-              <CheckCircle2 className="w-3.5 h-3.5 text-brand-sage-600" />
+            <span className="text-xs font-bold uppercase tracking-wider text-[#2E6F54] bg-[#EAF3EF] px-3 py-1 rounded-full border border-[#C7DFD4] inline-flex items-center gap-1.5 font-sans">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2E6F54]" />
               <span>RSVP Status</span>
             </span>
 
             {/* Plain Language Big Sentence */}
-            <h3 className="text-2xl sm:text-3xl font-black font-heading text-brand-maroon-950 leading-tight">
-              <span className="text-brand-sage-600 font-black">
+            <h3 className="text-2xl sm:text-3xl font-black font-heading text-[#391F38] leading-tight">
+              <span className="text-[#2E6F54] font-black">
                 <CountUp value={confirmedPax} duration={300} /> of {totalPax}
               </span>{' '}
               guests have confirmed they are coming
             </h3>
 
             <p className="text-sm text-gray-600 font-sans">
-              <strong className="text-brand-terracotta-600 font-bold">{pendingPax} guests</strong> haven't responded yet, and{' '}
-              <strong className="text-brand-rose-600 font-bold">{declinedPax}</strong> sent warm wishes but cannot attend.
+              <strong className="text-[#D97387] font-bold">{pendingPax} guests</strong> haven't responded yet, and{' '}
+              <strong className="text-[#873142] font-bold">{declinedPax}</strong> sent warm wishes but cannot attend.
             </p>
           </div>
 
@@ -199,27 +201,27 @@ export default function RsvpDashboardPage() {
         </div>
       </div>
 
-      {/* 🌟 Secondary Core Areas: 3 Clean Focus Cards in Plain Words */}
+      {/* 🌸 Secondary Core Areas: 3 Clean Focus Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {/* Card 1: Travel & Arrivals */}
         <Link href="/admin/travel" className="block group">
-          <div className="p-6 rounded-3xl bg-white border border-brand-gold-300/80 shadow-luxury hover:border-brand-gold-500 transition-all flex flex-col justify-between h-full space-y-4">
+          <div className="p-6 rounded-3xl bg-white border border-[#D97387]/20 shadow-luxury hover:border-[#D97387] transition-all flex flex-col justify-between h-full space-y-4">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-2xl bg-brand-ivory-200 border border-brand-gold-300 flex items-center justify-center text-brand-maroon-800 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-2xl bg-[#FFF2F0] border border-[#D97387]/30 flex items-center justify-center text-[#D97387] group-hover:scale-105 transition-transform">
                 <Car className="w-5 h-5" />
               </div>
-              <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
+              <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block font-sans">
                 Travel & Airport Pickups
               </span>
-              <h4 className="text-base font-black font-heading text-brand-maroon-950">
-                <span className="text-brand-sage-600">45 of 50</span> guest pickups scheduled
+              <h4 className="text-base font-black font-heading text-[#391F38]">
+                <span className="text-[#2E6F54]">45 of 50</span> guest pickups scheduled
               </h4>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-xs text-gray-600 leading-relaxed font-sans">
                 Chauffeurs and airport greeters assigned. Peak arrival day is <strong>Friday, Oct 24</strong>.
               </p>
             </div>
 
-            <div className="pt-3 border-t border-brand-gold-200 flex items-center justify-between text-xs font-bold text-brand-maroon-800">
+            <div className="pt-3 border-t border-[#D97387]/15 flex items-center justify-between text-xs font-bold text-[#D97387] font-sans">
               <span>Open Travel Board</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
@@ -228,23 +230,23 @@ export default function RsvpDashboardPage() {
 
         {/* Card 2: Hotel & Guest IDs */}
         <Link href="/admin/rooms" className="block group">
-          <div className="p-6 rounded-3xl bg-white border border-brand-gold-300/80 shadow-luxury hover:border-brand-gold-500 transition-all flex flex-col justify-between h-full space-y-4">
+          <div className="p-6 rounded-3xl bg-white border border-[#D97387]/20 shadow-luxury hover:border-[#D97387] transition-all flex flex-col justify-between h-full space-y-4">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-2xl bg-brand-ivory-200 border border-brand-gold-300 flex items-center justify-center text-brand-maroon-800 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-2xl bg-[#FFF2F0] border border-[#D97387]/30 flex items-center justify-center text-[#5E3D5C] group-hover:scale-105 transition-transform">
                 <Key className="w-5 h-5" />
               </div>
-              <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
+              <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block font-sans">
                 Palace Suites & Check-in
               </span>
-              <h4 className="text-base font-black font-heading text-brand-maroon-950">
-                <span className="text-brand-sage-600">72%</span> of Govt IDs verified
+              <h4 className="text-base font-black font-heading text-[#391F38]">
+                <span className="text-[#2E6F54]">72%</span> of Govt IDs verified
               </h4>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-xs text-gray-600 leading-relaxed font-sans">
                 Aadhaar & Passport uploaded for zero-wait check-in across 64 heritage suites.
               </p>
             </div>
 
-            <div className="pt-3 border-t border-brand-gold-200 flex items-center justify-between text-xs font-bold text-brand-maroon-800">
+            <div className="pt-3 border-t border-[#D97387]/15 flex items-center justify-between text-xs font-bold text-[#5E3D5C] font-sans">
               <span>Manage Palace Rooms</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
@@ -253,23 +255,23 @@ export default function RsvpDashboardPage() {
 
         {/* Card 3: WhatsApp Automation */}
         <Link href="/admin/notifications" className="block group">
-          <div className="p-6 rounded-3xl bg-white border border-brand-gold-300/80 shadow-luxury hover:border-brand-gold-500 transition-all flex flex-col justify-between h-full space-y-4">
+          <div className="p-6 rounded-3xl bg-white border border-[#D97387]/20 shadow-luxury hover:border-[#D97387] transition-all flex flex-col justify-between h-full space-y-4">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-2xl bg-brand-ivory-200 border border-brand-gold-300 flex items-center justify-center text-brand-maroon-800 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-2xl bg-[#FFF2F0] border border-[#D97387]/30 flex items-center justify-center text-[#D97387] group-hover:scale-105 transition-transform">
                 <MessageSquare className="w-5 h-5" />
               </div>
-              <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
+              <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block font-sans">
                 WhatsApp Concierge
               </span>
-              <h4 className="text-base font-black font-heading text-brand-maroon-950">
+              <h4 className="text-base font-black font-heading text-[#391F38]">
                 100% Automated
               </h4>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-xs text-gray-600 leading-relaxed font-sans">
                 Countdown alerts and digital invitations running automatically with natural language replies.
               </p>
             </div>
 
-            <div className="pt-3 border-t border-brand-gold-200 flex items-center justify-between text-xs font-bold text-brand-maroon-800">
+            <div className="pt-3 border-t border-[#D97387]/15 flex items-center justify-between text-xs font-bold text-[#D97387] font-sans">
               <span>View Bot Activity</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
@@ -277,45 +279,45 @@ export default function RsvpDashboardPage() {
         </Link>
       </div>
 
-      {/* 🌟 Progressive Disclosure: Detailed Table One Tap Away */}
-      <div className="p-6 rounded-3xl bg-white border border-brand-gold-300/80 shadow-luxury space-y-4">
+      {/* 🌸 Progressive Disclosure Table */}
+      <div className="p-6 rounded-3xl bg-white border border-[#D97387]/20 shadow-luxury space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="font-heading font-bold text-base text-brand-maroon-950">
+            <h4 className="font-heading font-bold text-base text-[#391F38]">
               Guests Awaiting Confirmation ({pendingGuests.length} Parties)
             </h4>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-500 font-sans">
               Invited families who haven't sent final attendance confirmation.
             </p>
           </div>
 
           <button
             onClick={() => setShowDetailedBreakdown(!showDetailedBreakdown)}
-            className="text-xs font-bold text-brand-maroon-800 hover:text-brand-maroon-950 px-3 py-1.5 rounded-xl bg-brand-ivory-100 border border-brand-gold-300 transition-colors cursor-pointer"
+            className="text-xs font-bold text-[#5E3D5C] hover:text-[#391F38] px-3 py-1.5 rounded-xl bg-[#FFF9F8] border border-[#D97387]/30 transition-colors cursor-pointer font-sans"
           >
             {showDetailedBreakdown ? 'Hide List' : 'View Guest List'}
           </button>
         </div>
 
         {showDetailedBreakdown && (
-          <div className="overflow-x-auto pt-2 border-t border-brand-gold-200">
-            <table className="w-full text-left text-xs">
+          <div className="overflow-x-auto pt-2 border-t border-[#D97387]/15">
+            <table className="w-full text-left text-xs font-sans">
               <thead>
-                <tr className="border-b border-brand-gold-200 text-gray-400 uppercase font-bold text-[10px]">
+                <tr className="border-b border-[#D97387]/20 text-gray-400 uppercase font-bold text-[10px]">
                   <th className="py-2.5 px-3">Party Name</th>
                   <th className="py-2.5 px-3">Pax</th>
                   <th className="py-2.5 px-3">Contact</th>
                   <th className="py-2.5 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-brand-gold-100">
+              <tbody className="divide-y divide-[#D97387]/10">
                 {pendingGuests.slice(0, 8).map(guest => (
-                  <tr key={guest.id} className="hover:bg-brand-ivory-50">
+                  <tr key={guest.id} className="hover:bg-[#FFF9F8]">
                     <td className="py-2.5 px-3 font-bold text-gray-900">{guest.full_name}</td>
-                    <td className="py-2.5 px-3 font-bold text-brand-maroon-950">{guest.pax} Guests</td>
+                    <td className="py-2.5 px-3 font-bold text-[#391F38] font-heading">{guest.pax} Guests</td>
                     <td className="py-2.5 px-3 font-mono text-gray-500">{guest.phone}</td>
                     <td className="py-2.5 px-3 text-right">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-terracotta-700 bg-brand-terracotta-100 px-2 py-0.5 rounded-lg">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#D97387] bg-[#FFF2F0] px-2 py-0.5 rounded-lg border border-[#D97387]/30">
                         Reminder Queued
                       </span>
                     </td>

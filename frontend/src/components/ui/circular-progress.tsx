@@ -46,12 +46,13 @@ export function CircularProgress({
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   const colorStyles = {
-    emerald: { stroke: '#165441', track: '#E6F3EE', text: 'text-emerald-900', glow: 'rgba(22, 84, 65, 0.15)' },
-    gold: { stroke: '#CBA034', track: '#FBF5E5', text: 'text-brand-burgundy-950', glow: 'rgba(203, 160, 52, 0.2)' },
-    burgundy: { stroke: '#7F182C', track: '#F8E8EB', text: 'text-brand-burgundy-900', glow: 'rgba(127, 24, 44, 0.15)' },
-    rose: { stroke: '#B91C1C', track: '#FEE2E2', text: 'text-rose-900', glow: 'rgba(185, 28, 28, 0.15)' },
-    amber: { stroke: '#D97706', track: '#FEF3C7', text: 'text-amber-900', glow: 'rgba(217, 119, 6, 0.15)' },
-    slate: { stroke: '#64748B', track: '#F1F5F9', text: 'text-slate-900', glow: 'rgba(100, 116, 139, 0.15)' },
+    rose: { stroke: '#D97387', track: '#FCEBF0', text: 'text-[#4A2C49]', glow: 'rgba(217, 115, 135, 0.25)' },
+    purple: { stroke: '#5E3D5C', track: '#F4EAF3', text: 'text-[#391F38]', glow: 'rgba(94, 61, 92, 0.25)' },
+    burgundy: { stroke: '#5E3D5C', track: '#F4EAF3', text: 'text-[#391F38]', glow: 'rgba(94, 61, 92, 0.25)' },
+    gold: { stroke: '#D97387', track: '#FFF2F0', text: 'text-[#4A2C49]', glow: 'rgba(217, 115, 135, 0.25)' },
+    emerald: { stroke: '#2E6F54', track: '#EAF3EF', text: 'text-[#1C4D39]', glow: 'rgba(46, 111, 84, 0.2)' },
+    amber: { stroke: '#D97387', track: '#FCEBF0', text: 'text-[#4A2C49]', glow: 'rgba(217, 115, 135, 0.2)' },
+    slate: { stroke: '#7D7992', track: '#ECEBF1', text: 'text-[#534F64]', glow: 'rgba(125, 121, 146, 0.2)' },
   };
 
   const selectedColor = colorStyles[color];

@@ -149,56 +149,56 @@ export default function RootLandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FAF7F2] via-[#F6EFE2] to-[#EAE0CD] text-[#1E252B] flex flex-col justify-between selection:bg-brand-burgundy-100 selection:text-brand-burgundy-900 relative overflow-hidden bg-mandala-pattern">
-      {/* Floating Canvas Royal Golden Dust & Sparkles */}
-      <FloatingParticles count={35} className="opacity-45" />
+    <div className="min-h-screen bg-gradient-to-b from-[#FAF6F6] via-[#F5ECEC] to-[#E6D8D8] text-[#281327] flex flex-col justify-between selection:bg-[#F9CAD7] selection:text-[#5E3D5C] relative overflow-hidden">
+      {/* Floating Canvas Royal Sparkles */}
+      <FloatingParticles count={35} className="opacity-40" />
 
       {/* Top Banner Announcement with Ambient Shimmer */}
-      <div className="bg-regal-gradient text-brand-gold-200 text-xs py-2.5 px-4 text-center font-medium border-b border-brand-gold-500/40 flex items-center justify-center gap-2 relative z-30 shadow-md">
-        <span className="inline-flex items-center gap-1 bg-brand-gold-500/25 text-brand-gold-300 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-brand-gold-400/50 animate-pulse shadow-xs">
-          <Crown className="w-3 h-3 text-brand-gold-300" />
+      <div className="bg-regal-gradient text-[#FAD3CE] text-xs py-2.5 px-4 text-center font-medium border-b border-[#D97387]/40 flex items-center justify-center gap-2 relative z-30 shadow-md">
+        <span className="inline-flex items-center gap-1 bg-[#D97387]/30 text-[#FAD3CE] px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-[#D97387]/50 animate-pulse shadow-xs font-sans">
+          <Crown className="w-3 h-3 text-[#FAD3CE]" />
           Live Palace Suite
         </span>
         <span className="font-sans font-bold text-white tracking-wide">{landing.announcement}</span>
-        <span className="hidden sm:inline text-brand-gold-400/60">•</span>
-        <Link href="/admin/guests" className="hidden sm:inline underline font-bold text-brand-gold-300 hover:text-white transition-colors">
+        <span className="hidden sm:inline text-[#D97387]/60">•</span>
+        <Link href="/admin/rsvp" className="hidden sm:inline underline font-bold text-[#FAD3CE] hover:text-white transition-colors font-sans">
           {landing.openCommand}
         </Link>
       </div>
 
-      {/* Navigation Header with Frosted Glassmorphism & Gold Trim */}
-      <header className="px-6 py-4 border-b border-brand-gold-300/60 bg-white/85 backdrop-blur-2xl sticky top-0 z-40 shadow-xs">
+      {/* Navigation Header with Frosted Glassmorphism */}
+      <header className="px-6 py-4 border-b border-[#D97387]/20 bg-white/90 backdrop-blur-2xl sticky top-0 z-40 shadow-xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           {/* Royal Crest Monogram & Brand Logo */}
           <Link href="/" className="flex items-center gap-3.5 group">
             <RoyalCrest size="sm" />
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-black font-heading text-brand-burgundy-950 tracking-wider">
+                <h1 className="text-xl sm:text-2xl font-black font-heading text-[#391F38] tracking-wider">
                   SHAADI VIBHA
                 </h1>
-                <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-brand-gold-100 to-brand-gold-200 text-brand-burgundy-950 text-[10px] font-extrabold uppercase border border-brand-gold-400 shadow-2xs">
+                <span className="px-2 py-0.5 rounded-full bg-[#FFF2F0] text-[#5E3D5C] text-[10px] font-extrabold uppercase border border-[#D97387]/40 shadow-2xs font-sans">
                   LUXURY OPS
                 </span>
               </div>
-              <p className="text-[10px] text-brand-gold-800 tracking-widest uppercase font-extrabold font-sans">
+              <p className="text-[10px] text-[#D97387] tracking-widest uppercase font-extrabold font-sans">
                 {landing.tagline}
               </p>
             </div>
           </Link>
 
-          {/* Center Links with Subtle Underline Transitions */}
-          <nav className="hidden md:flex items-center space-x-7 text-xs font-bold text-gray-700">
-            <a href="#portals" className="hover:text-brand-burgundy-900 transition-colors">
+          {/* Center Links */}
+          <nav className="hidden md:flex items-center space-x-7 text-xs font-bold text-[#534F64] font-sans">
+            <a href="#portals" className="hover:text-[#5E3D5C] transition-colors">
               {landing.nav.portals}
             </a>
-            <a href="#sop" className="hover:text-brand-burgundy-900 transition-colors">
+            <a href="#sop" className="hover:text-[#5E3D5C] transition-colors">
               {landing.nav.sop}
             </a>
-            <a href="#whatsapp" className="hover:text-brand-burgundy-900 transition-colors">
+            <a href="#whatsapp" className="hover:text-[#5E3D5C] transition-colors">
               {landing.nav.whatsapp}
             </a>
-            <a href="#security" className="hover:text-brand-burgundy-900 transition-colors">
+            <a href="#security" className="hover:text-[#5E3D5C] transition-colors">
               {landing.nav.security}
             </a>
           </nav>
@@ -208,12 +208,12 @@ export default function RootLandingPage() {
             <LanguageSelector variant="button" />
 
             <Link href="/admin/login">
-              <ShinyButton variant="outline" size="sm" className="hidden sm:inline-flex border-brand-burgundy-300 text-brand-burgundy-900 shadow-xs">
+              <ShinyButton variant="outline" size="sm" className="hidden sm:inline-flex shadow-xs">
                 {landing.staffLogin}
               </ShinyButton>
             </Link>
             <Link href="/portal/login">
-              <ShinyButton variant="gold" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
+              <ShinyButton variant="rose" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
                 {landing.guestLogin}
               </ShinyButton>
             </Link>
@@ -224,17 +224,17 @@ export default function RootLandingPage() {
       {/* Main Hero Section */}
       <main className="flex-1 relative z-10">
         <section className="relative px-6 pt-10 pb-20 overflow-hidden">
-          {/* Subtle AI-Generated Background Artwork */}
-          <div className="absolute inset-0 -z-20 opacity-25 mix-blend-multiply pointer-events-none">
+          {/* Subtle AI-Generated Cherry Blossom Background Artwork */}
+          <div className="absolute inset-0 -z-20 opacity-30 mix-blend-multiply pointer-events-none">
             <img
-              src="/images/hero_bg.jpg"
-              alt="Palace Wedding"
+              src="/images/cherry_hero.jpg"
+              alt="Cherry Blossom Palace"
               className="w-full h-full object-cover object-center filter blur-[1px]"
             />
           </div>
 
-          {/* Ambient Royal Palace Glows */}
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-gradient-to-tr from-brand-gold-300/35 via-brand-burgundy-300/25 to-brand-gold-100/20 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-glow" />
+          {/* Ambient Purple & Rose Glows */}
+          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-gradient-to-tr from-[#D97387]/25 via-[#5E3D5C]/20 to-[#FAD3CE]/15 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-glow" />
 
           <div className="max-w-6xl mx-auto text-center">
             {/* Live Palace Wedding Countdown Ticker */}
@@ -247,18 +247,18 @@ export default function RootLandingPage() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-brand-gold-100/95 border border-brand-gold-400 text-brand-burgundy-950 text-xs font-extrabold uppercase tracking-wider mb-6 shadow-md backdrop-blur-xs"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#FFF2F0] border border-[#D97387]/40 text-[#5E3D5C] text-xs font-extrabold uppercase tracking-wider mb-6 shadow-md backdrop-blur-xs font-sans"
             >
-              <Crown className="w-4 h-4 text-brand-gold-700 animate-bounce" />
+              <Crown className="w-4 h-4 text-[#D97387] animate-bounce" />
               <span>{landing.superbadge}</span>
             </motion.div>
 
-            {/* Headline with Gold Typography Sheen */}
+            {/* Headline with Rose Typography Sheen */}
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-7xl font-black font-heading text-brand-burgundy-950 tracking-tight leading-[1.12] max-w-4xl mx-auto"
+              className="text-4xl sm:text-5xl lg:text-7xl font-black font-heading text-[#281327] tracking-tight leading-[1.12] max-w-4xl mx-auto"
             >
               {landing.heroTitle}
             </motion.h2>
@@ -267,7 +267,7 @@ export default function RootLandingPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-base sm:text-lg lg:text-xl text-gray-700 mt-6 mb-10 max-w-2xl mx-auto leading-relaxed font-normal"
+              className="text-base sm:text-lg lg:text-xl text-gray-700 mt-6 mb-10 max-w-2xl mx-auto leading-relaxed font-normal font-sans"
             >
               {landing.heroSubtitle}
             </motion.p>

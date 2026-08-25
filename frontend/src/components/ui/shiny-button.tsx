@@ -6,7 +6,7 @@ import { clsx } from 'clsx';
 
 interface ShinyButtonProps extends HTMLMotionProps<'button'> {
   children: React.ReactNode;
-  variant?: 'gold' | 'burgundy' | 'outline' | 'glass';
+  variant?: 'rose' | 'purple' | 'gold' | 'burgundy' | 'outline' | 'glass';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
   icon?: React.ReactNode;
@@ -15,7 +15,7 @@ interface ShinyButtonProps extends HTMLMotionProps<'button'> {
 
 export function ShinyButton({
   children,
-  variant = 'gold',
+  variant = 'rose',
   size = 'md',
   className,
   icon,
@@ -23,15 +23,17 @@ export function ShinyButton({
   ...props
 }: ShinyButtonProps) {
   const sizeStyles = {
-    sm: 'px-3.5 py-1.5 text-xs gap-1.5 rounded-xl',
+    sm: 'px-3.5 py-1.5 text-xs gap-1.5 rounded-xl font-bold',
     md: 'px-5 py-2.5 text-sm gap-2 rounded-2xl font-bold',
     lg: 'px-7 py-3.5 text-base gap-2.5 rounded-2xl font-black',
   };
 
   const variantStyles = {
-    gold: 'bg-gradient-to-r from-[#CBA034] via-[#F3DE91] to-[#CBA034] text-brand-burgundy-950 shadow-lg shadow-brand-gold-500/25 border border-brand-gold-300 font-bold',
-    burgundy: 'bg-gradient-to-r from-brand-burgundy-900 via-brand-burgundy-800 to-[#4E0E1B] text-brand-gold-200 shadow-lg shadow-brand-burgundy-900/30 border border-brand-gold-500/30 font-bold',
-    outline: 'bg-white/80 hover:bg-brand-gold-50/60 text-brand-burgundy-950 border-2 border-brand-gold-300 shadow-sm font-bold',
+    rose: 'bg-gradient-to-r from-[#C45A6F] via-[#D97387] to-[#E88C9E] text-white shadow-lg shadow-[#D97387]/30 border border-[#FAD3CE]/60 font-bold',
+    purple: 'bg-gradient-to-r from-[#281327] via-[#4A2C49] to-[#5E3D5C] text-[#FCE5E2] shadow-lg shadow-[#391F38]/30 border border-[#D97387]/40 font-bold',
+    gold: 'bg-gradient-to-r from-[#C45A6F] via-[#D97387] to-[#E88C9E] text-white shadow-lg shadow-[#D97387]/30 border border-[#FAD3CE]/60 font-bold', // Alias
+    burgundy: 'bg-gradient-to-r from-[#281327] via-[#4A2C49] to-[#5E3D5C] text-[#FCE5E2] shadow-lg shadow-[#391F38]/30 border border-[#D97387]/40 font-bold', // Alias
+    outline: 'bg-white/90 hover:bg-[#FFF2F0] text-[#4A2C49] border border-[#D97387]/50 shadow-sm font-bold',
     glass: 'bg-white/20 backdrop-blur-md text-white border border-white/30 hover:bg-white/30 font-bold shadow-md',
   };
 
@@ -41,7 +43,7 @@ export function ShinyButton({
       whileTap={{ scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 400, damping: 17 }}
       className={clsx(
-        'relative inline-flex items-center justify-center overflow-hidden transition-all duration-300 cursor-pointer group select-none',
+        'relative inline-flex items-center justify-center overflow-hidden transition-all duration-300 cursor-pointer group select-none font-sans',
         sizeStyles[size],
         variantStyles[variant],
         className
