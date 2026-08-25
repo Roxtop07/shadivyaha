@@ -126,7 +126,7 @@ export default function RootLandingPage() {
       feat3: "Automated room allocation SMS/WhatsApp alerts with digital key info",
       openLog: "Open WhatsApp Delivery Log ➔",
       simTitle: "Live WhatsApp Bot Simulator",
-      botMsg1: "Namaste Rajesh Malhotra ji! Kindly confirm your attendance for Aarav & Ananya's wedding celebrations: shaddivivah.app/portal/home",
+      botMsg1: "Namaste Rajesh Malhotra ji! Kindly confirm your attendance for Aarav & Ananya's wedding celebrations: shaadivivah.app/portal/home",
       guestReply: "Namaste! YES, all 4 of us will attend all functions.",
       botMsg2: "✨ Thank you Rajesh ji! Your attendance has been confirmed for 4 guests. Your itinerary is ready on your portal.",
       simYes: 'Simulate "YES (4 Pax)"',
@@ -143,7 +143,7 @@ export default function RootLandingPage() {
     },
     footer: {
       tagline: "The Operating System for Luxury Indian Wedding Logistics",
-      copyright: "© 2026 Shaddi Vivah. Designed for ultra-high-stakes destination celebrations.",
+      copyright: "© 2026 Shaadi Vibha. Designed for ultra-high-stakes destination celebrations.",
       cities: "Jaipur • Udaipur • Goa • Dubai • Thailand"
     }
   };
@@ -435,7 +435,7 @@ export default function RootLandingPage() {
                       <span className="w-3 h-3 rounded-full bg-rose-500" />
                       <span className="w-3 h-3 rounded-full bg-amber-500" />
                       <span className="w-3 h-3 rounded-full bg-emerald-500" />
-                      <span className="text-xs font-mono text-gray-300 ml-2">shaddivivah.app/admin/guests</span>
+                      <span className="text-xs font-mono text-gray-300 ml-2">shaadivivah.app/admin/guests</span>
                     </div>
                     <span className="text-[10px] uppercase font-bold text-brand-gold-300 bg-brand-gold-500/20 px-2.5 py-0.5 rounded border border-brand-gold-400/40">
                       Live Operations
@@ -700,7 +700,7 @@ export default function RootLandingPage() {
 
               <div className="space-y-3 text-xs">
                 <div className="p-3.5 rounded-2xl rounded-tl-xs bg-white/15 text-gray-100 max-w-sm">
-                  <span className="font-bold text-brand-gold-300 block mb-0.5">Shaddi Vivah Bot</span>
+                  <span className="font-bold text-brand-gold-300 block mb-0.5">Shaadi Vibha Bot</span>
                   {landing.whatsapp.botMsg1}
                 </div>
 
@@ -856,23 +856,23 @@ export default function RootLandingPage() {
       </main>
 
       {/* Royal Palace Footer */}
-      <footer className="px-6 py-12 bg-brand-burgundy-950 text-white border-t-2 border-brand-gold-500/40 relative z-20">
+      <footer className="px-6 py-12 bg-gradient-to-r from-[#281327] via-[#4A2C49] to-[#5E3D5C] text-white border-t-2 border-[#D97387]/40 relative z-20">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3.5">
             <RoyalCrest size="md" />
             <div>
-              <span className="font-bold font-heading text-lg tracking-wider text-brand-gold-300">
-                SHADDI VIVAH
+              <span className="font-bold font-heading text-lg tracking-wider text-[#FAD3CE]">
+                SHAADI VIBHA
               </span>
-              <p className="text-[11px] text-gray-300">
+              <p className="text-[11px] text-gray-200">
                 {landing.footer.tagline}
               </p>
             </div>
           </div>
 
-          <div className="text-xs text-gray-300 text-center md:text-right">
+          <div className="text-xs text-gray-200 text-center md:text-right font-sans">
             <p className="font-medium">{landing.footer.copyright}</p>
-            <p className="text-[11px] text-brand-gold-400 mt-1 font-bold tracking-wider">
+            <p className="text-[11px] text-[#FAD3CE] mt-1 font-bold tracking-wider">
               {landing.footer.cities}
             </p>
           </div>

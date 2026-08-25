@@ -331,7 +331,7 @@ export const api = {
         purpose,
         status: MessageStatus.DELIVERED,
         template_name: purpose === NotificationPurpose.RSVP_REMINDER ? 'rsvp_reminder_cadence_v1' : 'travel_details_request_v1',
-        rendered_body: `Namaste ${guest?.full_name}! Friendly reminder regarding Aarav & Ananya’s wedding celebrations. Please confirm your details: https://shaddivivah.app/portal/home`,
+        rendered_body: `Namaste ${guest?.full_name}! Friendly reminder regarding Aarav & Ananya’s wedding celebrations. Please confirm your details: https://shaadivivah.app/portal/home`,
         created_at: new Date().toISOString(),
         sent_at: new Date().toISOString(),
         delivered_at: new Date().toISOString(),
@@ -488,7 +488,7 @@ export const api = {
     }, () => {
       const pendingGuests = guestsStore.filter(g => g.overall_rsvp_status === RsvpStatus.PENDING);
       const messages = pendingGuests.map(g => {
-        const body = `Namaste ${g.full_name} ji! Kindly confirm your attendance for the wedding celebrations: https://shaddivivah.app/portal/home`;
+        const body = `Namaste ${g.full_name} ji! Kindly confirm your attendance for the wedding celebrations: https://shaadivivah.app/portal/home`;
         const notif: NotificationMessage = {
           id: `notif-${Date.now()}-${g.id}`,
           guest_id: g.id,
