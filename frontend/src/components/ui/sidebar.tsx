@@ -6,22 +6,27 @@ import { usePathname } from 'next/navigation';
 import { clsx } from 'clsx';
 import {
   LayoutDashboard,
-  Users,
+  CalendarHeart,
+  ShieldCheck,
   CheckSquare,
-  Car,
-  Hotel,
+  Users,
   MessageSquare,
-  Store,
-  CreditCard,
-  Camera,
+  BarChart3,
+  PieChart,
+  Clock,
+  FileText,
+  Bookmark,
+  FolderKanban,
+  Hotel,
+  Car,
+  History,
+  Sparkles,
   Settings,
+  HelpCircle,
+  LogOut,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
-  Heart,
-  LogOut,
   Home,
-  FileText,
   Key,
 } from 'lucide-react';
 import { useEvent } from '@/context/event-context';
@@ -39,78 +44,39 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
   const { user, logout } = useAdminAuth();
   const [showEventDropdown, setShowEventDropdown] = useState(false);
 
-  const navItems = [
-    {
-      label: 'Overview',
-      href: '/admin/rsvp',
-      icon: LayoutDashboard,
-      badge: null,
-      phase: 1,
-    },
-    {
-      label: 'Guest Master',
-      href: '/admin/guests',
-      icon: Users,
-      badge: null,
-      phase: 1,
-    },
-    {
-      label: 'Travel & Arrivals',
-      href: '/admin/travel',
-      icon: Car,
-      badge: null,
-      phase: 1,
-    },
-    {
-      label: 'Room Allocations',
-      href: '/admin/rooms',
-      icon: Hotel,
-      badge: null,
-      phase: 1,
-    },
-    {
-      label: 'WhatsApp Bot',
-      href: '/admin/notifications',
-      icon: MessageSquare,
-      badge: null,
-      phase: 1,
-    },
-    {
-      label: 'Vendors Directory',
-      href: '#vendors',
-      icon: Store,
-      badge: 'Phase 2',
-      disabled: true,
-      phase: 2,
-    },
-    {
-      label: 'Milestone Payments',
-      href: '#payments',
-      icon: CreditCard,
-      badge: 'Phase 2',
-      disabled: true,
-      phase: 2,
-    },
-    {
-      label: 'Live Media Gallery',
-      href: '#gallery',
-      icon: Camera,
-      badge: 'Phase 3',
-      disabled: true,
-      phase: 3,
-    },
+  // Grouped Navigation Items (v3 Full Suite)
+  const weddingNav = [
+    { label: 'Overview', href: '/admin/rsvp', icon: LayoutDashboard, badge: null, phase: 1 },
+    { label: 'Event Details', href: '/admin/details', icon: CalendarHeart, badge: null, phase: 1 },
+    { label: 'Departments & Team', href: '/admin/departments', icon: ShieldCheck, badge: '6 Teams', phase: 1 },
+    { label: 'Checklist', href: '/admin/checklist', icon: CheckSquare, badge: '4', phase: 1 },
+    { label: 'Guest Master', href: '/admin/guests', icon: Users, badge: '300', phase: 1 },
+    { label: 'Inbox & Broadcasts', href: '/admin/notifications', icon: MessageSquare, badge: '3', phase: 1 },
+    { label: 'Reports', href: '/admin/reports', icon: BarChart3, badge: null, phase: 1 },
+    { label: 'Report Builder', href: '#report-builder', icon: PieChart, badge: 'Soon', disabled: true, phase: 2 },
+    { label: 'Showflow Schedule', href: '/admin/showflow', icon: Clock, badge: null, phase: 1 },
+    { label: 'Minutes & Decisions', href: '/admin/minutes', icon: FileText, badge: null, phase: 1 },
+    { label: 'Templates', href: '/admin/templates', icon: Bookmark, badge: '12', phase: 1 },
+    { label: 'Wedding Drive', href: '#drive', icon: FolderKanban, badge: 'Soon', disabled: true, phase: 2 },
+    { label: 'Hospitality & Rooms', href: '/admin/rooms', icon: Hotel, badge: null, phase: 1 },
+    { label: 'Travel Desk', href: '/admin/travel', icon: Car, badge: '50 Pickups', phase: 1 },
+    { label: 'Activity Log', href: '/admin/activity', icon: History, badge: '18', phase: 1 },
+  ];
+
+  const quickLinks = [
+    { label: 'All Weddings Grid', href: '/admin/weddings', icon: Sparkles },
   ];
 
   return (
     <aside
       className={clsx(
         'hidden md:flex flex-col justify-between border-r border-[#D97387]/20 bg-white/95 backdrop-blur-xl transition-all duration-300 select-none z-40 sticky top-0 h-screen shadow-luxury',
-        isCollapsed ? 'w-20' : 'w-64',
+        isCollapsed ? 'w-20' : 'w-68',
         className
       )}
     >
-      {/* Top Header & Brand */}
-      <div className="p-4 space-y-4">
+      {/* Top Header & Event Switcher (Pinned) */}
+      <div className="p-4 border-b border-[#D97387]/15 space-y-3 shrink-0">
         {/* Brand Logo / Wordmark */}
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#5E3D5C] via-[#4A2C49] to-[#281327] border border-[#D97387]/50 flex items-center justify-center text-[#FAD3CE] font-heading font-black text-sm shadow-md shrink-0">
@@ -121,7 +87,7 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
               <h1 className="font-heading font-black text-lg text-[#391F38] leading-tight tracking-wide">
                 Shaadi Vibha
               </h1>
-              <p className="text-[10px] uppercase font-bold tracking-widest text-[#D97387]">
+              <p className="text-[9px] uppercase font-bold tracking-widest text-[#D97387] font-sans">
                 Wedding Command
               </p>
             </div>
@@ -133,7 +99,7 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
           <div className="relative">
             <button
               onClick={() => setShowEventDropdown(!showEventDropdown)}
-              className="w-full p-2.5 rounded-2xl bg-[#FFF9F8] hover:bg-[#FCE5E2] border border-[#D97387]/30 text-left flex items-center justify-between transition-all group"
+              className="w-full p-2.5 rounded-2xl bg-[#FFF9F8] hover:bg-[#FCE5E2] border border-[#D97387]/30 text-left flex items-center justify-between transition-all group cursor-pointer"
             >
               <div className="truncate pr-2">
                 <span className="text-[9px] uppercase font-bold text-[#D97387] block tracking-wider font-sans">
@@ -176,10 +142,19 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
             </span>
           </div>
         )}
+      </div>
 
-        {/* Navigation Items */}
-        <nav className="space-y-1 pt-2">
-          {navItems.map((item) => {
+      {/* Scrollable Navigation Items */}
+      <div className="flex-1 overflow-y-auto p-3 space-y-5 scrollbar-thin scrollbar-thumb-[#D97387]/20">
+        {/* Section: WEDDING */}
+        <div className="space-y-1">
+          {!isCollapsed && (
+            <p className="px-3 py-1 text-[10px] uppercase font-extrabold tracking-widest text-[#7D7992] font-sans">
+              Wedding Modules
+            </p>
+          )}
+
+          {weddingNav.map((item) => {
             const isActive = pathname === item.href || (item.href !== '/admin/rsvp' && pathname?.startsWith(item.href));
             const Icon = item.icon;
 
@@ -188,15 +163,15 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
                 <div
                   key={item.label}
                   className={clsx(
-                    'flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold text-gray-400 cursor-not-allowed opacity-60 select-none',
+                    'flex items-center gap-3 px-3 py-2 rounded-2xl text-xs font-bold text-gray-400 cursor-not-allowed opacity-60 select-none font-sans',
                     isCollapsed && 'justify-center'
                   )}
-                  title={`${item.label} (Planned for ${item.badge})`}
+                  title={`${item.label} (${item.badge})`}
                 >
                   <Icon className="w-4 h-4 shrink-0 text-gray-400" />
                   {!isCollapsed && (
                     <div className="flex items-center justify-between w-full">
-                      <span>{item.label}</span>
+                      <span className="truncate">{item.label}</span>
                       <span className="text-[9px] uppercase font-mono px-1.5 py-0.2 rounded bg-gray-100 text-gray-500 border border-gray-200">
                         {item.badge}
                       </span>
@@ -211,7 +186,7 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
                 key={item.href}
                 href={item.href}
                 className={clsx(
-                  'flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold transition-all group relative',
+                  'flex items-center gap-3 px-3 py-2 rounded-2xl text-xs font-bold transition-all group relative font-sans',
                   isActive
                     ? 'bg-[#5E3D5C] text-white shadow-md'
                     : 'text-gray-700 hover:bg-[#FFF9F8] hover:text-[#5E3D5C]',
@@ -226,16 +201,70 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
                   )}
                 />
                 {!isCollapsed && (
-                  <span className="font-sans truncate tracking-tight">{item.label}</span>
+                  <div className="flex items-center justify-between w-full">
+                    <span className="truncate tracking-tight">{item.label}</span>
+                    {item.badge && (
+                      <span
+                        className={clsx(
+                          'text-[9px] font-extrabold px-1.5 py-0.2 rounded-full font-mono shrink-0 ml-1',
+                          isActive
+                            ? 'bg-[#D97387] text-white'
+                            : 'bg-[#FFF2F0] text-[#D97387] border border-[#D97387]/30'
+                        )}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                )}
+                {isCollapsed && item.badge && (
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#D97387] ring-2 ring-white" />
                 )}
               </Link>
             );
           })}
-        </nav>
+        </div>
+
+        {/* Section: QUICK LINKS */}
+        <div className="space-y-1 pt-2 border-t border-[#D97387]/15">
+          {!isCollapsed && (
+            <p className="px-3 py-1 text-[10px] uppercase font-extrabold tracking-widest text-[#7D7992] font-sans">
+              Quick Links
+            </p>
+          )}
+
+          {quickLinks.map((item) => {
+            const Icon = item.icon;
+            const isActive = pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={clsx(
+                  'flex items-center gap-3 px-3 py-2 rounded-2xl text-xs font-bold transition-all group font-sans',
+                  isActive
+                    ? 'bg-[#5E3D5C] text-white shadow-md'
+                    : 'text-gray-700 hover:bg-[#FFF9F8] hover:text-[#5E3D5C]',
+                  isCollapsed && 'justify-center'
+                )}
+                title={item.label}
+              >
+                <Icon
+                  className={clsx(
+                    'w-4 h-4 shrink-0 transition-transform group-hover:scale-110',
+                    isActive ? 'text-[#FAD3CE]' : 'text-[#D97387]'
+                  )}
+                />
+                {!isCollapsed && <span className="truncate">{item.label}</span>}
+              </Link>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Bottom Footer: User Status & Collapse Toggle */}
-      <div className="p-3 border-t border-[#D97387]/20 space-y-2">
+      {/* Bottom Footer (Pinned / Never Scrolls Away) */}
+      <div className="p-3 border-t border-[#D97387]/20 space-y-2 shrink-0 bg-white/95">
         {!isCollapsed && (
           <div className="flex items-center justify-between p-2 rounded-2xl bg-[#FFF9F8] border border-[#D97387]/20">
             <div className="truncate pr-2">
@@ -265,7 +294,7 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
           ) : (
             <>
               <ChevronLeft className="w-4 h-4 text-[#D97387]" />
-              <span>Collapse Menu</span>
+              <span>Collapse Sidebar</span>
             </>
           )}
         </button>

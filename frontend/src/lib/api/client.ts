@@ -33,7 +33,11 @@ import {
   TokenResponse,
   TransportMode,
   Venue,
+  Department,
+  DepartmentMember,
+  BroadcastFunnel,
 } from './types';
+import { MOCK_DEPARTMENTS, MOCK_BROADCASTS } from './mock-data-v3';
 
 // In-memory working copies for rich interactive changes in mock mode
 let eventsStore: Event[] = JSON.parse(JSON.stringify(MOCK_EVENTS));
@@ -42,6 +46,8 @@ let pickupsStore: Pickup[] = JSON.parse(JSON.stringify(MOCK_PICKUPS));
 let roomAllocationsStore: RoomAllocation[] = JSON.parse(JSON.stringify(MOCK_ROOM_ALLOCATIONS));
 let notificationsStore: NotificationMessage[] = JSON.parse(JSON.stringify(MOCK_NOTIFICATIONS));
 let guestDocsStore: GuestDocumentItem[] = JSON.parse(JSON.stringify(MOCK_GUEST_DOCUMENTS));
+let departmentsStore: Department[] = JSON.parse(JSON.stringify(MOCK_DEPARTMENTS));
+let broadcastsStore: BroadcastFunnel[] = JSON.parse(JSON.stringify(MOCK_BROADCASTS));
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
@@ -712,6 +718,63 @@ export const api = {
       };
       guestDocsStore.push(item);
       return item;
+    });
+  },
+
+  // -------------------------------------------------------------------------
+  // Departments & Staff Rosters (v3)
+  // -------------------------------------------------------------------------
+  async getDepartments(eventId: string): Promise<Department[]> {
+    return safeFetch(`/api/v1/admin/events/${eventId}/departments`, {}, () => {
+      return [...departmentsStore];
+    });
+  },
+
+  async assignStaffToDepartment(
+    eventId: string,
+    departmentId: string,
+    member: { name: string; role: string; phone: string; email: string; is_lead: boolean }
+  ): Promise<Department> {
+    return safeFetch(`/api/v1/admin/events/${eventId}/departments/${departmentId}/staff`, {
+      method: 'POST',
+      body: JSON.stringify(member),
+    }, () => {
+      const dept = departmentsStore.find(d => d.id === departmentId);
+      if (!dept) throw new Error('Department not found');
+      const initials = member.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      const newMember: DepartmentMember = {
+        id: `m-${Date.now()}`,
+        name: member.name,
+        role: member.role,
+        phone: member.phone,
+        email: member.email,
+        is_lead: member.is_lead,
+        avatar_initials: initials,
+        open_tasks_count: 0,
+        tasks_assigned: [],
+      };
+      dept.members.push(newMember);
+      dept.members_count = dept.members.length;
+      return { ...dept };
+    });
+  },
+
+  // -------------------------------------------------------------------------
+  // Broadcasts & WhatsApp Funnel (v3)
+  // -------------------------------------------------------------------------
+  async getBroadcasts(eventId: string): Promise<BroadcastFunnel[]> {
+    return safeFetch(`/api/v1/admin/events/${eventId}/broadcasts`, {}, () => {
+      return [...broadcastsStore];
+    });
+  },
+
+  async triggerBroadcastReminder(eventId: string, broadcastId: string): Promise<{ dispatched_count: number }> {
+    return safeFetch(`/api/v1/admin/events/${eventId}/broadcasts/${broadcastId}/remind`, {
+      method: 'POST',
+    }, () => {
+      const bc = broadcastsStore.find(b => b.id === broadcastId);
+      const count = bc ? bc.non_responders.length : 15;
+      return { dispatched_count: count };
     });
   },
 };

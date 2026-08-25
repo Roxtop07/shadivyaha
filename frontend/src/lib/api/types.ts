@@ -476,3 +476,56 @@ export interface GuestDocumentItem {
   file_size_kb: number;
   preview_url?: string;
 }
+
+// ---------------------------------------------------------------------------
+// Departments & Staff Modules (v3)
+// ---------------------------------------------------------------------------
+
+export interface DepartmentMember {
+  id: string;
+  name: string;
+  role: string;
+  phone: string;
+  email: string;
+  is_lead: boolean;
+  avatar_initials?: string;
+  tasks_assigned?: string[];
+  open_tasks_count?: number;
+}
+
+export interface Department {
+  id: string;
+  event_id: string;
+  name: string;
+  slug: string;
+  description: string;
+  color: string;
+  head_name: string;
+  head_role: string;
+  head_phone: string;
+  head_avatar?: string;
+  members_count: number;
+  open_tasks_count: number;
+  members: DepartmentMember[];
+}
+
+export interface BroadcastFunnel {
+  id: string;
+  event_id: string;
+  title: string;
+  purpose: string;
+  channel: 'whatsapp' | 'sms';
+  sent_at: string;
+  sent_count: number;
+  opened_count: number;
+  responded_count: number;
+  preview_text: string;
+  non_responders: {
+    id: string;
+    name: string;
+    phone: string;
+    side: string;
+    pax: number;
+  }[];
+}
+
