@@ -10,7 +10,7 @@ import {
 import { EventProvider, useEvent } from '@/context/event-context';
 import {
   Users,
-  CalendarCheck,
+  LayoutDashboard,
   Car,
   Hotel,
   MessageSquare,
@@ -23,11 +23,10 @@ import {
   Search,
   Menu,
   X,
-  Store,
-  CreditCard,
 } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
+import { AdminSidebar } from '@/components/ui/sidebar';
 import { LanguageSelector } from '@/components/ui/language-selector';
 import { useI18n } from '@/context/i18n-context';
 import { clsx } from 'clsx';
@@ -47,39 +46,12 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
 
-  const navItems = [
-    {
-      label: dict.admin.nav.guests,
-      href: '/admin/guests',
-      icon: <Users className="w-4 h-4" />,
-      badge: 'Master',
-    },
-    {
-      label: dict.admin.nav.rsvp,
-      href: '/admin/rsvp',
-      icon: <CalendarCheck className="w-4 h-4" />,
-    },
-    {
-      label: dict.admin.nav.travel,
-      href: '/admin/travel',
-      icon: <Car className="w-4 h-4" />,
-      badge: 'Live SOP',
-    },
-    {
-      label: dict.admin.nav.rooms,
-      href: '/admin/rooms',
-      icon: <Hotel className="w-4 h-4" />,
-    },
-    {
-      label: dict.admin.nav.notifications,
-      href: '/admin/notifications',
-      icon: <MessageSquare className="w-4 h-4" />,
-    },
-  ];
-
-  const phase2Items = [
-    { label: 'Vendor Directory', icon: <Store className="w-4 h-4" />, phase: 'Phase 2' },
-    { label: 'Payments & Milestones', icon: <CreditCard className="w-4 h-4" />, phase: 'Phase 2' },
+  const mobileNavItems = [
+    { label: 'Overview', href: '/admin/rsvp', icon: LayoutDashboard },
+    { label: 'Guests', href: '/admin/guests', icon: Users },
+    { label: 'Travel', href: '/admin/travel', icon: Car },
+    { label: 'Rooms', href: '/admin/rooms', icon: Hotel },
+    { label: 'WhatsApp', href: '/admin/notifications', icon: MessageSquare },
   ];
 
   const filteredEvents = events.filter(e =>
@@ -89,251 +61,176 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#F8F5EE]/70 flex flex-col">
-      {/* Top Persistent Header */}
-      <header className="sticky top-0 z-30 bg-regal-gradient text-white border-b border-brand-burgundy-900 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* Brand Logo & Event Switcher */}
-            <div className="flex items-center gap-4">
-              <Link href="/admin/guests" className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-brand-burgundy-800 border border-brand-gold-400 flex items-center justify-center text-brand-gold-300 font-serif font-black text-lg shadow-sm">
-                  SV
-                </div>
-                <div className="hidden sm:block">
-                  <span className="font-heading font-black tracking-wide text-white text-base block leading-none">
-                    SHADDI VIVAH
+    <div className="min-h-screen bg-[#FBF7F2] text-gray-900 flex">
+      {/* Persistent Left Sidebar for Desktop */}
+      <AdminSidebar />
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Top Utility Header */}
+        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-brand-gold-300/60 shadow-xs">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between h-16">
+              {/* Mobile Brand & Switcher */}
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  className="md:hidden p-2 rounded-xl bg-brand-ivory-100 text-brand-maroon-900 border border-brand-gold-300"
+                >
+                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                </button>
+
+                <div className="md:hidden flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-xl bg-brand-maroon-700 text-brand-gold-300 font-heading font-black flex items-center justify-center text-xs">
+                    SV
+                  </div>
+                  <span className="font-heading font-bold text-sm text-brand-maroon-950">
+                    Shaadi Vibha
                   </span>
-                  <span className="text-[9px] uppercase tracking-widest text-brand-gold-300 font-semibold">
-                    Ops Command
-                  </span>
                 </div>
-              </Link>
 
-              <div className="h-6 w-px bg-white/20 hidden sm:block" />
-
-              {/* Event Switcher Button */}
-              <button
-                onClick={() => setIsSwitcherOpen(true)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-brand-gold-400/40 text-left transition-all cursor-pointer group"
-              >
-                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                <div className="max-w-[200px] sm:max-w-[260px] truncate">
-                  <p className="text-[10px] uppercase font-bold text-brand-gold-300 tracking-wider">
-                    Active Wedding
-                  </p>
-                  <p className="text-xs font-semibold text-white truncate font-sans">
-                    {activeEvent ? activeEvent.name : 'Select Wedding'}
-                  </p>
-                </div>
-                <ChevronDown className="w-4 h-4 text-brand-gold-300 group-hover:translate-y-0.5 transition-transform shrink-0" />
-              </button>
-            </div>
-
-            {/* Right: Language Selector & Staff User Profile */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              <LanguageSelector variant="pill" />
-
-              <div className="hidden md:flex items-center gap-2.5 px-3 py-1 rounded-lg bg-white/10 border border-white/10">
-                <div className="w-7 h-7 rounded-full bg-brand-gold-500 text-brand-burgundy-950 font-bold text-xs flex items-center justify-center font-heading">
-                  {user?.label ? user.label[0] : 'K'}
-                </div>
-                <div className="text-left">
-                  <p className="text-xs font-semibold text-white leading-none">
-                    {user?.label || 'Coordinator'}
-                  </p>
-                  <p className="text-[10px] text-brand-gold-300 capitalize mt-0.5">
-                    {user?.role || 'Staff Lead'}
-                  </p>
-                </div>
+                {/* Event Switcher Button */}
+                <button
+                  onClick={() => setIsSwitcherOpen(true)}
+                  className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-brand-ivory-100 hover:bg-brand-ivory-200 border border-brand-gold-300/80 text-left transition-all cursor-pointer group"
+                >
+                  <div className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                  <div className="max-w-[200px] truncate">
+                    <p className="text-[9px] uppercase font-bold text-brand-gold-800 tracking-wider">
+                      Active Wedding
+                    </p>
+                    <p className="text-xs font-bold text-brand-maroon-950 truncate font-sans">
+                      {activeEvent ? activeEvent.name : 'Select Wedding'}
+                    </p>
+                  </div>
+                  <ChevronDown className="w-3.5 h-3.5 text-brand-gold-700 group-hover:translate-y-0.5 transition-transform shrink-0" />
+                </button>
               </div>
 
-              <button
-                onClick={logout}
-                title="Sign out"
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-brand-gold-200 hover:text-white transition-colors"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
+              {/* Right Utility: Multilingual Selector & User Profile */}
+              <div className="flex items-center gap-2 sm:gap-3">
+                <LanguageSelector variant="pill" />
 
-              {/* Mobile menu toggle */}
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden p-2 rounded-lg bg-white/10 text-white"
-              >
-                {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
+                <div className="hidden sm:flex items-center gap-2.5 px-3 py-1 rounded-xl bg-brand-ivory-100 border border-brand-gold-300">
+                  <div className="w-6 h-6 rounded-full bg-brand-maroon-700 text-white font-bold text-[10px] flex items-center justify-center font-heading">
+                    {user?.label ? user.label[0] : 'S'}
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs font-bold text-brand-maroon-950 leading-none">
+                      {user?.label || 'Coordinator'}
+                    </p>
+                    <p className="text-[9px] text-brand-gold-800 uppercase font-mono mt-0.5">
+                      {user?.role || 'Lead Ops'}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={logout}
+                  title="Sign out"
+                  className="p-2 rounded-xl bg-brand-ivory-100 hover:bg-brand-rose-100 text-brand-rose-700 border border-brand-gold-300 transition-colors"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Desktop Navigation Tabs */}
-        <div className="hidden md:block bg-brand-burgundy-950/80 border-t border-brand-burgundy-900/60 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <nav className="flex space-x-1 py-1">
-              {navItems.map(item => {
+          {/* Mobile Drawer */}
+          {isMobileMenuOpen && (
+            <div className="md:hidden bg-white border-t border-brand-gold-200 p-4 space-y-2 shadow-xl">
+              {mobileNavItems.map(item => {
                 const isActive = pathname === item.href;
+                const Icon = item.icon;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
                     className={clsx(
-                      'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-150',
+                      'flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all',
                       isActive
-                        ? 'bg-brand-burgundy-700 text-white shadow-xs border border-brand-gold-500/50'
-                        : 'text-gray-300 hover:text-white hover:bg-white/5'
+                        ? 'bg-brand-maroon-700 text-white shadow-xs'
+                        : 'text-gray-700 hover:bg-brand-ivory-100'
                     )}
                   >
-                    <span className={isActive ? 'text-brand-gold-300' : 'text-gray-400'}>
-                      {item.icon}
-                    </span>
+                    <Icon className="w-4 h-4" />
                     <span>{item.label}</span>
-                    {item.badge && (
-                      <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-brand-gold-400/20 text-brand-gold-300 border border-brand-gold-400/40">
-                        {item.badge}
-                      </span>
-                    )}
                   </Link>
                 );
               })}
-            </nav>
-
-            {/* Reserved Phase 2 Nav items */}
-            <div className="flex items-center gap-2 py-1 opacity-50">
-              {phase2Items.map(item => (
-                <div
-                  key={item.label}
-                  title="Enabled in Phase 2"
-                  className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] text-gray-400 cursor-not-allowed"
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                  <span className="text-[9px] px-1 py-0.2 rounded bg-white/10 text-gray-400">
-                    {item.phase}
-                  </span>
-                </div>
-              ))}
             </div>
-          </div>
-        </div>
+          )}
+        </header>
 
-        {/* Mobile Navigation Drawer */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden bg-brand-burgundy-950 border-t border-brand-burgundy-800 p-4 space-y-2">
-            {navItems.map(item => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={clsx(
-                    'flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold',
-                    isActive
-                      ? 'bg-brand-burgundy-700 text-white'
-                      : 'text-gray-300 hover:bg-white/10'
-                  )}
-                >
-                  <div className="flex items-center gap-3">
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </div>
-                  {item.badge && (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-brand-gold-400/20 text-brand-gold-300">
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </header>
-
-      {/* Main Page Body */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {children}
-      </main>
+        {/* Dynamic Page Content */}
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          {children}
+        </main>
+      </div>
 
       {/* Event Switcher Modal */}
       <Modal
         isOpen={isSwitcherOpen}
         onClose={() => setIsSwitcherOpen(false)}
-        title="Switch Active Wedding Project"
-        subtitle="Select the wedding event you want to manage across all ops screens."
-        maxWidth="xl"
+        title="Switch Active Wedding Celebration"
       >
         <div className="space-y-4">
-          {/* Search bar */}
           <div className="relative">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search wedding name, code, city..."
+              placeholder="Search wedding by couple names, city, or event code..."
               value={eventSearch}
               onChange={e => setEventSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-burgundy-600"
+              className="w-full pl-10 pr-4 py-2.5 bg-brand-ivory-50 border border-brand-gold-300 rounded-2xl text-xs focus:ring-1 focus:ring-brand-maroon-600 focus:outline-none"
             />
           </div>
 
-          {/* Events List */}
-          <div className="space-y-2.5 max-h-96 overflow-y-auto">
-            {filteredEvents.map(evt => {
-              const isSelected = evt.id === activeEventId;
+          <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
+            {filteredEvents.map(event => {
+              const isSelected = event.id === activeEventId;
               return (
                 <div
-                  key={evt.id}
+                  key={event.id}
                   onClick={() => {
-                    setActiveEventId(evt.id);
+                    setActiveEventId(event.id);
                     setIsSwitcherOpen(false);
                   }}
                   className={clsx(
-                    'p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between',
+                    'p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between',
                     isSelected
-                      ? 'bg-brand-burgundy-50 border-brand-burgundy-600 shadow-sm'
-                      : 'bg-white hover:bg-gray-50 border-gray-200'
+                      ? 'border-brand-maroon-700 bg-brand-maroon-50/70 ring-1 ring-brand-maroon-600 shadow-2xs'
+                      : 'border-brand-gold-200 bg-white hover:border-brand-gold-400 hover:bg-brand-ivory-50'
                   )}
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-heading font-bold text-brand-burgundy-950 text-base">
-                        {evt.name}
+                      <span className="font-heading font-black text-sm text-brand-maroon-950">
+                        {event.name}
                       </span>
-                      {isSelected && (
-                        <span className="text-[10px] uppercase font-bold bg-brand-burgundy-700 text-white px-2 py-0.5 rounded-full">
-                          Active
-                        </span>
-                      )}
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-brand-gold-100 text-brand-gold-900 font-bold border border-brand-gold-300">
+                        {event.code}
+                      </span>
                     </div>
 
                     <div className="flex items-center gap-4 text-xs text-gray-500">
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-brand-gold-600" />
-                        {evt.start_date} to {evt.end_date}
+                        <MapPin className="w-3.5 h-3.5 text-brand-gold-700" />
+                        {event.primary_city || 'Jaipur'}
                       </span>
-                      {evt.primary_city && (
-                        <span className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-brand-gold-600" />
-                          {evt.primary_city}
-                        </span>
-                      )}
-                      <span className="font-mono text-gray-400">
-                        {evt.code}
+                      <span className="flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-brand-gold-700" />
+                        Oct 24–26, 2026
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    {isSelected ? (
-                      <div className="w-6 h-6 rounded-full bg-brand-burgundy-700 text-white flex items-center justify-center">
-                        <Check className="w-4 h-4" />
-                      </div>
-                    ) : (
-                      <Button variant="outline" size="sm">
-                        Select
-                      </Button>
-                    )}
-                  </div>
+                  {isSelected && (
+                    <div className="w-6 h-6 rounded-full bg-brand-maroon-700 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                    </div>
+                  )}
                 </div>
               );
             })}

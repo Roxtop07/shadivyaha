@@ -1,4 +1,2 @@
-# Shaddi Vivah — Frontend Style Guide & Design System
-**Status:** Active Production Standard • **Tech Stack:** Next.js 14, Tailwind CSS, Framer Motion, TypeScript
-
-Please refer to the root `STYLE_GUIDE.md` for complete design tokens, typography scales, motion standards, and component examples.
+# Shaadi Vibha — Frontend Style Guide & Design Tokens (v2)
+Please refer to the root [STYLE_GUIDE.md](file:///Users/manish/Developer/shaddi_vivah/STYLE_GUIDE.md) for complete token tables, AI imagery guidelines, and sidebar navigation architecture.

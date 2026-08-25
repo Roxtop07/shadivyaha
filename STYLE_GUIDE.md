@@ -1,124 +1,63 @@
-# Shaddi Vivah — Design System & Style Guide
-**Version:** 1.0.0 • **Audience:** Core Engineering & Product Design Teams • **Status:** Active Standard
+# Shaadi Vibha — UI/UX Design System & Rationale (v2)
+**Status:** Active Production Standard • **Tech Stack:** Next.js 14, Tailwind CSS, Framer Motion, TypeScript
 
 ---
 
-## 1. Brand Philosophy & Design Feeling
+## 1. Chosen Color Theme: Option A — Ivory & Maroon
 
-Shaddi Vivah is built for high-stakes, luxury Indian destination weddings. The visual language must balance **warmth, ceremonial elegance, and high-velocity operational clarity**:
+We have fully committed to **Option A: Classic Indian Wedding Elegance**. Every screen follows strict role discipline: one dominant accent for structure, one secondary accent for decoration, and a desaturated status set.
 
-- **Feeling to Aim For:** Like a bespoke royal invitation delivered by a 5-star concierge, not a generic gray SaaS admin panel.
-- **Audience 1 (Coordinators & Planners):** Working under live event pressure. Information must be scannable at a glance, with visual progress indicators replacing raw numbers.
-- **Audience 2 (Couples & Guests):** Expecting a frictionless, celebratory experience with zero learning curve.
-
----
-
-## 2. Color Palette & Semantic Tokens
-
-We use a disciplined, warm wedding-adjacent palette. Never use stark white (`#FFFFFF`) as an unmitigated background or default browser status pastels.
-
-| Token Name | Hex Code | Role & Usage |
+| Token | Hex Code | Semantic Role & Discipline |
 |---|---|---|
-| **Canvas Background** | `#FAF7F2` | Soft ivory canvas background for all main screens |
-| **Surface Raised** | `#FFFFFF` | Frosted glass cards (`bg-white/95 backdrop-blur-xl`) |
-| **Surface Inset** | `#F4EFE6` / `#EFE7D8` | Recessed containers, table tracks, and progress grooves |
-| **Regal Burgundy (Primary)** | `#4E0E1B` / `#7F182C` | Editorial headers, primary action buttons, royal badges |
-| **Antique Gold (Accent)** | `#CBA034` / `#DEB95D` | 24K gold foil borders, active indicators, spotlight glow |
-| **Emerald Jewel (Success)** | `#165441` / `#0D3528` | Confirmed RSVP status, verified IDs, 100% SOP milestones |
-| **Warm Amber (Warning/Pending)**| `#D97706` / `#FEF3C7` | Pending responder reminders, tentative attendees |
-| **Deep Rose (Decline/Regret)** | `#9C243B` / `#FEE2E2` | Politely declined RSVPs, cancelled pickups |
+| **Canvas Background** | `#FBF7F2` | Warm ivory/off-white canvas for all screens (never stark cold white) |
+| **Primary Accent (Maroon)** | `#7A2E3A` / `#4A121D` | Structure: Headings, primary action buttons, active navigation states |
+| **Secondary Accent (Muted Gold)** | `#C9A15C` / `#DFB76C` | Decoration only: Delicate borders, icons, progress highlights |
+| **Confirmed / Success (Sage Green)** | `#2E6F54` (bg: `#EAF3EF`) | Soft desaturated sage for confirmed attendance, completed SOP steps, verified IDs |
+| **Pending / Attention (Terracotta)** | `#C86D51` (bg: `#FBECE7`) | Warm terracotta for pending responders and tasks needing coordinator follow-up |
+| **Declined / Regret (Dusty Rose)** | `#A3485E` (bg: `#F8EBEF`) | Desaturated dusty rose for polite declines and cancellations (never loud red) |
 
 ---
 
-## 3. Typography Hierarchy
+## 2. AI-Generated Imagery Principles
 
-We pair an editorial serif with ceremonial presence against an ultra-clean, legible modern sans-serif for numerical data.
+AI-generated imagery is integrated purposefully as an **editorial decorative layer** rather than generic stock photography:
 
-```
-Display / Headings: 'Cinzel', 'Playfair Display', serif (Letter-spacing: -0.01em)
-Body & Operational Data: 'Plus Jakarta Sans', system-ui, sans-serif
-Monospace Tracking: 'ui-monospace', 'SFMono-Regular', Menlo (Flight/Train codes, OTPs, Room numbers)
-```
-
-- **Rule 1:** Use serif fonts (`font-heading`) **only** for wedding titles, couple names, and section headers.
-- **Rule 2:** **Never** use serif fonts for dense tabular numbers, timestamps, or phone inputs. Use bold `font-sans` or `font-mono`.
+1. **Event Cards Fallback (`/images/event_placeholder.jpg`):** When no couple photo is provided, an elegant watercolor illustration with a Jaipur palace arch and maroon rose bouquet is displayed. Real photos take priority when uploaded.
+2. **Landing & Login Hero Backdrop (`/images/hero_bg.jpg`):** Subtle ambient texture with warm fairy lights and royal floral arch, layered at 20-25% opacity with CSS blend mode so text and buttons maintain maximum contrast.
+3. **Guest Portal Welcome Header (`/images/guest_welcome.jpg`):** Royal arch frame celebrating the couple's destination wedding right upon login.
+4. **Empty States (`/images/empty_arrivals.jpg`):** Warm watercolor vintage wedding car illustration for "No pickups scheduled today".
+5. **Operational Rule:** Generated imagery *never* replaces or obscures operational numbers, status pills, or interactive buttons.
 
 ---
 
-## 4. Visual Explanation vs. Raw Numbers (Core Paradigm)
+## 3. Persistent Left Sidebar Navigation
 
-Never display plain numbers in gray boxes (e.g. *"8 Confirmed / 3 Regret"* or *"1/75 Received"*). Every stat must provide visual context:
+Navigation is anchored to a persistent left-hand sidebar once logged in:
 
-### 4.1 RSVP Status (`StackedBar` & `CircularProgress`)
-- Display total headcount with a proportional 4-color horizontal stacked bar (`#165441` Confirmed, `#CBA034` Pending, `#D97706` Maybe, `#9C243B` Declined).
-- Prominent percentage ring (`CircularProgress size="lg"`) with fast count-up animation (`< 300ms`).
+### Admin Sidebar:
+- **Header:** Shaadi Vibha wordmark + `SV` royal monogram seal
+- **Active Event Switcher:** Dropdown displaying current wedding with instant search
+- **Navigation Menu:**
+  - `Overview` (`/admin/rsvp` / overview dashboard)
+  - `Guest Master` (`/admin/guests` — photo-forward cards + Excel round-trip)
+  - `Travel & Arrivals` (`/admin/travel` — live flight tracking & 7-step SOP)
+  - `Room Allocations` (`/admin/rooms` — palace suite assignments)
+  - `WhatsApp Bot` (`/admin/notifications` — automated concierge)
+  - `Vendors Directory` *(Phase 2 — displayed grayed with "Phase 2" badge)*
+  - `Milestone Payments` *(Phase 2 — displayed grayed with "Phase 2" badge)*
+  - `Live Media Gallery` *(Phase 3 — displayed grayed with "Phase 3" badge)*
+- **Footer:** Coordinator profile badge + Expand/Collapse toggle (`w-64` expanded vs `w-20` compact icon-only).
 
-### 4.2 Guest Communication Rings (`CircularProgress`)
-- Display circular progress rings for countdown reminders, ceremony invitations, and RSVP confirmations instead of text fractions like `6/8`.
-
-### 4.3 Travel Arrival Volume (`DayHeatStrip` & `DonutChart`)
-- Day-by-day arrival heat strip showing daily distribution (Thu, Fri, Sat, Sun) so coordinators instantly identify peak arrival hours.
-- Segmented SVG Donut chart displaying fleet mode share (Flights, Trains, Private Cars, Cabs).
-
-### 4.4 Guest ID Verification (`StackedBar`)
-- 3-segment progress indicator (Govt ID Uploaded / Partially Received / Missing).
-
----
-
-## 5. Reusable Component Catalog
-
-### 1. `SpotlightCard` (`components/ui/spotlight-card.tsx`)
-Mouse-tracking radial golden spotlight illumination over frosted glass cards.
-```tsx
-<SpotlightCard className="p-6 rounded-3xl">
-  {children}
-</SpotlightCard>
-```
-
-### 2. `ShinyButton` (`components/ui/shiny-button.tsx`)
-Framer-motion physics button with animated light sweep sheen.
-```tsx
-<ShinyButton variant="gold" size="md" rightIcon={<ArrowRight />}>
-  Confirm RSVP
-</ShinyButton>
-```
-
-### 3. `CircularProgress` (`components/ui/circular-progress.tsx`)
-Animated SVG progress ring with count-up center values.
-```tsx
-<CircularProgress value={85} max={100} color="emerald" valueFormat="percent" />
-```
-
-### 4. `StackedBar` (`components/ui/stacked-bar.tsx`)
-Proportional multi-segment horizontal progress bar.
-```tsx
-<StackedBar segments={rsvpSegments} total={400} height="lg" showLegend={true} />
-```
-
-### 5. `DayHeatStrip` (`components/ui/day-heat-strip.tsx`)
-Daily timeline volume strip for travel and event logistics.
-```tsx
-<DayHeatStrip days={heatDays} selectedDate="2026-08-22" onSelectDate={handleSelect} />
-```
-
-### 6. `GuidedWalkthrough` (`components/ui/guided-walkthrough.tsx`)
-Dismissible 4-step coordinator quick-start tour in plain language.
-```tsx
-<GuidedWalkthrough />
-```
+### Guest Sidebar:
+- Minimal 5-item shell: `Home & Schedule`, `My Travel & Pickup`, `RSVP Attendance`, `My Room & Keys`, `Govt ID Upload`.
 
 ---
 
-## 6. Motion & Micro-Interaction Standards
+## 4. Simplicity & Non-Technical Usability Rules
 
-- **Snappy Durations:** All state-change transitions, check-offs, and count-up animations must complete in under **`300ms`**. Never slow down a live event coordinator.
-- **Spring Physics:** Hover effects use `type: 'spring', stiffness: 400, damping: 17`.
-- **Purposeful Feedback:** Ticking an SOP step produces an instantaneous green checkmark, optimistic timestamp badge, and a toast notification with the coordinator's name.
+Every screen is designed so a non-technical family member or coordinator understands the situation in **3 seconds**:
 
----
-
-## 7. Phase 2 & 3 Extension Guidelines
-
-When building future modules, preserve these exact tokens:
-- **Phase 2 (Vendor Directory & Milestone Payments):** Use `EventCard` and `StackedBar` for budget utilization vs contract milestones.
-- **Phase 3 (Media Gallery & Real-Time Photo Stream):** Use `SpotlightCard` with gold foil borders and circular progress upload indicators.
+1. **One Headline Stat per Section:** Instead of a cluttered grid of 6 equal boxes, lead with one prominent statement (e.g. *"**185 of 300** guests have confirmed they are coming"*) with a single proportional progress bar.
+2. **Say It in Plain Words:** Every metric is backed by a conversational sentence (e.g. *"**63 guests** haven't responded yet — 1-click WhatsApp reminder queued"*).
+3. **Color Communicates Before Reading:** Sage green indicates healthy progress; warm terracotta flags items needing attention.
+4. **Progressive Disclosure:** Essential headline summaries are presented first; deep itemized tables and filters are one tap deeper.

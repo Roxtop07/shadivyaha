@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { PickupStatus, RoomAllocationStatus, RsvpStatus } from '@/lib/api/types';
 
-interface StatusPillProps {
+export interface StatusPillProps {
   type: 'rsvp' | 'pickup' | 'room' | 'vip' | 'custom';
   status?: string;
   label?: string;
@@ -30,100 +30,104 @@ export function StatusPill({
   size = 'md',
 }: StatusPillProps) {
   let displayLabel = label || status || '';
-  let badgeColor = 'bg-gray-100 text-gray-700 border-gray-200';
+  let badgeColor = 'bg-brand-ivory-100 text-gray-700 border-brand-gold-200';
   let Icon: React.ReactNode = null;
 
   if (type === 'rsvp') {
     switch (status) {
       case RsvpStatus.ATTENDING:
-        displayLabel = label || 'Attending';
-        badgeColor = 'bg-emerald-50 text-emerald-800 border-emerald-300/80';
-        Icon = <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />;
+        displayLabel = label || 'Confirmed Coming';
+        badgeColor = 'bg-brand-sage-50 text-brand-sage-800 border-brand-sage-300';
+        Icon = <CheckCircle2 className="w-3.5 h-3.5 text-brand-sage-600" />;
         break;
+      case RsvpStatus.DECLINED:
       case RsvpStatus.NOT_ATTENDING:
-        displayLabel = label || 'Declined';
-        badgeColor = 'bg-rose-50 text-rose-800 border-rose-300/80';
-        Icon = <XCircle className="w-3.5 h-3.5 text-rose-600" />;
+        displayLabel = label || 'Cannot Attend';
+        badgeColor = 'bg-brand-rose-50 text-brand-rose-800 border-brand-rose-300';
+        Icon = <XCircle className="w-3.5 h-3.5 text-brand-rose-600" />;
         break;
       case RsvpStatus.TENTATIVE:
-        displayLabel = label || 'Tentative';
-        badgeColor = 'bg-amber-50 text-amber-800 border-amber-300/80';
-        Icon = <Clock className="w-3.5 h-3.5 text-amber-600" />;
+        displayLabel = label || 'Reviewing Dates';
+        badgeColor = 'bg-brand-gold-100 text-brand-gold-900 border-brand-gold-300';
+        Icon = <Clock className="w-3.5 h-3.5 text-brand-gold-700" />;
         break;
       case RsvpStatus.PENDING:
       default:
-        displayLabel = label || 'Pending';
-        badgeColor = 'bg-amber-50/80 text-amber-700 border-amber-200';
-        Icon = <Clock className="w-3.5 h-3.5 text-amber-500" />;
+        displayLabel = label || 'Awaiting Reply';
+        badgeColor = 'bg-brand-terracotta-50 text-brand-terracotta-800 border-brand-terracotta-300';
+        Icon = <Clock className="w-3.5 h-3.5 text-brand-terracotta-600" />;
         break;
     }
   } else if (type === 'pickup') {
     switch (status) {
       case PickupStatus.GUEST_MET:
-        displayLabel = label || 'Arrived';
-        badgeColor = 'bg-emerald-50 text-emerald-800 border-emerald-400';
-        Icon = <UserCheck className="w-3.5 h-3.5 text-emerald-600" />;
+        displayLabel = label || 'Guest Met & Received';
+        badgeColor = 'bg-brand-sage-50 text-brand-sage-800 border-brand-sage-300';
+        Icon = <UserCheck className="w-3.5 h-3.5 text-brand-sage-600" />;
         break;
       case PickupStatus.EN_ROUTE:
-        displayLabel = label || 'In Progress';
-        badgeColor = 'bg-blue-50 text-blue-800 border-blue-300';
-        Icon = <Car className="w-3.5 h-3.5 text-blue-600 animate-pulse" />;
+        displayLabel = label || 'On The Way to Palace';
+        badgeColor = 'bg-sky-50 text-sky-800 border-sky-300';
+        Icon = <Car className="w-3.5 h-3.5 text-sky-600" />;
         break;
       case PickupStatus.ASSIGNED:
-        displayLabel = label || 'Assigned';
-        badgeColor = 'bg-purple-50 text-purple-800 border-purple-300';
-        Icon = <Clock className="w-3.5 h-3.5 text-purple-600" />;
+        displayLabel = label || 'Chauffeur Assigned';
+        badgeColor = 'bg-brand-gold-100 text-brand-gold-900 border-brand-gold-300';
+        Icon = <Clock className="w-3.5 h-3.5 text-brand-gold-700" />;
         break;
       case PickupStatus.NO_SHOW:
-        displayLabel = label || 'Issue Flagged';
-        badgeColor = 'bg-red-50 text-red-800 border-red-400';
-        Icon = <AlertTriangle className="w-3.5 h-3.5 text-red-600" />;
+        displayLabel = label || 'Flight / Train Delayed';
+        badgeColor = 'bg-brand-rose-50 text-brand-rose-800 border-brand-rose-300';
+        Icon = <AlertTriangle className="w-3.5 h-3.5 text-brand-rose-600" />;
         break;
       case PickupStatus.DROPPED:
-        displayLabel = label || 'Dropped at Hotel';
-        badgeColor = 'bg-teal-50 text-teal-800 border-teal-300';
-        Icon = <Building className="w-3.5 h-3.5 text-teal-600" />;
+        displayLabel = label || 'Arrived at Palace';
+        badgeColor = 'bg-brand-sage-50 text-brand-sage-800 border-brand-sage-300';
+        Icon = <Building className="w-3.5 h-3.5 text-brand-sage-600" />;
         break;
       case PickupStatus.UNASSIGNED:
       default:
-        displayLabel = label || 'Not Started';
-        badgeColor = 'bg-gray-100 text-gray-700 border-gray-300';
+        displayLabel = label || 'Pickup Not Started';
+        badgeColor = 'bg-brand-ivory-100 text-gray-600 border-brand-gold-200';
         Icon = <Clock className="w-3.5 h-3.5 text-gray-500" />;
         break;
     }
   } else if (type === 'room') {
     switch (status) {
       case RoomAllocationStatus.ASSIGNED:
-        displayLabel = label || 'Assigned';
-        badgeColor = 'bg-emerald-50 text-emerald-800 border-emerald-300';
-        Icon = <Building className="w-3.5 h-3.5 text-emerald-600" />;
-        break;
       case RoomAllocationStatus.CHECKED_IN:
-        displayLabel = label || 'Checked In';
-        badgeColor = 'bg-blue-50 text-blue-800 border-blue-300';
-        Icon = <UserCheck className="w-3.5 h-3.5 text-blue-600" />;
+        displayLabel = label || 'Suite Assigned';
+        badgeColor = 'bg-brand-sage-50 text-brand-sage-800 border-brand-sage-300';
+        Icon = <Building className="w-3.5 h-3.5 text-brand-sage-600" />;
         break;
       case RoomAllocationStatus.HELD:
+        displayLabel = label || 'Suite Reserved';
+        badgeColor = 'bg-brand-gold-100 text-brand-gold-900 border-brand-gold-300';
+        Icon = <Clock className="w-3.5 h-3.5 text-brand-gold-700" />;
+        break;
       default:
-        displayLabel = label || 'Held / Unassigned';
-        badgeColor = 'bg-amber-50 text-amber-800 border-amber-200';
-        Icon = <Clock className="w-3.5 h-3.5 text-amber-500" />;
+        displayLabel = label || 'Pending Room Allocation';
+        badgeColor = 'bg-brand-terracotta-50 text-brand-terracotta-800 border-brand-terracotta-300';
+        Icon = <Clock className="w-3.5 h-3.5 text-brand-terracotta-600" />;
         break;
     }
   } else if (type === 'vip') {
-    displayLabel = label || 'VIP GUEST';
-    badgeColor = 'bg-gradient-to-r from-amber-100 via-amber-50 to-amber-100 text-amber-900 border-amber-300 shadow-sm';
-    Icon = <Sparkles className="w-3.5 h-3.5 text-amber-600" />;
+    displayLabel = label || 'VIP Family Guest';
+    badgeColor = 'bg-brand-gold-100 text-brand-maroon-900 border-brand-gold-400 font-extrabold';
+    Icon = <Sparkles className="w-3.5 h-3.5 text-brand-gold-700" />;
   }
 
-  const sizeClasses = size === 'sm' ? 'text-[11px] px-2 py-0.5 gap-1' : 'text-xs px-2.5 py-1 gap-1.5';
+  const sizeClasses = {
+    sm: 'text-[10px] px-2 py-0.5 gap-1',
+    md: 'text-xs px-2.5 py-1 gap-1.5',
+  };
 
   return (
     <span
       className={clsx(
-        'inline-flex items-center font-medium rounded-full border shadow-2xs',
+        'inline-flex items-center font-bold rounded-full border shadow-2xs select-none transition-colors font-sans',
         badgeColor,
-        sizeClasses,
+        sizeClasses[size],
         className
       )}
     >

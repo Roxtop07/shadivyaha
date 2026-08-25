@@ -175,10 +175,10 @@ export default function RootLandingPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-black font-heading text-brand-burgundy-950 tracking-wider">
-                  SHADDI VIVAH
+                  SHAADI VIBHA
                 </h1>
                 <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-brand-gold-100 to-brand-gold-200 text-brand-burgundy-950 text-[10px] font-extrabold uppercase border border-brand-gold-400 shadow-2xs">
-                  ROYAL V1.0
+                  LUXURY OPS
                 </span>
               </div>
               <p className="text-[10px] text-brand-gold-800 tracking-widest uppercase font-extrabold font-sans">
@@ -188,15 +188,22 @@ export default function RootLandingPage() {
           </Link>
 
           {/* Center Links with Subtle Underline Transitions */}
-          <nav className="hidden lg:flex items-center gap-8 text-xs font-extrabold text-gray-800 tracking-wider uppercase">
-            <a href="#dual-portals" className="hover:text-brand-burgundy-800 transition-colors">{landing.nav.portals}</a>
-            <a href="#rituals" className="hover:text-brand-burgundy-800 transition-colors">Ceremonies</a>
-            <a href="#workflow-sop" className="hover:text-brand-burgundy-800 transition-colors">{landing.nav.sop}</a>
-            <a href="#whatsapp-automation" className="hover:text-brand-burgundy-800 transition-colors">{landing.nav.whatsapp}</a>
-            <a href="#security" className="hover:text-brand-burgundy-800 transition-colors">{landing.nav.security}</a>
+          <nav className="hidden md:flex items-center space-x-7 text-xs font-bold text-gray-700">
+            <a href="#portals" className="hover:text-brand-burgundy-900 transition-colors">
+              {landing.nav.portals}
+            </a>
+            <a href="#sop" className="hover:text-brand-burgundy-900 transition-colors">
+              {landing.nav.sop}
+            </a>
+            <a href="#whatsapp" className="hover:text-brand-burgundy-900 transition-colors">
+              {landing.nav.whatsapp}
+            </a>
+            <a href="#security" className="hover:text-brand-burgundy-900 transition-colors">
+              {landing.nav.security}
+            </a>
           </nav>
 
-          {/* Action CTAs & Language Selector */}
+          {/* Action CTAs & Multilingual Selector */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             <LanguageSelector variant="button" />
 
@@ -217,6 +224,15 @@ export default function RootLandingPage() {
       {/* Main Hero Section */}
       <main className="flex-1 relative z-10">
         <section className="relative px-6 pt-10 pb-20 overflow-hidden">
+          {/* Subtle AI-Generated Background Artwork */}
+          <div className="absolute inset-0 -z-20 opacity-25 mix-blend-multiply pointer-events-none">
+            <img
+              src="/images/hero_bg.jpg"
+              alt="Palace Wedding"
+              className="w-full h-full object-cover object-center filter blur-[1px]"
+            />
+          </div>
+
           {/* Ambient Royal Palace Glows */}
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-gradient-to-tr from-brand-gold-300/35 via-brand-burgundy-300/25 to-brand-gold-100/20 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-glow" />
 

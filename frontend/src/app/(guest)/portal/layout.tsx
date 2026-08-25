@@ -5,21 +5,20 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { GuestAuthProvider, useGuestAuth } from '@/context/guest-auth-context';
 import {
-  Sparkles,
   Calendar,
   Car,
   CheckSquare,
   Hotel,
   FileText,
-  Globe,
   LogOut,
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { LanguageSelector } from '@/components/ui/language-selector';
+import { GuestSidebar } from '@/components/ui/sidebar';
 
 function GuestPortalLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { guestName, eventName, eventCode, language, setLanguage, dict, logout, token } = useGuestAuth();
+  const { guestName, dict, logout } = useGuestAuth();
 
   // If on login page, render plain without navigation shell
   if (pathname === '/portal/login') {
@@ -55,34 +54,35 @@ function GuestPortalLayoutContent({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#1E252B] flex flex-col justify-between selection:bg-brand-gold-200">
-      {/* Mobile-First App Shell (Max width constraint on desktop for authentic mobile app feel) */}
-      <div className="w-full max-w-lg mx-auto bg-[#FAF7F2] min-h-screen flex flex-col shadow-2xl relative border-x border-brand-gold-200/50 pb-24">
+    <div className="min-h-screen bg-[#FBF7F2] text-gray-900 flex justify-center selection:bg-brand-gold-200">
+      {/* Desktop Persistent Left Sidebar */}
+      <GuestSidebar />
+
+      {/* Main App Container */}
+      <div className="w-full max-w-xl flex flex-col min-h-screen bg-[#FBF7F2] shadow-2xl relative border-x border-brand-gold-200/50 pb-24 md:pb-8">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-30 bg-regal-gradient text-white px-4 py-3.5 shadow-md flex items-center justify-between">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-brand-gold-300/80 px-4 py-3 shadow-xs flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-brand-burgundy-800 border border-brand-gold-400 flex items-center justify-center text-brand-gold-300 font-serif font-black text-sm">
+            <div className="w-8 h-8 rounded-xl bg-brand-maroon-700 text-brand-gold-300 font-heading font-black text-xs flex items-center justify-center shadow-xs">
               SV
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-brand-gold-300 font-bold leading-none">
-                GUEST PORTAL
+              <p className="text-[9px] uppercase tracking-widest text-brand-gold-800 font-bold leading-none">
+                Shaadi Vibha Pass
               </p>
-              <h1 className="text-xs font-bold text-white truncate max-w-[200px] mt-0.5 font-sans">
+              <h1 className="text-xs font-bold text-brand-maroon-950 truncate max-w-[180px] mt-0.5 font-sans">
                 {guestName ? `Namaste, ${guestName}` : 'Welcome Guest'}
               </h1>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Multilingual Selector for 10 Indian Languages */}
             <LanguageSelector variant="pill" />
 
-            {/* Logout */}
             <button
               onClick={logout}
               title="Logout"
-              className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+              className="md:hidden p-1.5 rounded-xl bg-brand-ivory-100 hover:bg-brand-rose-100 text-brand-rose-700 border border-brand-gold-200 transition-colors"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -94,8 +94,8 @@ function GuestPortalLayoutContent({ children }: { children: React.ReactNode }) {
           {children}
         </main>
 
-        {/* Bottom Fixed Tab Navigation (Mobile App Bar) */}
-        <nav className="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-white/95 backdrop-blur-md border-t border-brand-gold-300/80 px-2 py-1.5 pb-safe flex items-center justify-around z-40 shadow-lg">
+        {/* Bottom Fixed Tab Navigation for Mobile */}
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 max-w-xl mx-auto bg-white/95 backdrop-blur-md border-t border-brand-gold-300/80 px-2 py-1.5 flex items-center justify-around z-40 shadow-lg">
           {tabs.map(tab => {
             const isActive = pathname === tab.href;
             return (
@@ -103,25 +103,25 @@ function GuestPortalLayoutContent({ children }: { children: React.ReactNode }) {
                 key={tab.href}
                 href={tab.href}
                 className={clsx(
-                  'flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-150 relative min-w-[56px]',
+                  'flex flex-col items-center justify-center p-1.5 rounded-xl transition-all duration-150 relative min-w-[56px]',
                   isActive
-                    ? 'text-brand-burgundy-900 font-bold'
-                    : 'text-gray-400 hover:text-gray-700 font-medium'
+                    ? 'text-brand-maroon-800 font-bold'
+                    : 'text-gray-500 hover:text-brand-maroon-700'
                 )}
               >
                 <div
                   className={clsx(
-                    'p-1 rounded-lg transition-transform',
-                    isActive && 'text-brand-burgundy-700 -translate-y-0.5'
+                    'p-1 rounded-xl transition-colors',
+                    isActive ? 'bg-brand-maroon-50 text-brand-maroon-700' : 'text-gray-400'
                   )}
                 >
                   {tab.icon}
                 </div>
-                <span className="text-[10px] tracking-tight whitespace-nowrap">
+                <span className="text-[10px] mt-0.5 tracking-tight font-medium">
                   {tab.label}
                 </span>
                 {isActive && (
-                  <span className="w-1 h-1 rounded-full bg-brand-burgundy-700 absolute bottom-0" />
+                  <span className="absolute -top-1 w-6 h-0.5 rounded-full bg-brand-maroon-700" />
                 )}
               </Link>
             );
