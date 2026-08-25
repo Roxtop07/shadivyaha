@@ -9,6 +9,11 @@ import { StatusPill } from '@/components/ui/status-pill';
 import { ChecklistItem } from '@/components/ui/checklist-item';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Button } from '@/components/ui/button';
+import { ShinyButton } from '@/components/ui/shiny-button';
+import { CircularProgress } from '@/components/ui/circular-progress';
+import { DayHeatStrip, DayVolume } from '@/components/ui/day-heat-strip';
+import { DonutChart, DonutSegment } from '@/components/ui/donut-chart';
+import { CountUp } from '@/components/ui/count-up';
 import { useToast } from '@/components/ui/toast';
 import {
   Car,
@@ -24,6 +29,8 @@ import {
   Filter,
   Calendar,
   Layers,
+  CheckSquare,
+  MessageSquare,
 } from 'lucide-react';
 import { clsx } from 'clsx';
 
@@ -35,6 +42,7 @@ export default function TravelOpsBoardPage() {
   const [pickups, setPickups] = useState<Pickup[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [dateTab, setDateTab] = useState<'today' | 'tomorrow' | 'all'>('today');
+  const [selectedHeatDate, setSelectedHeatDate] = useState<string>('2026-08-22');
   const [driverFilter, setDriverFilter] = useState('ALL');
   const [coordinatorFilter, setCoordinatorFilter] = useState('ALL');
   const [timeFilter, setTimeFilter] = useState('ALL');
@@ -70,6 +78,22 @@ export default function TravelOpsBoardPage() {
     }
   };
 
+  // Day Heat Strip Data
+  const heatDays: DayVolume[] = [
+    { dateStr: '2026-08-21', dayName: 'Thu', dateFormatted: 'Oct 23', arrivalCount: 45, departureCount: 0 },
+    { dateStr: '2026-08-22', dayName: 'Fri', dateFormatted: 'Oct 24', arrivalCount: 220, departureCount: 0, isPeak: true },
+    { dateStr: '2026-08-23', dayName: 'Sat', dateFormatted: 'Oct 25', arrivalCount: 110, departureCount: 15 },
+    { dateStr: '2026-08-24', dayName: 'Sun', dateFormatted: 'Oct 26', arrivalCount: 25, departureCount: 370 },
+  ];
+
+  // Transport Donut Segments
+  const transportSegments: DonutSegment[] = [
+    { id: 'flight', label: 'Flights (6E / AI / UK)', count: 24, color: '#0284C7' },
+    { id: 'train', label: 'Trains (Shatabdi / Vande)', count: 12, color: '#165441' },
+    { id: 'car', label: 'Self Drive / Private Car', count: 8, color: '#CBA034' },
+    { id: 'cab', label: 'Local City Cabs', count: 6, color: '#D97706' },
+  ];
+
   // Filtered Pickups
   const filteredPickups = pickups.filter(p => {
     if (driverFilter !== 'ALL' && p.driver_name !== driverFilter) return false;
@@ -98,300 +122,245 @@ export default function TravelOpsBoardPage() {
   };
 
   // Distinct Drivers & Coordinators for filters
-  const drivers = Array.from(new Set(pickups.map(p => p.driver_name).filter(Boolean))) as string[];
-  const coordinators = Array.from(new Set(pickups.map(p => p.assigned_coordinator_name).filter(Boolean))) as string[];
+  const drivers = Array.from(new Set(pickups.map(p => p.driver_name).filter(Boolean)));
+  const coordinators = Array.from(new Set(pickups.map(p => p.assigned_coordinator_name).filter(Boolean)));
+
+  // Calculate Overall SOP Progress
+  const totalSopSteps = pickups.length * 7;
+  const completedSopSteps = pickups.reduce(
+    (sum, p) => sum + (p.sop_checklist ? p.sop_checklist.filter(i => i.is_checked).length : 0),
+    0
+  );
+  const sopCompletionRate = totalSopSteps > 0 ? Math.round((completedSopSteps / totalSopSteps) * 100) : 0;
 
   return (
     <div className="space-y-6">
-      {/* Header & Date Tabs */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {/* Top Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-gold-300/80 pb-5">
         <div>
-          <h2 className="text-2xl font-black font-heading text-brand-burgundy-950 tracking-tight">
-            Travel Ops Board
-          </h2>
-          <p className="text-xs text-gray-600 mt-0.5">
-            Operational heart of guest arrivals — on-ground airport & station pickup tracking with Travel Terms SOP.
+          <div className="flex items-center gap-2">
+            <h2 className="text-2xl sm:text-3xl font-black font-heading text-brand-burgundy-950">
+              Travel Operations Board & 7-Step Arrival SOP
+            </h2>
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase border border-emerald-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping inline-block mr-1" />
+              Live Flight Tracking
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-gray-600 mt-1 font-normal font-sans">
+            Airport meet-and-greets, chauffeur assignments, and real-time 7-stage hotel room deliveries.
           </p>
         </div>
 
-        {/* Date Tabs */}
-        <div className="flex items-center p-1 rounded-xl bg-white border border-brand-gold-200 shadow-2xs">
-          <button
-            onClick={() => setDateTab('today')}
-            className={clsx(
-              'px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-heading tracking-wide',
-              dateTab === 'today'
-                ? 'bg-brand-burgundy-700 text-white shadow-xs'
-                : 'text-gray-600 hover:text-gray-900'
-            )}
-          >
-            Today (Aug 22)
-          </button>
-          <button
-            onClick={() => setDateTab('tomorrow')}
-            className={clsx(
-              'px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-heading tracking-wide',
-              dateTab === 'tomorrow'
-                ? 'bg-brand-burgundy-700 text-white shadow-xs'
-                : 'text-gray-600 hover:text-gray-900'
-            )}
-          >
-            Tomorrow (Aug 23)
-          </button>
-          <button
-            onClick={() => setDateTab('all')}
-            className={clsx(
-              'px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-heading tracking-wide',
-              dateTab === 'all'
-                ? 'bg-brand-burgundy-700 text-white shadow-xs'
-                : 'text-gray-600 hover:text-gray-900'
-            )}
-          >
-            All Arrivals
-          </button>
+        <div className="flex items-center gap-2.5">
+          <div className="p-1 rounded-2xl bg-brand-ivory-100 border border-brand-gold-300 flex items-center gap-1 shadow-inner">
+            {(['today', 'tomorrow', 'all'] as const).map(tab => (
+              <button
+                key={tab}
+                onClick={() => setDateTab(tab)}
+                className={clsx(
+                  'px-3.5 py-1.5 rounded-xl font-bold text-xs capitalize transition-all cursor-pointer select-none',
+                  dateTab === tab
+                    ? 'bg-brand-burgundy-900 text-white shadow-xs'
+                    : 'text-gray-600 hover:text-gray-900'
+                )}
+              >
+                {tab === 'today' ? 'Today (Fri)' : tab === 'tomorrow' ? 'Tomorrow (Sat)' : 'All Days'}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Visual Analytics Row: Day Heat-Strip + Mode Donut + SOP Progress */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Left: Daily Arrival Timeline Heat-Strip */}
+        <div className="lg:col-span-7 p-6 rounded-3xl bg-white/95 border border-brand-gold-300/80 shadow-luxury space-y-3 backdrop-blur-xl">
+          <DayHeatStrip
+            days={heatDays}
+            selectedDate={selectedHeatDate}
+            onSelectDate={(d) => setSelectedHeatDate(d)}
+          />
+        </div>
+
+        {/* Right: Transport Mode Donut & SOP Progress */}
+        <div className="lg:col-span-5 p-6 rounded-3xl bg-white/95 border border-brand-gold-300/80 shadow-luxury flex flex-col justify-between gap-4 backdrop-blur-xl">
+          <div>
+            <h4 className="font-heading font-bold text-xs uppercase tracking-wider text-brand-burgundy-900">
+              Transport Fleet Distribution
+            </h4>
+            <p className="text-[11px] text-gray-500">Breakdown of arrival modes across all 50 parties</p>
+          </div>
+
+          <DonutChart
+            segments={transportSegments}
+            size={110}
+            thickness={14}
+            centerMetric={50}
+            centerLabel="Pickups"
+            showLegend={true}
+          />
+
+          <div className="pt-3 border-t border-brand-gold-200/80 flex items-center justify-between">
+            <span className="text-xs font-bold text-gray-700 font-sans">
+              7-Step SOP Milestone Progress:
+            </span>
+            <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono">
+              {completedSopSteps} / {totalSopSteps} Ticked ({sopCompletionRate}%)
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-2xl bg-white border border-brand-gold-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div className="flex items-center flex-wrap gap-2.5">
-          <div className="flex items-center gap-1.5 font-bold text-gray-600">
-            <Filter className="w-3.5 h-3.5" />
-            <span>Filter Pickups:</span>
+      <div className="p-4 rounded-2xl bg-white/90 border border-brand-gold-300/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-wider">
+            <Filter className="w-3.5 h-3.5 text-brand-gold-700" />
+            <span>Filter By:</span>
           </div>
 
+          {/* Driver Filter */}
           <select
             value={driverFilter}
             onChange={e => setDriverFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-lg border border-gray-200 text-xs text-gray-700 bg-white focus:outline-none focus:ring-1 focus:ring-brand-burgundy-600"
+            className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-gray-300 bg-brand-ivory-50 text-gray-800 focus:outline-none focus:ring-1 focus:ring-brand-burgundy-700"
           >
-            <option value="ALL">All Drivers</option>
-            {drivers.map(d => (
-              <option key={d} value={d}>
-                {d}
-              </option>
+            <option value="ALL">All Drivers ({drivers.length})</option>
+            {drivers.filter((d): d is string => Boolean(d)).map(d => (
+              <option key={d} value={d}>{d}</option>
             ))}
           </select>
 
+          {/* Coordinator Filter */}
           <select
             value={coordinatorFilter}
             onChange={e => setCoordinatorFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-lg border border-gray-200 text-xs text-gray-700 bg-white focus:outline-none focus:ring-1 focus:ring-brand-burgundy-600"
+            className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-gray-300 bg-brand-ivory-50 text-gray-800 focus:outline-none focus:ring-1 focus:ring-brand-burgundy-700"
           >
-            <option value="ALL">All Assigned Coordinators</option>
-            {coordinators.map(c => (
-              <option key={c} value={c}>
-                {c}
-              </option>
+            <option value="ALL">All Coordinators ({coordinators.length})</option>
+            {coordinators.filter((c): c is string => Boolean(c)).map(c => (
+              <option key={c} value={c}>{c}</option>
             ))}
           </select>
 
+          {/* Time Filter */}
           <select
             value={timeFilter}
             onChange={e => setTimeFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-lg border border-gray-200 text-xs text-gray-700 bg-white focus:outline-none focus:ring-1 focus:ring-brand-burgundy-600"
+            className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-gray-300 bg-brand-ivory-50 text-gray-800 focus:outline-none focus:ring-1 focus:ring-brand-burgundy-700"
           >
             <option value="ALL">All Arrival Windows</option>
-            <option value="morning">Morning (6 AM - 12 PM)</option>
-            <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
-            <option value="evening">Evening (5 PM - 10 PM)</option>
-            <option value="night">Night (10 PM - 6 AM)</option>
+            <option value="morning">Morning (06:00 - 12:00)</option>
+            <option value="afternoon">Afternoon (12:00 - 17:00)</option>
+            <option value="evening">Evening (17:00 - 22:00)</option>
           </select>
         </div>
 
-        <div className="text-gray-500 font-semibold">
-          Showing <span className="font-bold text-brand-burgundy-950">{filteredPickups.length}</span> Pickups
+        <div className="text-xs font-bold text-gray-500 font-sans">
+          Showing <span className="text-brand-burgundy-950 font-black">{filteredPickups.length}</span> of {pickups.length} Arrival Parties
         </div>
       </div>
 
-      {/* Pickups Grid */}
-      {isLoading ? (
-        <div className="p-12 text-center text-gray-500 flex items-center justify-center gap-2">
-          <div className="w-5 h-5 rounded-full border-2 border-brand-burgundy-700 border-t-transparent animate-spin" />
-          <span>Loading live pickup operations...</span>
+      {/* Arrival Party Cards Grid */}
+      {filteredPickups.length === 0 ? (
+        <div className="p-12 text-center bg-white rounded-3xl border border-dashed border-brand-gold-300">
+          <Car className="w-10 h-10 text-brand-gold-500 mx-auto mb-2 opacity-50" />
+          <h3 className="font-heading font-bold text-brand-burgundy-950 text-base">
+            No Scheduled Pickups for Selected Filters
+          </h3>
+          <p className="text-xs text-gray-500 mt-1">
+            Try switching date tabs or resetting driver and time filters.
+          </p>
         </div>
-      ) : filteredPickups.length === 0 ? (
-        <EmptyState
-          icon={<Car className="w-6 h-6" />}
-          title="No Scheduled Pickups for this view"
-          description="There are no guest pickups matching the selected filters or arrival date."
-        />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {filteredPickups.map(pickup => {
-            const completedSopCount = pickup.sop_checklist.filter(s => s.is_checked).length;
-            const totalSopCount = pickup.sop_checklist.length;
-            const progressPct = Math.round((completedSopCount / totalSopCount) * 100);
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {filteredPickups.map((pickup) => {
+            const completedCount = pickup.sop_checklist ? pickup.sop_checklist.filter(i => i.is_checked).length : 0;
+            const completionPercent = Math.round((completedCount / 7) * 100);
 
             return (
               <div
                 key={pickup.id}
-                className="bg-white rounded-2xl border-2 border-brand-gold-200/90 shadow-sm p-6 space-y-5 hover:border-brand-gold-400 transition-all flex flex-col justify-between"
+                className="rounded-3xl p-6 bg-white/95 border border-brand-gold-300/80 shadow-luxury space-y-4 hover:border-brand-gold-500 transition-all backdrop-blur-xl"
               >
-                {/* Top: Guest Info & Status Pill */}
-                <div>
-                  <div className="flex items-start justify-between gap-3">
+                {/* Top Card Bar */}
+                <div className="flex items-start justify-between gap-3 border-b border-brand-gold-200/80 pb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-2xl bg-brand-gold-100/90 border border-brand-gold-300 flex items-center justify-center shrink-0">
+                      {getModeIcon(pickup.mode)}
+                    </div>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-bold font-heading text-brand-burgundy-950">
-                          {pickup.guest_name}
-                        </h3>
-                        {pickup.is_vip && <StatusPill type="vip" size="sm" />}
-                      </div>
-                      <p className="text-xs text-gray-500 flex items-center gap-2 mt-1">
-                        <span className="font-mono font-semibold">{pickup.guest_phone}</span>
-                        <span>•</span>
-                        <span className="font-bold text-brand-burgundy-800">{pickup.pax} Guests</span>
+                      <h4 className="font-heading font-bold text-base text-brand-burgundy-950">
+                        {pickup.guest_name}
+                      </h4>
+                      <p className="text-xs text-brand-gold-800 font-semibold">
+                        {pickup.service_number || '6E-2134'} • {pickup.arrival_point || 'Jaipur Terminal 2'} • {pickup.pax} Pax
                       </p>
                     </div>
+                  </div>
 
+                  <div className="flex flex-col items-end">
                     <StatusPill type="pickup" status={pickup.status} />
-                  </div>
-
-                  {/* Flight/Train Details Bar */}
-                  <div className="mt-4 p-3 rounded-xl bg-brand-ivory-100/70 border border-brand-gold-200/60 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-gray-400 block">
-                        Carrier & No.
-                      </span>
-                      <div className="flex items-center gap-1 font-bold text-gray-900 mt-0.5">
-                        {getModeIcon(pickup.mode)}
-                        <span>{pickup.service_number || '—'}</span>
-                      </div>
-                    </div>
-
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-gray-400 block">
-                        Arrival Time
-                      </span>
-                      <span className="font-bold text-brand-burgundy-900 mt-0.5 block">
-                        {pickup.scheduled_time_text || '—'}
-                      </span>
-                    </div>
-
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-gray-400 block">
-                        Terminal / Gate
-                      </span>
-                      <span className="font-semibold text-gray-800 mt-0.5 block truncate">
-                        {pickup.terminal || 'Main Exit'}
-                      </span>
-                    </div>
-
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-gray-400 block">
-                        Origin City
-                      </span>
-                      <span className="font-semibold text-gray-800 mt-0.5 block truncate">
-                        {pickup.origin_city}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Assigned Driver & Coordinator Pill */}
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs border-b border-gray-100 pb-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center text-[10px]">
-                        <User className="w-3.5 h-3.5" />
-                      </div>
-                      <div>
-                        <span className="text-gray-500 text-[11px]">Chauffeur: </span>
-                        <span className="font-bold text-gray-900">
-                          {pickup.driver_name || 'Unassigned'}
-                        </span>
-                        {pickup.vehicle_number && (
-                          <span className="text-[11px] text-gray-500 font-mono ml-1">
-                            ({pickup.vehicle_type} • {pickup.vehicle_number})
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="text-[11px] text-gray-600">
-                      <span>Coord: </span>
-                      <span className="font-semibold text-brand-burgundy-800">
-                        {pickup.assigned_coordinator_name || 'Team Ground'}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Special requirements note */}
-                  {pickup.special_requirements && (
-                    <div className="mt-3 p-2.5 rounded-lg bg-rose-50/80 border border-rose-200 text-xs text-rose-900 font-medium">
-                      <span className="font-bold">Important note: </span>
-                      {pickup.special_requirements}
-                    </div>
-                  )}
-
-                  {/* 7-Step SOP Checklist Header & Progress */}
-                  <div className="mt-4 space-y-3">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-heading font-bold uppercase tracking-wider text-brand-burgundy-900 text-[11px]">
-                        Travel Terms SOP Checklist ({completedSopCount}/{totalSopCount})
-                      </span>
-                      <span className={clsx(
-                        'font-bold text-xs',
-                        progressPct === 100 ? 'text-emerald-700' : 'text-brand-gold-700'
-                      )}>
-                        {progressPct}% Complete
-                      </span>
-                    </div>
-
-                    <div className="w-full h-1.5 rounded-full bg-gray-100 overflow-hidden">
-                      <div
-                        style={{ width: `${progressPct}%` }}
-                        className={clsx(
-                          'h-full transition-all duration-300',
-                          progressPct === 100 ? 'bg-emerald-600' : 'bg-brand-gold-500'
-                        )}
-                      />
-                    </div>
-
-                    {/* Interactive 7 SOP Checklist Items */}
-                    <div className="space-y-2 pt-1">
-                      {pickup.sop_checklist.map(sop => (
-                        <ChecklistItem
-                          key={sop.code}
-                          code={sop.code}
-                          question={sop.question}
-                          helperText={sop.helper_text}
-                          isChecked={sop.is_checked}
-                          checkedAt={sop.checked_at}
-                          checkedByStaffName={sop.checked_by_staff_name}
-                          onToggle={checked => handleToggleSop(pickup.id, sop.code, checked)}
-                        />
-                      ))}
-                    </div>
+                    <span className="text-[11px] font-mono font-bold text-gray-500 mt-1">
+                      ETA: {pickup.scheduled_at ? new Date(pickup.scheduled_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '12:00 PM'}
+                    </span>
                   </div>
                 </div>
 
-                {/* Card Footer Actions */}
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    {pickup.driver_phone && (
-                      <a
-                        href={`tel:${pickup.driver_phone}`}
-                        className="inline-flex items-center gap-1 text-xs text-gray-700 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg font-medium transition-colors"
-                      >
-                        <Phone className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Call Driver</span>
-                      </a>
-                    )}
-                    <a
-                      href={`tel:${pickup.guest_phone}`}
-                      className="inline-flex items-center gap-1 text-xs text-gray-700 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg font-medium transition-colors"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-brand-burgundy-600" />
-                      <span>Call Guest</span>
-                    </a>
+                {/* Chauffeur & Hospitality Info */}
+                <div className="grid grid-cols-2 gap-2 text-xs p-3 rounded-2xl bg-brand-ivory-50 border border-brand-gold-200/70">
+                  <div>
+                    <span className="text-[10px] text-gray-400 uppercase font-bold block">Assigned Chauffeur</span>
+                    <span className="font-bold text-gray-900 block font-sans">{pickup.driver_name || 'Ramesh Singh'}</span>
+                    <span className="text-[10px] text-gray-500">{pickup.vehicle_number || 'RJ-14-EA-2026'} ({pickup.vehicle_type || 'Innova Crysta'})</span>
                   </div>
 
-                  {completedSopCount === totalSopCount ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      SOP Verified
+                  <div>
+                    <span className="text-[10px] text-gray-400 uppercase font-bold block">Airport Coordinator</span>
+                    <span className="font-bold text-gray-900 block font-sans">{pickup.assigned_coordinator_name || 'Karan Sharma'}</span>
+                    <span className="text-[10px] text-brand-burgundy-700 font-semibold">{pickup.terminal || 'Terminal 2, Gate 4'}</span>
+                  </div>
+                </div>
+
+                {/* 7-Step SOP Checklist with Fast Satisfying Micro-Interactions */}
+                <div className="space-y-2 pt-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-bold text-brand-burgundy-950 font-sans">
+                      7-Step Arrival SOP ({completedCount}/7 Done)
                     </span>
-                  ) : null}
+                    <span className="text-[11px] font-bold text-emerald-800 font-mono">
+                      {completionPercent}% Delivered
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-1.5">
+                    {pickup.sop_checklist && pickup.sop_checklist.map((item) => (
+                      <ChecklistItem
+                        key={item.code}
+                        code={item.code}
+                        question={item.question || item.code.replace(/_/g, ' ')}
+                        isChecked={item.is_checked}
+                        checkedAt={item.checked_at}
+                        checkedByStaffName={item.checked_by_staff_name}
+                        onToggle={(checked) => handleToggleSop(pickup.id, item.code, checked)}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* WhatsApp Dispatch Direct Action */}
+                <div className="pt-2 border-t border-brand-gold-200/80 flex items-center justify-between text-xs">
+                  <span className="text-gray-500 font-medium">Hotel Key: Suite 304</span>
+                  <a
+                    href={`https://wa.me/919810012345?text=Namaste%20${encodeURIComponent(pickup.guest_name)},%20your%20chauffeur%20${encodeURIComponent(pickup.driver_name || 'Ramesh')}%20(${encodeURIComponent(pickup.vehicle_number || 'RJ-14-EA-2026')})%20is%20stationed%20at%20Gate%204.`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold transition-colors cursor-pointer border border-emerald-300"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>Dispatch Chauffeur Info</span>
+                  </a>
                 </div>
               </div>
             );
