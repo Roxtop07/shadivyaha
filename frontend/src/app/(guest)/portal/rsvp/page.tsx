@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useGuestAuth } from '@/context/guest-auth-context';
 import { api } from '@/lib/api/client';
 import { EventFunction, GuestPortalOverview, RsvpStatus } from '@/lib/api/types';
-import { Button } from '@/components/ui/button';
+import { ShinyButton } from '@/components/ui/shiny-button';
 import { useToast } from '@/components/ui/toast';
 import {
   CheckSquare,
@@ -15,6 +15,8 @@ import {
   Heart,
   Save,
   Calendar,
+  Sparkles,
+  MapPin,
 } from 'lucide-react';
 import { clsx } from 'clsx';
 
@@ -98,26 +100,26 @@ export default function GuestRsvpPage() {
   const maxPax = overview?.guest.pax || 4;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 select-none font-sans">
       {/* Title */}
       <div>
-        <h2 className="text-xl font-bold font-heading text-brand-burgundy-950">
-          {dict.portal.rsvp.title}
+        <h2 className="text-xl sm:text-2xl font-black font-heading text-[#391F38]">
+          {dict?.portal?.rsvp?.title || 'RSVP & Ceremony Attendance'}
         </h2>
-        <p className="text-xs text-gray-500 mt-0.5">
-          {dict.portal.rsvp.subtitle}
+        <p className="text-xs text-gray-600 mt-0.5">
+          {dict?.portal?.rsvp?.subtitle || 'Please let us know which ceremonies your party will be attending.'}
         </p>
       </div>
 
       {/* Confirmed Banner */}
       {isSaved && (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950 flex items-start gap-3 shadow-xs animate-fadeIn">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-[#EAF3EF] border border-[#C7DFD4] text-[#1C4D39] flex items-start gap-3 shadow-xs">
+          <CheckCircle2 className="w-5 h-5 text-[#2E6F54] shrink-0 mt-0.5" />
           <div className="text-xs">
             <p className="font-bold text-sm">
-              {dict.portal.rsvp.confirmedBadge}!
+              {dict?.portal?.rsvp?.confirmedBadge || 'Attendance Confirmed!'}
             </p>
-            <p className="text-emerald-800 mt-0.5">
+            <p className="text-[#245943] mt-0.5">
               Thank you! Your ceremony attendance and catering headcount have been recorded.
             </p>
           </div>
@@ -136,52 +138,52 @@ export default function GuestRsvpPage() {
               <div
                 key={fn.id}
                 className={clsx(
-                  'p-4 rounded-2xl border-2 transition-all space-y-3 bg-white',
+                  'p-4 sm:p-5 rounded-3xl border-2 transition-all space-y-3 bg-white shadow-luxury',
                   isAttending
-                    ? 'border-emerald-300 shadow-2xs'
-                    : 'border-gray-200 bg-gray-50/50'
+                    ? 'border-[#2E6F54]/60 ring-1 ring-[#2E6F54]/30'
+                    : 'border-gray-200 bg-[#FAF6F6]'
                 )}
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <h4 className="font-heading font-bold text-sm text-brand-burgundy-950">
+                    <h4 className="font-heading font-black text-base text-[#391F38]">
                       {fn.name}
                     </h4>
                     <p className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
-                      <Calendar className="w-3.5 h-3.5 text-brand-gold-600" />
-                      {fn.function_date} • {fn.venue_note || 'Palace Lawns'}
+                      <Calendar className="w-3.5 h-3.5 text-[#D97387]" />
+                      <span>{fn.function_date || 'Oct 24, 2026'} • {fn.venue_note || 'Baradari Palace Lawns'}</span>
                     </p>
                   </div>
                 </div>
 
-                {/* Attending / Not Attending Toggle Buttons */}
+                {/* Attending / Not Attending Toggle Buttons (min 48px touch targets) */}
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <button
                     type="button"
                     onClick={() => handleToggleStatus(fn.id, RsvpStatus.ATTENDING)}
                     className={clsx(
-                      'p-2.5 rounded-xl border flex items-center justify-center gap-1.5 font-bold transition-all',
+                      'min-h-[48px] p-2.5 rounded-2xl border flex items-center justify-center gap-1.5 font-bold transition-all cursor-pointer select-none',
                       isAttending
-                        ? 'bg-emerald-700 text-white border-emerald-800 shadow-xs'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-200'
+                        ? 'bg-[#2E6F54] text-white border-[#2E6F54] shadow-xs'
+                        : 'bg-[#FFF9F8] text-gray-700 hover:bg-[#EAF3EF] border-gray-200'
                     )}
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>{dict.portal.rsvp.attending}</span>
+                    <span>{dict?.portal?.rsvp?.attending || 'Will Attend'}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleToggleStatus(fn.id, RsvpStatus.NOT_ATTENDING)}
                     className={clsx(
-                      'p-2.5 rounded-xl border flex items-center justify-center gap-1.5 font-bold transition-all',
+                      'min-h-[48px] p-2.5 rounded-2xl border flex items-center justify-center gap-1.5 font-bold transition-all cursor-pointer select-none',
                       !isAttending
-                        ? 'bg-rose-700 text-white border-rose-800 shadow-xs'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-200'
+                        ? 'bg-[#873142] text-white border-[#873142] shadow-xs'
+                        : 'bg-[#FFF9F8] text-gray-700 hover:bg-[#F8EBEF] border-gray-200'
                     )}
                   >
                     <XCircle className="w-4 h-4" />
-                    <span>{dict.portal.rsvp.notAttending}</span>
+                    <span>{dict?.portal?.rsvp?.notAttending || 'Cannot Attend'}</span>
                   </button>
                 </div>
 
@@ -189,13 +191,13 @@ export default function GuestRsvpPage() {
                 {isAttending && maxPax > 1 && (
                   <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-xs">
                     <span className="text-gray-600 font-medium">
-                      {dict.portal.rsvp.headcountPrompt}
+                      {dict?.portal?.rsvp?.headcountPrompt || 'Number of Guests Attending:'}
                     </span>
                     <div className="flex items-center gap-1.5">
                       <select
                         value={answer.pax}
                         onChange={e => handlePaxChange(fn.id, Number(e.target.value))}
-                        className="px-3 py-1 rounded-lg border border-gray-300 font-bold text-xs bg-white focus:ring-1 focus:ring-brand-burgundy-600"
+                        className="px-3 py-1.5 rounded-xl border border-gray-300 font-bold text-xs bg-[#FFF9F8] focus:ring-1 focus:ring-[#5E3D5C]"
                       >
                         {Array.from({ length: maxPax }, (_, i) => i + 1).map(num => (
                           <option key={num} value={num}>
@@ -212,46 +214,48 @@ export default function GuestRsvpPage() {
         </div>
 
         {/* Dietary & Wishes Card */}
-        <div className="p-4 rounded-2xl bg-white border border-brand-gold-200/90 shadow-2xs space-y-3 text-xs">
+        <div className="p-4 sm:p-5 rounded-3xl bg-white border border-[#D97387]/20 shadow-luxury space-y-3 text-xs">
           <div>
             <label className="block font-bold text-gray-700 mb-1 flex items-center gap-1.5">
-              <Utensils className="w-3.5 h-3.5 text-brand-gold-600" />
-              {dict.portal.rsvp.dietaryTitle}
+              <Utensils className="w-3.5 h-3.5 text-[#D97387]" />
+              <span>{dict?.portal?.rsvp?.dietaryTitle || 'Dietary & Food Preferences'}</span>
             </label>
             <input
               type="text"
               value={dietary}
               onChange={e => setDietary(e.target.value)}
-              placeholder={dict.portal.rsvp.dietaryPlaceholder}
-              className="w-full p-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-burgundy-600 font-medium"
+              placeholder={dict?.portal?.rsvp?.dietaryPlaceholder || 'e.g. Pure Jain / Vegetarian / Vegan / Nut Allergy'}
+              className="w-full p-2.5 rounded-xl border border-gray-300 bg-[#FFF9F8] focus:ring-1 focus:ring-[#5E3D5C] font-medium"
             />
           </div>
 
           <div>
             <label className="block font-bold text-gray-700 mb-1 flex items-center gap-1.5">
-              <Heart className="w-3.5 h-3.5 text-brand-burgundy-600" />
-              {dict.portal.rsvp.personalNote}
+              <Heart className="w-3.5 h-3.5 text-[#D97387]" />
+              <span>{dict?.portal?.rsvp?.personalNote || 'Personal Wishes for the Couple'}</span>
             </label>
             <textarea
               rows={2}
               value={personalWishes}
               onChange={e => setPersonalWishes(e.target.value)}
-              placeholder="Blessings and wishes for Aarav & Ananya..."
-              className="w-full p-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-burgundy-600"
+              placeholder="Blessings and warm wishes for Aarav & Ananya..."
+              className="w-full p-2.5 rounded-xl border border-gray-300 bg-[#FFF9F8] focus:ring-1 focus:ring-[#5E3D5C]"
             />
           </div>
         </div>
 
-        <Button
-          type="submit"
-          variant="gold"
-          size="lg"
-          isLoading={isSaving}
-          className="w-full shadow-luxury-gold"
-          leftIcon={<Save className="w-4 h-4" />}
-        >
-          {dict.portal.rsvp.saveRsvp}
-        </Button>
+        <div className="pt-2">
+          <ShinyButton
+            type="submit"
+            variant="rose"
+            size="lg"
+            disabled={isSaving}
+            className="w-full min-h-[50px] shadow-lg text-sm"
+            icon={<Save className="w-4 h-4" />}
+          >
+            {isSaving ? 'Recording Attendance...' : 'Save & Confirm All Ceremonies'}
+          </ShinyButton>
+        </div>
       </form>
     </div>
   );

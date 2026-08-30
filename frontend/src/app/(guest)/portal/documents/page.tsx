@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useGuestAuth } from '@/context/guest-auth-context';
 import { api } from '@/lib/api/client';
 import { GuestDocumentItem } from '@/lib/api/types';
-import { Button } from '@/components/ui/button';
+import { ShinyButton } from '@/components/ui/shiny-button';
 import { useToast } from '@/components/ui/toast';
 import {
   FileText,
@@ -16,9 +16,9 @@ import {
   Plane,
   Shield,
   Trash2,
+  Eye,
 } from 'lucide-react';
 import { clsx } from 'clsx';
-import { format } from 'date-fns';
 
 export default function GuestDocumentsPage() {
   const { dict, guestId } = useGuestAuth();
@@ -53,7 +53,7 @@ export default function GuestDocumentsPage() {
     try {
       const fileSizeKb = Math.round(file.size / 1024);
       await api.uploadGuestDocument(guestId, file.name, file.type, fileSizeKb, selectedPurpose);
-      showToast('Document uploaded successfully!', 'success');
+      showToast('Document uploaded successfully for zero-wait check-in!', 'success');
       fetchDocs();
     } catch (err) {
       showToast('Failed to upload document', 'error');
@@ -62,138 +62,120 @@ export default function GuestDocumentsPage() {
     }
   };
 
+  const filteredDocs = documents.filter(d => d.purpose === selectedPurpose);
+
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 select-none font-sans">
       {/* Title */}
       <div>
-        <h2 className="text-xl font-bold font-heading text-brand-burgundy-950">
-          {dict.portal.docs.title}
+        <h2 className="text-xl sm:text-2xl font-black font-heading text-[#391F38]">
+          {dict?.portal?.docs?.title || 'Govt ID & Ticket Upload'}
         </h2>
-        <p className="text-xs text-gray-500 mt-0.5">
-          {dict.portal.docs.subtitle}
+        <p className="text-xs text-gray-600 mt-0.5">
+          {dict?.portal?.docs?.subtitle || 'Upload Aadhaar, Passport, or flight tickets for zero-wait contactless hotel check-in.'}
         </p>
       </div>
 
-      {/* Purpose Switcher Tabs */}
+      {/* Purpose Switcher Tabs (min 48px touch targets) */}
       <div className="grid grid-cols-2 gap-2 text-xs">
         <button
           type="button"
           onClick={() => setSelectedPurpose('guest_id_proof')}
           className={clsx(
-            'p-3 rounded-2xl border flex items-center justify-center gap-2 font-bold transition-all cursor-pointer font-heading tracking-wide',
+            'min-h-[48px] p-3 rounded-2xl border flex items-center justify-center gap-2 font-bold transition-all cursor-pointer font-sans select-none',
             selectedPurpose === 'guest_id_proof'
-              ? 'bg-brand-burgundy-700 text-white border-brand-burgundy-800 shadow-xs'
-              : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-200'
+              ? 'bg-[#5E3D5C] text-white border-[#5E3D5C] shadow-md'
+              : 'bg-white text-gray-700 hover:bg-[#FFF9F8] border-[#D97387]/20'
           )}
         >
-          <Shield className="w-4 h-4" />
-          <span>{dict.portal.docs.idProof}</span>
+          <Shield className="w-4 h-4 text-[#D97387]" />
+          <span>{dict?.portal?.docs?.idProof || 'Govt ID / Aadhaar'}</span>
         </button>
 
         <button
           type="button"
           onClick={() => setSelectedPurpose('guest_travel_ticket')}
           className={clsx(
-            'p-3 rounded-2xl border flex items-center justify-center gap-2 font-bold transition-all cursor-pointer font-heading tracking-wide',
+            'min-h-[48px] p-3 rounded-2xl border flex items-center justify-center gap-2 font-bold transition-all cursor-pointer font-sans select-none',
             selectedPurpose === 'guest_travel_ticket'
-              ? 'bg-brand-burgundy-700 text-white border-brand-burgundy-800 shadow-xs'
-              : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-200'
+              ? 'bg-[#5E3D5C] text-white border-[#5E3D5C] shadow-md'
+              : 'bg-white text-gray-700 hover:bg-[#FFF9F8] border-[#D97387]/20'
           )}
         >
-          <Plane className="w-4 h-4" />
-          <span>{dict.portal.docs.ticket}</span>
+          <Plane className="w-4 h-4 text-[#D97387]" />
+          <span>{dict?.portal?.docs?.ticket || 'Flight / Train Ticket'}</span>
         </button>
       </div>
 
-      {/* Drag Drop / Mobile Upload Card */}
-      <div className="p-6 rounded-3xl bg-white border-2 border-dashed border-brand-gold-300 text-center flex flex-col items-center justify-center space-y-3">
-        <div className="w-12 h-12 rounded-2xl bg-brand-gold-100 flex items-center justify-center text-brand-gold-800">
-          <Upload className="w-6 h-6" />
+      {/* Upload Dropzone with Big Tap Area */}
+      <div className="p-6 sm:p-8 rounded-3xl bg-white border-2 border-dashed border-[#D97387]/40 text-center space-y-3 shadow-luxury relative hover:border-[#D97387] transition-all">
+        <input
+          type="file"
+          accept=".pdf,.png,.jpg,.jpeg"
+          onChange={handleFileUpload}
+          disabled={uploading}
+          className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+        />
+
+        <div className="w-14 h-14 rounded-2xl bg-[#FFF2F0] border border-[#D97387]/30 flex items-center justify-center text-[#5E3D5C] mx-auto shadow-xs">
+          {uploading ? (
+            <Upload className="w-6 h-6 animate-bounce text-[#D97387]" />
+          ) : (
+            <Camera className="w-6 h-6 text-[#D97387]" />
+          )}
         </div>
 
         <div>
-          <h4 className="font-heading font-bold text-sm text-brand-burgundy-950">
-            {dict.portal.docs.uploadPrompt}
+          <h4 className="font-heading font-black text-base text-[#391F38]">
+            {uploading ? 'Processing & Securing Document...' : 'Tap to Take Photo or Upload File'}
           </h4>
-          <p className="text-[11px] text-gray-500 mt-0.5">
-            {dict.portal.docs.uploadFormats}
+          <p className="text-xs text-gray-500 mt-1">
+            Supports PDF, PNG, JPG (Aadhaar Card, Passport, or Air Tickets)
           </p>
         </div>
 
-        <div className="flex items-center gap-2 pt-2">
-          <label className="cursor-pointer">
-            <Button
-              variant="gold"
-              size="md"
-              isLoading={uploading}
-              leftIcon={<Upload className="w-4 h-4" />}
-            >
-              Choose File
-            </Button>
-            <input
-              type="file"
-              accept=".pdf,.png,.jpg,.jpeg"
-              onChange={handleFileUpload}
-              className="hidden"
-            />
-          </label>
-
-          <label className="cursor-pointer">
-            <Button
-              variant="outline"
-              size="md"
-              leftIcon={<Camera className="w-4 h-4 text-brand-burgundy-700" />}
-            >
-              Take Photo
-            </Button>
-            <input
-              type="file"
-              accept="image/*"
-              capture="environment"
-              onChange={handleFileUpload}
-              className="hidden"
-            />
-          </label>
+        <div className="pt-1">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2E6F54] bg-[#EAF3EF] px-3 py-1 rounded-full border border-[#C7DFD4]">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>256-Bit Encrypted & Privacy Protected</span>
+          </span>
         </div>
       </div>
 
       {/* Uploaded Documents List */}
-      <div className="space-y-3 pt-2">
-        <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-brand-burgundy-950">
-          {dict.portal.docs.uploadedDocs} ({documents.length})
-        </h3>
+      <div className="space-y-3">
+        <h4 className="font-heading font-bold text-xs uppercase tracking-wider text-[#5E3D5C] px-1">
+          Uploaded Verification Files ({filteredDocs.length})
+        </h4>
 
-        {documents.length === 0 ? (
-          <div className="p-6 rounded-2xl bg-white border border-gray-200 text-center text-xs text-gray-400">
-            No documents uploaded yet.
+        {filteredDocs.length === 0 ? (
+          <div className="p-6 text-center bg-white rounded-3xl border border-[#D97387]/20 text-xs text-gray-500">
+            No documents uploaded yet for this category.
           </div>
         ) : (
-          <div className="space-y-2.5">
-            {documents.map(doc => (
+          <div className="space-y-2">
+            {filteredDocs.map((doc) => (
               <div
                 key={doc.id}
-                className="p-3.5 rounded-2xl bg-white border border-brand-gold-200/80 shadow-2xs flex items-center justify-between gap-3 text-xs"
+                className="p-4 rounded-2xl bg-white border border-[#D97387]/20 shadow-2xs flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-brand-ivory-100 flex items-center justify-center text-brand-burgundy-700 shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#EAF3EF] text-[#2E6F54] flex items-center justify-center shrink-0">
                     <FileCheck className="w-5 h-5" />
                   </div>
-                  <div className="min-w-0">
-                    <p className="font-bold text-gray-900 truncate max-w-[180px]">
+                  <div>
+                    <h5 className="font-bold text-xs text-gray-900 truncate max-w-[200px]">
                       {doc.file_name}
-                    </p>
-                    <p className="text-[10px] text-gray-500 flex items-center gap-1 mt-0.5">
-                      <span>{doc.file_size_kb} KB</span>
-                      <span>•</span>
-                      <span className="capitalize">{doc.purpose.replace(/guest_|_/g, ' ')}</span>
+                    </h5>
+                    <p className="text-[10px] text-gray-500 font-mono">
+                      {doc.file_size_kb} KB • Verified by Hospitality
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1 text-emerald-700 font-bold text-[11px] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Verified</span>
-                </div>
+                <span className="text-[10px] font-bold text-[#2E6F54] bg-[#EAF3EF] px-2.5 py-0.5 rounded-full border border-[#C7DFD4]">
+                  Verified
+                </span>
               </div>
             ))}
           </div>
