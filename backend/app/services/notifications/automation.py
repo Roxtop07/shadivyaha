@@ -131,7 +131,7 @@ async def trigger_bulk_rsvp_reminders(
             f"Namaste {guest.full_name} ji! 🙏\n\n"
             f"We are eagerly looking forward to celebrating the wedding of {couple} with you in {event.primary_city or 'Jaipur'} ({event.start_date.strftime('%b %d')} - {event.end_date.strftime('%b %d, %Y')}).\n\n"
             f"Kindly confirm your ceremony attendance for your party ({guest.pax} Guests) so we can finalize luxury hospitality and airport chauffeur arrangements:\n\n"
-            f"🔗 Guest Portal: https://shaddivivah.app/portal/home\n"
+            f"🔗 Guest Portal: https://shadivyaha.app/portal/home\n"
             f"(Or reply directly with YES to confirm or NO if unable to attend)\n\n"
             f"— Hospitality Desk ({event.hospitality_contact_phone or '+91 98290 12345'})"
         )
@@ -184,7 +184,7 @@ async def trigger_room_allocation_alert(
         f"📍 Hotel: {hotel_name}\n"
         f"🛏️ Room: {room_number}\n"
         f"📅 Check-in: {event.start_date.strftime('%b %d, %Y')}\n\n"
-        f"Your room keys will be ready at reception. View your full itinerary: https://shaddivivah.app/portal/room\n\n"
+        f"Your room keys will be ready at reception. View your full itinerary: https://shadivyaha.app/portal/room\n\n"
         f"— Hospitality Desk ({event.hospitality_contact_phone or '+91 98290 12345'})"
     )
 
@@ -287,7 +287,7 @@ async def process_inbound_guest_whatsapp(
         reply_body = (
             f"Thank you {guest.full_name} ji! 🙏\n"
             f"Your attendance for {guest.rsvp_confirmed_pax or guest.pax} guests has been confirmed for {event.bride_name if event else 'the'} wedding. "
-            f"You can view the schedule & submit flight details here: https://shaddivivah.app/portal/home"
+            f"You can view the schedule & submit flight details here: https://shadivyaha.app/portal/home"
         )
 
     elif is_declined:

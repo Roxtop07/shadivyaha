@@ -82,14 +82,14 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
           <div className="w-10 h-10 rounded-2xl bg-white border border-[#D97387]/40 p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
             <img
               src="/images/logo_sharp.png"
-              alt="Shaddi Vivah"
+              alt="ShadiVyaha"
               className="w-full h-full object-contain"
             />
           </div>
           {!isCollapsed && (
             <div className="overflow-hidden">
               <h1 className="font-heading font-black text-lg text-[#391F38] leading-tight tracking-wide">
-                Shaddi Vivah
+                ShadiVyaha
               </h1>
               <p className="text-[9px] uppercase font-bold tracking-widest text-[#D97387] font-sans">
                 Wedding Command
@@ -332,13 +332,13 @@ export function GuestSidebar({ className }: { className?: string }) {
           <div className="w-9 h-9 rounded-2xl bg-white border border-[#D97387]/40 p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
             <img
               src="/images/logo_sharp.png"
-              alt="Shaddi Vivah"
+              alt="ShadiVyaha"
               className="w-full h-full object-contain"
             />
           </div>
           <div>
             <h1 className="font-heading font-black text-base text-[#391F38] leading-tight">
-              Shaddi Vivah
+              ShadiVyaha
             </h1>
             <p className="text-[9px] uppercase font-bold tracking-widest text-[#D97387]">
               Guest Digital Pass

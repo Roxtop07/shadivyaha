@@ -880,7 +880,7 @@ export default function GuestMasterPage() {
                         <a
                           href={api.getDirectWhatsAppUrl(
                             selectedGuest.phone,
-                            `Namaste ${selectedGuest.full_name} ji! Reaching out from the wedding hospitality team for Aarav & Ananya's wedding. Your portal is accessible here: https://shaadivivah.app/portal/home`
+                            `Namaste ${selectedGuest.full_name} ji! Reaching out from the wedding hospitality team for Aarav & Ananya's wedding. Your portal is accessible here: https://shadivyaha.app/portal/home`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"

@@ -1,4 +1,4 @@
-"""Database seeding script for Shaddi Vivah backend."""
+"""Database seeding script for ShadiVyaha backend."""
 
 import asyncio
 import uuid
@@ -45,8 +45,8 @@ async def seed():
         # 1. Organization
         org = Organization(
             id=uuid.UUID("11111111-1111-1111-1111-111111111111"),
-            name="Shaddi Vivah Luxury Operations",
-            slug="shaddi-vivah",
+            name="ShadiVyaha Luxury Operations",
+            slug="shadivyaha",
             is_active=True,
         )
         db.add(org)
@@ -56,7 +56,7 @@ async def seed():
         karan = StaffUser(
             id=uuid.UUID("22222222-2222-2222-2222-222222222222"),
             organization_id=org.id,
-            email="karan.sharma@shaddivivah.com",
+            email="karan.sharma@shadivyaha.com",
             full_name="Karan Sharma",
             phone="+919811122233",
             role=StaffRole.COORDINATOR,
@@ -66,7 +66,7 @@ async def seed():
         pooja = StaffUser(
             id=uuid.UUID("33333333-3333-3333-3333-333333333333"),
             organization_id=org.id,
-            email="pooja.verma@shaddivivah.com",
+            email="pooja.verma@shadivyaha.com",
             full_name="Pooja Verma",
             phone="+919822233344",
             role=StaffRole.HOSPITALITY,
@@ -76,7 +76,7 @@ async def seed():
         owner = StaffUser(
             id=uuid.UUID("44444444-4444-4444-4444-444444444444"),
             organization_id=org.id,
-            email="admin@shaddivivah.com",
+            email="admin@shadivyaha.com",
             full_name="Manish Admin",
             phone="+919833344455",
             role=StaffRole.OWNER,
@@ -92,7 +92,7 @@ async def seed():
             organization_id=org.id,
             display_name="Malhotra & Singhania Families",
             primary_contact_name="Rajesh Malhotra",
-            email="client@shaddivivah.com",
+            email="client@shadivyaha.com",
             phone="+919810012345",
             password_hash=hash_password("client123"),
             is_active=True,

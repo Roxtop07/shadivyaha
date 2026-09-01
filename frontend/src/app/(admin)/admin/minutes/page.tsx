@@ -21,7 +21,7 @@ export default function MinutesPage() {
       attendees: 'Karan Sharma, Ramesh Singh (Fleet Lead), Airport Greeter Team',
       decisions: [
         'Confirmed 18 Innova Crystas and 4 Luxury Sedans stationed at Terminal 2',
-        'Enabled real-time GPS tracking on Shaddi Vivah coordinator mobile app',
+        'Enabled real-time GPS tracking on ShadiVyaha coordinator mobile app',
       ],
     },
   ];

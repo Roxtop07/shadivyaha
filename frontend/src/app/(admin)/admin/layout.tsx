@@ -104,13 +104,13 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
                   <div className="w-8 h-8 rounded-xl bg-white border border-[#D97387]/40 p-0.5 flex items-center justify-center shadow-xs overflow-hidden">
                     <img
                       src="/images/logo_sharp.png"
-                      alt="Shaddi Vivah"
+                      alt="ShadiVyaha"
                       className="w-full h-full object-contain"
                     />
                   </div>
                   <div>
                     <h1 className="font-heading font-black text-sm text-[#391F38] leading-tight">
-                      Shaddi Vivah
+                      ShadiVyaha
                     </h1>
                     <p className="text-[8px] uppercase tracking-widest text-[#D97387] font-bold">
                       Ops Command
@@ -245,13 +245,13 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
                 <div className="w-9 h-9 rounded-2xl bg-white border border-[#D97387]/40 p-1 flex items-center justify-center shadow-xs overflow-hidden">
                   <img
                     src="/images/logo_sharp.png"
-                    alt="Shaddi Vivah"
+                    alt="ShadiVyaha"
                     className="w-full h-full object-contain"
                   />
                 </div>
                 <div>
                   <h3 className="font-heading font-black text-base text-[#391F38]">
-                    Shaddi Vivah
+                    ShadiVyaha
                   </h3>
                   <p className="text-[9px] uppercase tracking-widest text-[#D97387] font-bold">
                     Full Operations Menu

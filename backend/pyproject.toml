@@ -1,5 +1,5 @@
 [project]
-name = "shaddi-vivah-backend"
+name = "shadivyaha-backend"
 version = "0.1.0"
 description = "Wedding planning operations platform — guest logistics, vendor booking, venue coordination"
 requires-python = ">=3.12"

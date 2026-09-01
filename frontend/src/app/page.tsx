@@ -126,7 +126,7 @@ export default function RootLandingPage() {
       feat3: "Automated room allocation SMS/WhatsApp alerts with digital key info",
       openLog: "Open WhatsApp Delivery Log ➔",
       simTitle: "Live WhatsApp Bot Simulator",
-      botMsg1: "Namaste Rajesh Malhotra ji! Kindly confirm your attendance for Aarav & Ananya's wedding celebrations: shaadivivah.app/portal/home",
+      botMsg1: "Namaste Rajesh Malhotra ji! Kindly confirm your attendance for Aarav & Ananya's wedding celebrations: shadivyaha.app/portal/home",
       guestReply: "Namaste! YES, all 4 of us will attend all functions.",
       botMsg2: "✨ Thank you Rajesh ji! Your attendance has been confirmed for 4 guests. Your itinerary is ready on your portal.",
       simYes: 'Simulate "YES (4 Pax)"',
@@ -143,7 +143,7 @@ export default function RootLandingPage() {
     },
     footer: {
       tagline: "The Operating System for Luxury Indian Wedding Logistics",
-      copyright: "© 2026 Shaddi Vivah. Designed for ultra-high-stakes destination celebrations.",
+      copyright: "© 2026 ShadiVyaha. Designed for ultra-high-stakes destination celebrations.",
       cities: "Jaipur • Udaipur • Goa • Dubai • Thailand"
     }
   };
@@ -175,7 +175,7 @@ export default function RootLandingPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-black font-heading text-[#391F38] tracking-wider">
-                  SHADDI VIVAH
+                  ShadiVyaha
                 </h1>
                 <span className="px-2 py-0.5 rounded-full bg-[#FFF2F0] text-[#5E3D5C] text-[10px] font-extrabold uppercase border border-[#D97387]/40 shadow-2xs font-sans">
                   LUXURY OPS
@@ -435,7 +435,7 @@ export default function RootLandingPage() {
                       <span className="w-3 h-3 rounded-full bg-rose-500" />
                       <span className="w-3 h-3 rounded-full bg-amber-500" />
                       <span className="w-3 h-3 rounded-full bg-emerald-500" />
-                      <span className="text-xs font-mono text-gray-300 ml-2">shaadivivah.app/admin/guests</span>
+                      <span className="text-xs font-mono text-gray-300 ml-2">shadivyaha.app/admin/guests</span>
                     </div>
                     <span className="text-[10px] uppercase font-bold text-brand-gold-300 bg-brand-gold-500/20 px-2.5 py-0.5 rounded border border-brand-gold-400/40">
                       Live Operations
@@ -700,7 +700,7 @@ export default function RootLandingPage() {
 
               <div className="space-y-3 text-xs">
                 <div className="p-3.5 rounded-2xl rounded-tl-xs bg-white/15 text-gray-100 max-w-sm">
-                  <span className="font-bold text-brand-gold-300 block mb-0.5">Shaddi Vivah Bot</span>
+                  <span className="font-bold text-brand-gold-300 block mb-0.5">ShadiVyaha Bot</span>
                   {landing.whatsapp.botMsg1}
                 </div>
 
@@ -862,7 +862,7 @@ export default function RootLandingPage() {
             <RoyalCrest size="md" />
             <div>
               <span className="font-bold font-heading text-lg tracking-wider text-[#FAD3CE]">
-                SHADDI VIVAH
+                ShadiVyaha
               </span>
               <p className="text-[11px] text-gray-200">
                 {landing.footer.tagline}

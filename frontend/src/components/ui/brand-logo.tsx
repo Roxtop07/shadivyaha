@@ -54,7 +54,7 @@ export function BrandLogo({
         >
           <img
             src="/images/logo_sharp.png"
-            alt="Shaddi Vivah Logo"
+            alt="ShadiVyaha Logo"
             className="w-full h-full object-contain"
           />
         </motion.div>
@@ -75,7 +75,7 @@ export function BrandLogo({
         >
           <img
             src="/images/logo_sharp.png"
-            alt="Shaddi Vivah Logo"
+            alt="ShadiVyaha Logo"
             className={clsx(sizeMap[size].imgClass, 'object-contain drop-shadow-xs')}
           />
         </motion.div>
@@ -84,7 +84,7 @@ export function BrandLogo({
       {showText && (
         <div className="flex flex-col text-left">
           <span className="font-heading font-black text-lg text-[#391F38] leading-tight tracking-wide">
-            Shaddi Vivah
+            ShadiVyaha
           </span>
           <span className="text-[9px] uppercase font-bold tracking-widest text-[#D97387] font-sans">
             Wedding Planning Service

@@ -34,7 +34,7 @@ export function RoyalCrest({
       >
         <img
           src="/images/logo_sharp.png"
-          alt="Shaddi Vivah Royal Crest"
+          alt="ShadiVyaha Royal Crest"
           className="w-full h-full object-contain drop-shadow-xs"
         />
       </motion.div>

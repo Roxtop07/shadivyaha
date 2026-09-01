@@ -1,4 +1,4 @@
-# Shaddi Vivah — Design System & Navigation Architecture (v3)
+# ShadiVyaha — Design System & Navigation Architecture (v3)
 **Version:** 3.1.0 • **Design Direction:** Soft Tones (Cherry Blossom, Velvet Purple & Slate Grey) • **Status:** Active Standard
 
 ---
@@ -20,7 +20,7 @@
 The sidebar is grouped into clear visual sections with subtle small-caps labels:
 
 ```
-Shaddi Vivah Wordmark + Royal SV Monogram
+ShadiVyaha Wordmark + Royal SV Monogram
 └── Active Wedding Switcher (Dropdown with quick wedding search)
 
 ├── SECTION: WEDDING MODULES

@@ -1,5 +1,5 @@
 /**
- * TypeScript API Types for Shaddi Vivah Frontend
+ * TypeScript API Types for ShadiVyaha Frontend
  * Mirroring backend FastAPI models & schemas
  */
 

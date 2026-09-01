@@ -11,7 +11,7 @@ import Link from 'next/link';
 
 export default function AdminLoginPage() {
   const { login, isLoading } = useAdminAuth();
-  const [email, setEmail] = useState('karan.sharma@shaddivivah.com');
+  const [email, setEmail] = useState('karan.sharma@shadivyaha.com');
   const [password, setPassword] = useState('coordinator123');
   const [error, setError] = useState('');
 
@@ -48,7 +48,7 @@ export default function AdminLoginPage() {
               <RoyalCrest size="md" />
             </div>
             <h2 className="text-2xl font-black font-heading text-white tracking-wider">
-              SHADDI VIVAH
+              ShadiVyaha
             </h2>
             <p className="text-xs uppercase tracking-widest text-[#FAD3CE] font-extrabold mt-1 font-sans">
               Internal Ops & Staff Command
@@ -76,7 +76,7 @@ export default function AdminLoginPage() {
                     required
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    placeholder="coordinator@shaddivivah.com"
+                    placeholder="coordinator@shadivyaha.com"
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#5E3D5C] focus:border-[#5E3D5C] font-sans bg-[#FFF9F8]"
                   />
                 </div>
@@ -122,7 +122,7 @@ export default function AdminLoginPage() {
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <button
                   type="button"
-                  onClick={() => handleQuickFill('karan.sharma@shaddivivah.com')}
+                  onClick={() => handleQuickFill('karan.sharma@shadivyaha.com')}
                   className="p-2.5 rounded-xl border border-[#D97387]/20 bg-[#FFF9F8] hover:bg-[#FCE5E2] text-left transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-[#391F38]">Lead Planner</p>
@@ -130,7 +130,7 @@ export default function AdminLoginPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleQuickFill('mehak.bhandari@shaddivivah.com')}
+                  onClick={() => handleQuickFill('mehak.bhandari@shadivyaha.com')}
                   className="p-2.5 rounded-xl border border-[#D97387]/20 bg-[#FFF9F8] hover:bg-[#FCE5E2] text-left transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-[#391F38]">Hospitality Head</p>

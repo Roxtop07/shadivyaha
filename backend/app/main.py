@@ -1,4 +1,4 @@
-"""FastAPI Application entry point for Shaddi Vivah Platform."""
+"""FastAPI Application entry point for ShadiVyaha Platform."""
 
 from __future__ import annotations
 
@@ -27,15 +27,15 @@ logger = logging.getLogger("shaddi_vivah")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application startup & shutdown events."""
-    logger.info("Initializing Shaddi Vivah API...")
+    logger.info("Initializing ShadiVyaha API...")
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     logger.info("Database schemas verified.")
     yield
-    logger.info("Shaddi Vivah API shutting down...")
+    logger.info("ShadiVyaha API shutting down...")
 
 app = FastAPI(
-    title="Shaddi Vivah API",
+    title="ShadiVyaha API",
     description="Backend API for high-stakes Indian wedding planning, guest logistics, travel ops, and hospitality coordination.",
     version="1.0.0",
     lifespan=lifespan,
@@ -66,13 +66,13 @@ app.include_router(portal.router)
 @app.get("/health", tags=["system"])
 async def health_check():
     """Health check endpoint."""
-    return {"status": "ok", "app": "Shaddi Vivah API", "environment": settings.app_env}
+    return {"status": "ok", "app": "ShadiVyaha API", "environment": settings.app_env}
 
 @app.get("/", tags=["system"])
 async def root():
     """Root redirect / information."""
     return {
-        "message": "Welcome to Shaddi Vivah Wedding Operations Platform API",
+        "message": "Welcome to ShadiVyaha Wedding Operations Platform API",
         "docs": "/docs",
         "health": "/health",
     }

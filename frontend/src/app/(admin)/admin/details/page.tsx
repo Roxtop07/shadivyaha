@@ -56,7 +56,7 @@ export default function EventDetailsPage() {
         <div className="p-6 rounded-3xl bg-white border border-[#D97387]/20 shadow-luxury space-y-3">
           <span className="text-[10px] uppercase font-bold text-[#D97387] tracking-wider block">Lead Planners</span>
           <h3 className="font-heading font-black text-xl text-[#391F38]">
-            Shaddi Vivah Royal Ops
+            ShadiVyaha Royal Ops
           </h3>
           <p className="text-xs text-gray-600">
             Lead Coordinator: <strong>Mehak Bhandari</strong> (+91 98711 22334)
