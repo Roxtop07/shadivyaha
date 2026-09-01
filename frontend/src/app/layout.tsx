@@ -4,7 +4,7 @@ import { ToastProvider } from '@/components/ui/toast';
 import { I18nProvider } from '@/context/i18n-context';
 
 export const metadata: Metadata = {
-  title: 'Shaadi Vibha — Luxury Wedding Operations Platform',
+  title: 'Shaddi Vivah — Luxury Wedding Operations Platform',
   description: 'Ultra-high-stakes Indian destination wedding operations platform. Real-time RSVP analytics, airport transfer coordination, palace suite allocation, and automated WhatsApp guest concierge.',
 };
 

@@ -75,7 +75,7 @@ export default function DepartmentsPage() {
         name: newName,
         role: newRole,
         phone: newPhone,
-        email: newEmail || `${newName.toLowerCase().replace(/\s+/g, '')}@shaadivibha.com`,
+        email: newEmail || `${newName.toLowerCase().replace(/\s+/g, '')}@shaddivivah.com`,
         is_lead: newIsLead,
       });
 
@@ -402,7 +402,7 @@ export default function DepartmentsPage() {
                 <label className="font-bold text-gray-700 block mb-1">Email Address</label>
                 <input
                   type="email"
-                  placeholder="staff@shaadivibha.com"
+                  placeholder="staff@shaddivivah.com"
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-[#FFF9F8] focus:outline-none focus:ring-1 focus:ring-[#5E3D5C]"

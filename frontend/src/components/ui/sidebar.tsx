@@ -85,7 +85,7 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
           {!isCollapsed && (
             <div className="overflow-hidden">
               <h1 className="font-heading font-black text-lg text-[#391F38] leading-tight tracking-wide">
-                Shaadi Vibha
+                Shaddi Vivah
               </h1>
               <p className="text-[9px] uppercase font-bold tracking-widest text-[#D97387] font-sans">
                 Wedding Command
@@ -330,7 +330,7 @@ export function GuestSidebar({ className }: { className?: string }) {
           </div>
           <div>
             <h1 className="font-heading font-black text-base text-[#391F38] leading-tight">
-              Shaadi Vibha
+              Shaddi Vivah
             </h1>
             <p className="text-[9px] uppercase font-bold tracking-widest text-[#D97387]">
               Guest Digital Pass

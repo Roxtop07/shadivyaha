@@ -143,7 +143,7 @@ export default function RootLandingPage() {
     },
     footer: {
       tagline: "The Operating System for Luxury Indian Wedding Logistics",
-      copyright: "© 2026 Shaadi Vibha. Designed for ultra-high-stakes destination celebrations.",
+      copyright: "© 2026 Shaddi Vivah. Designed for ultra-high-stakes destination celebrations.",
       cities: "Jaipur • Udaipur • Goa • Dubai • Thailand"
     }
   };
@@ -175,7 +175,7 @@ export default function RootLandingPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-black font-heading text-[#391F38] tracking-wider">
-                  SHAADI VIBHA
+                  SHADDI VIVAH
                 </h1>
                 <span className="px-2 py-0.5 rounded-full bg-[#FFF2F0] text-[#5E3D5C] text-[10px] font-extrabold uppercase border border-[#D97387]/40 shadow-2xs font-sans">
                   LUXURY OPS
@@ -700,7 +700,7 @@ export default function RootLandingPage() {
 
               <div className="space-y-3 text-xs">
                 <div className="p-3.5 rounded-2xl rounded-tl-xs bg-white/15 text-gray-100 max-w-sm">
-                  <span className="font-bold text-brand-gold-300 block mb-0.5">Shaadi Vibha Bot</span>
+                  <span className="font-bold text-brand-gold-300 block mb-0.5">Shaddi Vivah Bot</span>
                   {landing.whatsapp.botMsg1}
                 </div>
 
@@ -862,7 +862,7 @@ export default function RootLandingPage() {
             <RoyalCrest size="md" />
             <div>
               <span className="font-bold font-heading text-lg tracking-wider text-[#FAD3CE]">
-                SHAADI VIBHA
+                SHADDI VIVAH
               </span>
               <p className="text-[11px] text-gray-200">
                 {landing.footer.tagline}

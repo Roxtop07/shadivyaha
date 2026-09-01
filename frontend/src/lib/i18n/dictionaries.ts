@@ -120,7 +120,7 @@ const en = {
     },
     footer: {
       tagline: "The Operating System for Luxury Indian Wedding Logistics",
-      copyright: "© 2026 Shaadi Vibha. Designed for ultra-high-stakes destination celebrations.",
+      copyright: "© 2026 Shaddi Vivah. Designed for ultra-high-stakes destination celebrations.",
       cities: "Jaipur • Udaipur • Goa • Dubai • Thailand"
     }
   },
@@ -220,7 +220,7 @@ const en = {
     }
   },
   admin: {
-    appName: "Shaadi Vibha",
+    appName: "Shaddi Vivah",
     dashboard: "Operations Dashboard",
     eventSwitcher: "Switch Wedding",
     activeEvent: "Active Event",

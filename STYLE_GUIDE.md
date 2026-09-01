@@ -1,4 +1,4 @@
-# Shaadi Vibha — Design System & Navigation Architecture (v3)
+# Shaddi Vivah — Design System & Navigation Architecture (v3)
 **Version:** 3.1.0 • **Design Direction:** Soft Tones (Cherry Blossom, Velvet Purple & Slate Grey) • **Status:** Active Standard
 
 ---
@@ -20,7 +20,7 @@
 The sidebar is grouped into clear visual sections with subtle small-caps labels:
 
 ```
-Shaadi Vibha Wordmark + Royal SV Monogram
+Shaddi Vivah Wordmark + Royal SV Monogram
 └── Active Wedding Switcher (Dropdown with quick wedding search)
 
 ├── SECTION: WEDDING MODULES

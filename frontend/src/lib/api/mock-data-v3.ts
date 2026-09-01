@@ -38,10 +38,10 @@ export const MOCK_DEPARTMENTS: Department[] = [
     members_count: 8,
     open_tasks_count: 3,
     members: [
-      { id: 'm-01', name: 'Mehak Bhandari', role: 'Hospitality Lead', phone: '+919871122334', email: 'mehak@shaadivibha.com', is_lead: true, avatar_initials: 'MB', open_tasks_count: 1, tasks_assigned: ['VIP Suite 201 inspection', 'Welcome hampers verification'] },
-      { id: 'm-02', name: 'Aakash Verma', role: 'Check-in Desk Coordinator', phone: '+919811223344', email: 'aakash@shaadivibha.com', is_lead: false, avatar_initials: 'AV', open_tasks_count: 1, tasks_assigned: ['Heritage Wing room keys handover'] },
-      { id: 'm-03', name: 'Pooja Iyer', role: 'Hamper & Welcome Desk', phone: '+919822334455', email: 'pooja@shaadivibha.com', is_lead: false, avatar_initials: 'PI', open_tasks_count: 1, tasks_assigned: ['Deliver personalized itineraries to 40 suites'] },
-      { id: 'm-04', name: 'Tarun Joshi', role: 'Bell Desk Liaison', phone: '+919833445566', email: 'tarun@shaadivibha.com', is_lead: false, avatar_initials: 'TJ', open_tasks_count: 0, tasks_assigned: [] },
+      { id: 'm-01', name: 'Mehak Bhandari', role: 'Hospitality Lead', phone: '+919871122334', email: 'mehak@shaddivivah.com', is_lead: true, avatar_initials: 'MB', open_tasks_count: 1, tasks_assigned: ['VIP Suite 201 inspection', 'Welcome hampers verification'] },
+      { id: 'm-02', name: 'Aakash Verma', role: 'Check-in Desk Coordinator', phone: '+919811223344', email: 'aakash@shaddivivah.com', is_lead: false, avatar_initials: 'AV', open_tasks_count: 1, tasks_assigned: ['Heritage Wing room keys handover'] },
+      { id: 'm-03', name: 'Pooja Iyer', role: 'Hamper & Welcome Desk', phone: '+919822334455', email: 'pooja@shaddivivah.com', is_lead: false, avatar_initials: 'PI', open_tasks_count: 1, tasks_assigned: ['Deliver personalized itineraries to 40 suites'] },
+      { id: 'm-04', name: 'Tarun Joshi', role: 'Bell Desk Liaison', phone: '+919833445566', email: 'tarun@shaddivivah.com', is_lead: false, avatar_initials: 'TJ', open_tasks_count: 0, tasks_assigned: [] },
     ],
   },
   {
@@ -58,9 +58,9 @@ export const MOCK_DEPARTMENTS: Department[] = [
     members_count: 12,
     open_tasks_count: 5,
     members: [
-      { id: 'm-05', name: 'Karan Sharma', role: 'Logistics Lead', phone: '+919810012345', email: 'karan@shaadivibha.com', is_lead: true, avatar_initials: 'KS', open_tasks_count: 2, tasks_assigned: ['Terminal 2 gate coordinator rotation', 'Airport placard briefing'] },
-      { id: 'm-06', name: 'Ramesh Singh', role: 'Fleet & Chauffeur Manager', phone: '+919844556677', email: 'ramesh@shaadivibha.com', is_lead: false, avatar_initials: 'RS', open_tasks_count: 2, tasks_assigned: ['Innova Crysta dispatch at Gate 4', 'Vande Bharat train pickup at Jaipur Junction'] },
-      { id: 'm-07', name: 'Vicky Rajput', role: 'Terminal Greeter', phone: '+919855667788', email: 'vicky@shaadivibha.com', is_lead: false, avatar_initials: 'VR', open_tasks_count: 1, tasks_assigned: ['Singhania party meet & greet (6E-2134)'] },
+      { id: 'm-05', name: 'Karan Sharma', role: 'Logistics Lead', phone: '+919810012345', email: 'karan@shaddivivah.com', is_lead: true, avatar_initials: 'KS', open_tasks_count: 2, tasks_assigned: ['Terminal 2 gate coordinator rotation', 'Airport placard briefing'] },
+      { id: 'm-06', name: 'Ramesh Singh', role: 'Fleet & Chauffeur Manager', phone: '+919844556677', email: 'ramesh@shaddivivah.com', is_lead: false, avatar_initials: 'RS', open_tasks_count: 2, tasks_assigned: ['Innova Crysta dispatch at Gate 4', 'Vande Bharat train pickup at Jaipur Junction'] },
+      { id: 'm-07', name: 'Vicky Rajput', role: 'Terminal Greeter', phone: '+919855667788', email: 'vicky@shaddivivah.com', is_lead: false, avatar_initials: 'VR', open_tasks_count: 1, tasks_assigned: ['Singhania party meet & greet (6E-2134)'] },
     ],
   },
   {
@@ -77,8 +77,8 @@ export const MOCK_DEPARTMENTS: Department[] = [
     members_count: 6,
     open_tasks_count: 2,
     members: [
-      { id: 'm-08', name: 'Rohan Mehra', role: 'Show Director', phone: '+919866778899', email: 'rohan@shaadivibha.com', is_lead: true, avatar_initials: 'RM', open_tasks_count: 1, tasks_assigned: ['Sangeet grand entry timing run-through'] },
-      { id: 'm-09', name: 'Simran Kaur', role: 'Artist Hospitality Liaison', phone: '+919877889900', email: 'simran@shaadivibha.com', is_lead: false, avatar_initials: 'SK', open_tasks_count: 1, tasks_assigned: ['Sufi band soundcheck at 04:30 PM'] },
+      { id: 'm-08', name: 'Rohan Mehra', role: 'Show Director', phone: '+919866778899', email: 'rohan@shaddivivah.com', is_lead: true, avatar_initials: 'RM', open_tasks_count: 1, tasks_assigned: ['Sangeet grand entry timing run-through'] },
+      { id: 'm-09', name: 'Simran Kaur', role: 'Artist Hospitality Liaison', phone: '+919877889900', email: 'simran@shaddivivah.com', is_lead: false, avatar_initials: 'SK', open_tasks_count: 1, tasks_assigned: ['Sufi band soundcheck at 04:30 PM'] },
     ],
   },
   {
@@ -95,8 +95,8 @@ export const MOCK_DEPARTMENTS: Department[] = [
     members_count: 10,
     open_tasks_count: 4,
     members: [
-      { id: 'm-10', name: 'Sunita Roy', role: 'Decor Supervisor', phone: '+919888990011', email: 'sunita@shaadivibha.com', is_lead: true, avatar_initials: 'SR', open_tasks_count: 2, tasks_assigned: ['Vedic Mandap 24K gold floral pillar inspect', 'Baradari fairy lights canopy'] },
-      { id: 'm-11', name: 'Deepak Patel', role: 'Stage Tech Engineer', phone: '+919899001122', email: 'deepak@shaadivibha.com', is_lead: false, avatar_initials: 'DP', open_tasks_count: 2, tasks_assigned: ['Generator backup test at Poolside Lawn', 'DJ console power check'] },
+      { id: 'm-10', name: 'Sunita Roy', role: 'Decor Supervisor', phone: '+919888990011', email: 'sunita@shaddivivah.com', is_lead: true, avatar_initials: 'SR', open_tasks_count: 2, tasks_assigned: ['Vedic Mandap 24K gold floral pillar inspect', 'Baradari fairy lights canopy'] },
+      { id: 'm-11', name: 'Deepak Patel', role: 'Stage Tech Engineer', phone: '+919899001122', email: 'deepak@shaddivivah.com', is_lead: false, avatar_initials: 'DP', open_tasks_count: 2, tasks_assigned: ['Generator backup test at Poolside Lawn', 'DJ console power check'] },
     ],
   },
   {
@@ -113,7 +113,7 @@ export const MOCK_DEPARTMENTS: Department[] = [
     members_count: 14,
     open_tasks_count: 1,
     members: [
-      { id: 'm-12', name: 'Chef Vikram Rathore', role: 'F&B Curator', phone: '+919800112233', email: 'vikram@shaadivibha.com', is_lead: true, avatar_initials: 'VR', open_tasks_count: 1, tasks_assigned: ['Royal banquet tasting menu alignment'] },
+      { id: 'm-12', name: 'Chef Vikram Rathore', role: 'F&B Curator', phone: '+919800112233', email: 'vikram@shaddivivah.com', is_lead: true, avatar_initials: 'VR', open_tasks_count: 1, tasks_assigned: ['Royal banquet tasting menu alignment'] },
     ],
   },
 ];

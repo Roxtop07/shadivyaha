@@ -69,7 +69,7 @@ function GuestPortalLayoutContent({ children }: { children: React.ReactNode }) {
             </div>
             <div>
               <p className="text-[9px] uppercase tracking-widest text-[#D97387] font-bold leading-none font-sans">
-                Shaadi Vibha Pass
+                Shaddi Vivah Pass
               </p>
               <h1 className="text-xs font-bold text-[#391F38] truncate max-w-[180px] mt-0.5 font-heading">
                 {guestName ? `Namaste, ${guestName}` : 'Welcome Guest'}

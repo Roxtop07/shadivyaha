@@ -878,7 +878,7 @@ export const MOCK_NOTIFICATIONS: NotificationMessage[] = [
     purpose: NotificationPurpose.OTP,
     status: MessageStatus.READ,
     template_name: 'auth_guest_otp_v1',
-    rendered_body: 'Your Shaadi Vibha Guest Portal verification code is 482910. Valid for 10 minutes. Do not share with anyone.',
+    rendered_body: 'Your Shaddi Vivah Guest Portal verification code is 482910. Valid for 10 minutes. Do not share with anyone.',
     created_at: '2026-08-21T18:00:00+05:30',
     sent_at: '2026-08-21T18:00:01+05:30',
     delivered_at: '2026-08-21T18:00:04+05:30',

@@ -106,7 +106,7 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
                   </div>
                   <div>
                     <h1 className="font-heading font-black text-sm text-[#391F38] leading-tight">
-                      Shaadi Vibha
+                      Shaddi Vivah
                     </h1>
                     <p className="text-[8px] uppercase tracking-widest text-[#D97387] font-bold">
                       Ops Command
@@ -243,7 +243,7 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
                 </div>
                 <div>
                   <h3 className="font-heading font-black text-base text-[#391F38]">
-                    Shaadi Vibha
+                    Shaddi Vivah
                   </h3>
                   <p className="text-[9px] uppercase tracking-widest text-[#D97387] font-bold">
                     Full Operations Menu
