@@ -2,29 +2,41 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, Crown } from 'lucide-react';
+import { clsx } from 'clsx';
 
-export function RoyalCrest({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
+export function RoyalCrest({
+  size = 'md',
+  className,
+}: {
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  className?: string;
+}) {
   const sizeClasses = {
-    sm: 'w-10 h-10 text-base',
-    md: 'w-14 h-14 text-xl',
-    lg: 'w-20 h-20 text-3xl',
+    sm: 'w-10 h-10 p-1.5',
+    md: 'w-14 h-14 p-2',
+    lg: 'w-20 h-20 p-2.5',
+    xl: 'w-28 h-28 p-3',
   };
 
   return (
-    <div className="relative inline-flex items-center justify-center">
-      {/* Outer Golden Glow Aura */}
-      <div className="absolute -inset-1.5 bg-gradient-to-r from-[#CBA034] via-[#FDF3C7] to-[#84641A] rounded-full blur-xs opacity-75 animate-pulse" />
+    <div className={clsx('relative inline-flex items-center justify-center shrink-0', className)}>
+      {/* Outer Glow Aura */}
+      <div className="absolute -inset-1 bg-gradient-to-r from-[#D97387] via-[#FAD3CE] to-[#5E3D5C] rounded-2xl blur-xs opacity-75 animate-pulse" />
 
-      {/* Royal Crest Medallion */}
+      {/* Royal Crest Medallion with Official Logo */}
       <motion.div
-        whileHover={{ rotate: 360 }}
-        transition={{ duration: 1.2, ease: 'easeInOut' }}
-        className={`relative rounded-full bg-regal-gradient flex items-center justify-center text-brand-gold-300 font-serif font-black shadow-2xl border-2 border-brand-gold-400 select-none cursor-pointer ${sizeClasses[size]}`}
+        whileHover={{ scale: 1.08 }}
+        transition={{ duration: 0.3, ease: 'easeInOut' }}
+        className={clsx(
+          'relative rounded-2xl bg-white flex items-center justify-center shadow-luxury border-2 border-[#D97387]/40 select-none cursor-pointer overflow-hidden backdrop-blur-md',
+          sizeClasses[size]
+        )}
       >
-        <span className="bg-gradient-to-b from-[#FFF5D0] via-[#DEB95D] to-[#96701B] bg-clip-text text-transparent drop-shadow-sm font-heading">
-          SV
-        </span>
+        <img
+          src="/images/logo_sharp.png"
+          alt="Shaddi Vivah Royal Crest"
+          className="w-full h-full object-contain drop-shadow-xs"
+        />
       </motion.div>
     </div>
   );

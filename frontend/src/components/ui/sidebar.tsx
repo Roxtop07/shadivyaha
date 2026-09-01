@@ -78,9 +78,13 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
       {/* Top Header & Event Switcher (Pinned) */}
       <div className="p-4 border-b border-[#D97387]/15 space-y-3 shrink-0">
         {/* Brand Logo / Wordmark */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#5E3D5C] via-[#4A2C49] to-[#281327] border border-[#D97387]/50 flex items-center justify-center text-[#FAD3CE] font-heading font-black text-sm shadow-md shrink-0">
-            SV
+        <div className="flex items-center gap-2.5">
+          <div className="w-10 h-10 rounded-2xl bg-white border border-[#D97387]/40 p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+            <img
+              src="/images/logo_sharp.png"
+              alt="Shaddi Vivah"
+              className="w-full h-full object-contain"
+            />
           </div>
           {!isCollapsed && (
             <div className="overflow-hidden">
@@ -324,9 +328,13 @@ export function GuestSidebar({ className }: { className?: string }) {
     >
       <div className="space-y-4">
         {/* Brand */}
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-2xl bg-[#5E3D5C] border border-[#D97387]/50 flex items-center justify-center text-[#FAD3CE] font-heading font-black text-xs shadow-md shrink-0">
-            SV
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-2xl bg-white border border-[#D97387]/40 p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+            <img
+              src="/images/logo_sharp.png"
+              alt="Shaddi Vivah"
+              className="w-full h-full object-contain"
+            />
           </div>
           <div>
             <h1 className="font-heading font-black text-base text-[#391F38] leading-tight">

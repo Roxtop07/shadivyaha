@@ -101,8 +101,12 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
                 </button>
 
                 <div className="md:hidden flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-2xl bg-gradient-to-br from-[#5E3D5C] to-[#281327] text-[#FAD3CE] font-heading font-black flex items-center justify-center text-xs shadow-xs">
-                    SV
+                  <div className="w-8 h-8 rounded-xl bg-white border border-[#D97387]/40 p-0.5 flex items-center justify-center shadow-xs overflow-hidden">
+                    <img
+                      src="/images/logo_sharp.png"
+                      alt="Shaddi Vivah"
+                      className="w-full h-full object-contain"
+                    />
                   </div>
                   <div>
                     <h1 className="font-heading font-black text-sm text-[#391F38] leading-tight">
@@ -238,8 +242,12 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
             {/* Drawer Header */}
             <div className="p-4 border-b border-[#D97387]/20 bg-gradient-to-r from-[#FFF9F8] via-white to-[#FCE5E2] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-[#5E3D5C] text-[#FAD3CE] font-heading font-black text-xs flex items-center justify-center shadow-xs">
-                  SV
+                <div className="w-9 h-9 rounded-2xl bg-white border border-[#D97387]/40 p-1 flex items-center justify-center shadow-xs overflow-hidden">
+                  <img
+                    src="/images/logo_sharp.png"
+                    alt="Shaddi Vivah"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div>
                   <h3 className="font-heading font-black text-base text-[#391F38]">

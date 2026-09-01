@@ -64,8 +64,12 @@ function GuestPortalLayoutContent({ children }: { children: React.ReactNode }) {
         {/* Top Header Bar */}
         <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xl border-b border-[#D97387]/20 px-4 py-3 shadow-xs flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-2xl bg-gradient-to-br from-[#5E3D5C] to-[#281327] text-[#FAD3CE] font-heading font-black text-xs flex items-center justify-center shadow-xs">
-              SV
+            <div className="w-8 h-8 rounded-xl bg-white border border-[#D97387]/40 p-0.5 flex items-center justify-center shadow-xs overflow-hidden">
+              <img
+                src="/images/logo_sharp.png"
+                alt="Shaddi Vivah"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
               <p className="text-[9px] uppercase tracking-widest text-[#D97387] font-bold leading-none font-sans">
