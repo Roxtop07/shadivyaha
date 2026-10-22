@@ -182,3 +182,22 @@ async def test_bootstrap_does_nothing_when_staff_exist(session_factory, world, m
     monkeypatch.setattr(settings, "bootstrap_owner_email", "new@shadivyaha.com")
     monkeypatch.setattr(settings, "bootstrap_owner_password", "a-long-first-password")
     assert await bootstrap.bootstrap_owner() is False
+
+
+async def test_visitor_ip_from_the_website_needs_the_shared_secret(monkeypatch):
+    from app.config import settings as live
+    from app.middleware.client_ip import client_ip
+
+    async def ip(request):
+        return PlainTextResponse(client_ip(request))
+
+    app = Starlette(routes=[Route("/ip", ip)])
+    monkeypatch.setattr(live, "proxy_shared_secret", "s3cret-shared-with-the-site")
+    transport = httpx.ASGITransport(app=app, client=("10.0.0.9", 1234))
+    async with httpx.AsyncClient(transport=transport, base_url="http://t") as c:
+        told = {"x-sv-client-ip": "203.0.113.7"}
+        assert (await c.get("/ip", headers={**told, "x-sv-proxy-secret": "s3cret-shared-with-the-site"})).text == "203.0.113.7"
+        assert (await c.get("/ip", headers={**told, "x-sv-proxy-secret": "guess"})).text == "10.0.0.9"
+        assert (await c.get("/ip", headers=told)).text == "10.0.0.9"
+        monkeypatch.setattr(live, "proxy_shared_secret", "")
+        assert (await c.get("/ip", headers={**told, "x-sv-proxy-secret": ""})).text == "10.0.0.9"

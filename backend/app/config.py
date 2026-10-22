@@ -53,6 +53,9 @@ class Settings(BaseSettings):
 
     #: Requests per minute per client IP on the unauthenticated auth endpoints.
     auth_rate_limit_per_minute: int = 10
+    #: Shared with the website's server, which uses it to pass on the visitor's
+    #: IP when the host overwrites X-Forwarded-For (see middleware/client_ip.py).
+    proxy_shared_secret: str = ""
 
     # -- first start ----------------------------------------------------------
     #: On a database with no staff at all, create the company and its master

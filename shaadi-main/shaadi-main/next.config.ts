@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
@@ -36,6 +37,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // This app lives in a subfolder of a repo that has its own package-lock.json
+  // (neon.ts at the root). Pin the workspace root here so Next.js doesn't
+  // package the server for the repo root, which made Netlify serve 404s.
+  turbopack: { root: path.resolve(__dirname) },
+  outputFileTracingRoot: path.resolve(__dirname),
   devIndicators: false,
   // `npm run dev` opened from a phone on the same Wi-Fi (http://192.168.x.x:3000).
   // Dev-server only; has no effect on production.

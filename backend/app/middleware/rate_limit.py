@@ -19,6 +19,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 
 from app.logging_config import get_logger
+from app.middleware.client_ip import client_ip
 
 logger = get_logger(__name__)
 
@@ -36,7 +37,7 @@ class AuthRateLimitMiddleware(BaseHTTPMiddleware):
         if request.method != "POST" or not request.url.path.startswith(LIMITED_PREFIX):
             return await call_next(request)
 
-        ip = request.client.host if request.client else "unknown"
+        ip = client_ip(request)
         now = time.monotonic()
         hits = self._hits[ip]
         while hits and now - hits[0] > WINDOW_SECONDS:

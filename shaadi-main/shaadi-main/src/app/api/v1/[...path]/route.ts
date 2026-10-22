@@ -15,6 +15,7 @@ import {
   backendUrl,
   isTrustedOrigin,
   sessionCookieOptions,
+  visitorIpHeaders,
 } from '@/lib/api/backend'
 
 type RouteCtx = { params: Promise<{ path: string[] }> }
@@ -47,6 +48,7 @@ async function proxy(req: NextRequest, route: RouteCtx): Promise<Response> {
   const forwardedFor =
     req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
   if (forwardedFor) headers.set('x-forwarded-for', forwardedFor)
+  for (const [name, value] of Object.entries(visitorIpHeaders(forwardedFor))) headers.set(name, value)
 
   const store = await cookies()
   const token = store.get(SESSION_COOKIE)?.value

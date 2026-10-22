@@ -28,6 +28,7 @@ from app.schemas.auth import (
     StaffLoginRequest,
     TokenResponse,
 )
+from app.middleware.client_ip import client_ip
 from app.security import CLIENT_SCOPES, as_utc, create_token, scopes_for_role, verify_password
 from app.services import audit
 from app.services.notifications import dispatch
@@ -229,7 +230,7 @@ async def guest_request_otp(
             db,
             event_id=event.id,
             phone=body.phone,
-            request_ip=request.client.host if request.client else None,
+            request_ip=client_ip(request),
         )
     except OtpError as exc:
         await db.commit()

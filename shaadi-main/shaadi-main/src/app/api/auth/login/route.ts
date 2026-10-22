@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { backendUrl, isTrustedOrigin } from '@/lib/api/backend'
+import { backendUrl, isTrustedOrigin, visitorIpHeaders } from '@/lib/api/backend'
 import { createSession, getRequestMeta, sessionFromToken } from '@/lib/rbac/auth'
 import { logAudit, AUDIT_ACTIONS } from '@/lib/rbac/audit'
 import { buildAuthContext } from '@/lib/rbac/authorize'
@@ -23,6 +23,7 @@ export async function POST(req: NextRequest) {
   const meta = await getRequestMeta()
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   if (meta.ip !== 'unknown') headers['X-Forwarded-For'] = meta.ip
+  Object.assign(headers, visitorIpHeaders(meta.ip))
 
   let lastError = 'Invalid email or password'
   let lastStatus = 401

@@ -20,6 +20,17 @@ export function backendUrl(path: string): string {
   return `${BACKEND_URL}${path.startsWith('/') ? '' : '/'}${path}`
 }
 
+/**
+ * Hosts like Vercel overwrite X-Forwarded-For with this server's address, so
+ * the backend's per-visitor login limit would lump everyone together. Pass the
+ * visitor's IP in a header the backend trusts only with the shared secret.
+ */
+export function visitorIpHeaders(ip: string | null | undefined): Record<string, string> {
+  const secret = process.env.PROXY_SHARED_SECRET
+  if (!secret || !ip || ip === 'unknown') return {}
+  return { 'x-sv-proxy-secret': secret, 'x-sv-client-ip': ip }
+}
+
 export const sessionCookieOptions = {
   httpOnly: true,
   sameSite: 'lax' as const,

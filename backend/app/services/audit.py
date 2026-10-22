@@ -19,6 +19,7 @@ from typing import Any
 from fastapi import Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.middleware.client_ip import client_ip
 from app.models.audit import AuditLog
 from app.models.enums import AuditAction
 from app.security import AuthPrincipal
@@ -120,8 +121,7 @@ async def record(
         context=_redact(context),
     )
     if request is not None:
-        client_host = request.client.host if request.client else None
-        entry.ip_address = request.headers.get("x-forwarded-for", client_host)
+        entry.ip_address = client_ip(request)
         entry.user_agent = request.headers.get("user-agent", "")[:300] or None
         entry.request_id = request.headers.get("x-request-id")
 
