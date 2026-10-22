@@ -130,11 +130,26 @@ class Settings(BaseSettings):
     @field_validator("database_url")
     @classmethod
     def _async_driver(cls, v: str) -> str:
-        # Hosts (Render, Railway, Heroku) hand out postgres:// URLs; the app needs asyncpg.
+        # Hosts (Render, Neon, Railway, Heroku) hand out postgres:// URLs; the app needs asyncpg.
         for prefix in ("postgres://", "postgresql://"):
             if v.startswith(prefix):
-                return "postgresql+asyncpg://" + v[len(prefix):]
-        return v
+                v = "postgresql+asyncpg://" + v[len(prefix):]
+                break
+        # Neon's pooled address (PgBouncer, transaction mode) hangs table creation
+        # at start-up; one API server is well within direct-connection limits.
+        if ".neon.tech" in v:
+            v = v.replace("-pooler.", ".", 1)
+        if not v.startswith("postgresql+asyncpg://") or "?" not in v:
+            return v
+        # asyncpg rejects libpq's sslmode/channel_binding (Neon, Supabase add them):
+        # turn "sslmode=require" into asyncpg's "ssl=require" and drop the rest.
+        base, _, query = v.partition("?")
+        params = [p for p in query.split("&") if p]
+        out = [p for p in params if p.split("=", 1)[0] not in {"sslmode", "channel_binding"}]
+        sslmode = next((p.split("=", 1)[1] for p in params if p.startswith("sslmode=")), None)
+        if sslmode and sslmode != "disable" and not any(p.startswith("ssl=") for p in out):
+            out.append("ssl=require")
+        return base + ("?" + "&".join(out) if out else "")
 
     @field_validator("cors_origins")
     @classmethod

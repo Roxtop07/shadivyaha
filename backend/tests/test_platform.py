@@ -112,6 +112,24 @@ def test_host_database_urls_use_the_async_driver(given):
     assert Settings(database_url=given).database_url == "postgresql+asyncpg://u:p@db.internal:5432/sv"
 
 
+@pytest.mark.parametrize(
+    "given,expected",
+    [
+        ("postgresql://u:p@ep-x.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+         "postgresql+asyncpg://u:p@ep-x.ap-southeast-1.aws.neon.tech/neondb?ssl=require"),
+        # Neon's pooled address becomes the direct one.
+        ("postgresql://u:p@ep-x-pooler.c-7.us-east-2.aws.neon.tech/neondb?sslmode=require",
+         "postgresql+asyncpg://u:p@ep-x.c-7.us-east-2.aws.neon.tech/neondb?ssl=require"),
+        ("postgres://u:p@h/db?sslmode=disable", "postgresql+asyncpg://u:p@h/db"),
+        ("postgresql://u:p@h/db?application_name=sv&sslmode=verify-full", "postgresql+asyncpg://u:p@h/db?application_name=sv&ssl=require"),
+    ],
+)
+def test_libpq_ssl_options_become_asyncpg_ones(given, expected):
+    from app.config import Settings
+
+    assert Settings(database_url=given).database_url == expected
+
+
 def test_missing_whatsapp_setup_does_not_stop_production():
     from app.config import Settings
 

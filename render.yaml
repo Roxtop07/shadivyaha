@@ -1,13 +1,18 @@
-# Render blueprint for the ShadiVyaha API (FastAPI) and its Postgres database.
-# The website itself is on Netlify and reaches this API through its /api proxy.
+# Render blueprint for the ShadiVyaha API (FastAPI), on Render's free plan.
+# The website is on Netlify and reaches this API through its /api proxy.
+# The database is a free Neon Postgres (neon.com): Render's free database is
+# deleted after 30 days, Neon's free plan is permanent.
 #
-# Render dashboard -> New -> Blueprint -> pick this repository. Render asks for the
-# values marked `sync: false`. On first start the API creates its tables and, if
-# there are no staff yet, the master account from BOOTSTRAP_OWNER_EMAIL/PASSWORD.
+# 1. neon.com -> create a project (region: AWS Asia Pacific Singapore) and copy
+#    its connection string.
+# 2. Render dashboard -> New -> Blueprint -> this repository. Paste the Neon
+#    connection string as DATABASE_URL and choose the master login. On first
+#    start the API creates its tables and that master account.
 #
-# Plans below are paid (about US$7 + US$6 a month, plus US$0.25 for the 1 GB
-# disk): the free web plan sleeps after 15 minutes idle and the free database
-# is deleted after 30 days. Change them in the dashboard if you prefer.
+# Free plan limits: no persistent disk (nothing is stored on disk), 750 hours a
+# month (enough for one always-on service), and the service sleeps after 15
+# idle minutes. The Netlify site pings /health every 10 minutes to keep it awake
+# (shaadi-main/shaadi-main/netlify/functions/keep-api-awake.mts).
 
 services:
   - type: web
@@ -16,14 +21,9 @@ services:
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     region: singapore
-    plan: starter
+    plan: free
     healthCheckPath: /health
     autoDeploy: true
-    # Guest documents (ID uploads) live here and survive redeploys.
-    disk:
-      name: uploads
-      mountPath: /app/var/uploads
-      sizeGB: 1
     envVars:
       - key: APP_ENV
         value: production
@@ -36,10 +36,9 @@ services:
       # Render's proxy sits in front; take the visitor IP the website forwards.
       - key: FORWARDED_ALLOW_IPS
         value: "*"
+      # Neon connection string (pooled or direct both work; sslmode is handled).
       - key: DATABASE_URL
-        fromDatabase:
-          name: shadivyaha-db
-          property: connectionString
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: NOTIFICATION_WEBHOOK_TOKEN
@@ -63,12 +62,3 @@ services:
       # then set the WHATSAPP_* values from backend/.env.example.
       - key: WHATSAPP_PROVIDER
         value: mock
-
-databases:
-  - name: shadivyaha-db
-    databaseName: shadivyaha
-    user: shadivyaha
-    region: singapore
-    plan: basic-256mb
-    # Reachable only from inside Render (the API), not the internet.
-    ipAllowList: []
