@@ -32,6 +32,10 @@ class Settings(BaseSettings):
 
     # -- database -----------------------------------------------------------
     database_url: str = "postgresql+asyncpg://localhost:5432/shaddi_vivah"
+    #: Direct (non-pooled) address for schema changes at start-up. Neon's
+    #: `neon env pull` writes it as DATABASE_URL_UNPOOLED; when empty it is
+    #: derived from DATABASE_URL (Neon: drop "-pooler" from the host).
+    database_url_unpooled: str = ""
     db_echo: bool = False
 
     # -- auth ---------------------------------------------------------------
@@ -127,7 +131,7 @@ class Settings(BaseSettings):
         description="Days-before-event on which RSVP reminders fire, per event override in DB.",
     )
 
-    @field_validator("database_url")
+    @field_validator("database_url", "database_url_unpooled")
     @classmethod
     def _async_driver(cls, v: str) -> str:
         # Hosts (Render, Neon, Railway, Heroku) hand out postgres:// URLs; the app needs asyncpg.
@@ -135,10 +139,6 @@ class Settings(BaseSettings):
             if v.startswith(prefix):
                 v = "postgresql+asyncpg://" + v[len(prefix):]
                 break
-        # Neon's pooled address (PgBouncer, transaction mode) hangs table creation
-        # at start-up; one API server is well within direct-connection limits.
-        if ".neon.tech" in v:
-            v = v.replace("-pooler.", ".", 1)
         if not v.startswith("postgresql+asyncpg://") or "?" not in v:
             return v
         # asyncpg rejects libpq's sslmode/channel_binding (Neon, Supabase add them):
@@ -150,6 +150,18 @@ class Settings(BaseSettings):
         if sslmode and sslmode != "disable" and not any(p.startswith("ssl=") for p in out):
             out.append("ssl=require")
         return base + ("?" + "&".join(out) if out else "")
+
+    @property
+    def database_is_pooled(self) -> bool:
+        """Neon's pooled address runs PgBouncer in transaction mode."""
+        return "-pooler." in self.database_url
+
+    @property
+    def schema_database_url(self) -> str:
+        """Where start-up table creation runs: never through PgBouncer."""
+        if self.database_url_unpooled:
+            return self.database_url_unpooled
+        return self.database_url.replace("-pooler.", ".", 1)
 
     @field_validator("cors_origins")
     @classmethod

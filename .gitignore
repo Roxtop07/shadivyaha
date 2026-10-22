@@ -49,3 +49,4 @@ yarn-error.log*
 
 # Process id files from local dev scripts
 *.pid
+.neon

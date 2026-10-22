@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from sqlalchemy import text
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.database import engine
+from app.database import engine, schema_engine
 from app.logging_config import configure_logging
 from app.middleware import PrincipalGuardMiddleware, RequestContextMiddleware
 from app.middleware.rate_limit import AuthRateLimitMiddleware
@@ -51,13 +51,17 @@ async def lifespan(app: FastAPI):
             raise RuntimeError("Refusing to start in production: " + "; ".join(problems))
         for problem in settings.whatsapp_problems():
             logger.warning("WhatsApp not ready: %s", problem)
-    async with engine.begin() as conn:
+    # Table creation is DDL: run it on the direct address, not through a pooler.
+    ddl_engine = schema_engine()
+    async with ddl_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
         # create_all never adds columns to existing tables; add the few that
         # arrived after a database was first created. Safe to run every start.
         if conn.dialect.name == "postgresql":
             for ddl in _COLUMN_UPGRADES:
                 await conn.execute(text(ddl))
+    if ddl_engine is not engine:
+        await ddl_engine.dispose()
     logger.info("Database schemas verified.")
     await bootstrap_owner()
     yield
