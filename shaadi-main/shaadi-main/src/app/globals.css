@@ -1,0 +1,661 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=Caveat:wght@500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-brand-gray: #FFFFFF;
+
+  /* ── 🌸 Soft Tones Cherry Blossom & Velvet Purple Regal Palette ── */
+  --color-sv-paper: #FAF6F6;       /* Cashmere Taupe Canvas */
+  --color-sv-cream: #FFFFFF;       /* Pure Card White */
+  --color-sv-blush: #FCE5E2;       /* Cherry Blossom Petal Blush */
+  --color-sv-blush-line: #E5E0E2;  /* Soft Neutral Luxury Border (No red line tint) */
+  --color-sv-rose: #D97387;        /* Vibrant Cherry Blossom Rose */
+  --color-sv-rose-deep: #C45A6F;   /* Deep Cherry Blossom Accent */
+  --color-sv-rose-soft: #FAD3CE;   /* Soft Petal Glow */
+  --color-sv-ink: #281327;         /* Deep Velvet Mauve / Royal Purple Ink */
+  --color-sv-ink-soft: #7D7992;    /* Slate Lavender Grey Subtext */
+  --color-purple-primary: #5E3D5C; /* Velvet Mauve / Royal Purple */
+  --color-purple-dark: #391F38;    /* Dark Velvet Purple */
+  --color-purple-deep: #281327;    /* Deep Royal Velvet */
+  --color-slate-grey: #7D7992;     /* Slate Lavender */
+  --color-rose-vibrant: #D97387;   /* Vibrant Rose */
+  --color-blush-soft: #FAD3CE;     /* Soft Petal Blush */
+  --color-canvas: #FAF6F6;         /* Soft Cashmere Canvas */
+
+  --animate-fade-in-down: fade-in-down 0.2s ease-out;
+  --animate-sv-rise: sv-rise 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+
+  @keyframes sv-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(10px) rotate(-0.4deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+
+  @keyframes fade-in-down {
+    0% {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body, input, select, textarea {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-inter-tight), 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-serif-accent {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+  }
+
+  .font-hand {
+    font-family: 'Caveat', 'Segoe Script', cursive;
+  }
+
+  /*
+   * ── SV DASH — Soft Tones Cherry Blossom & Velvet Purple Regal Theme ──
+   * Canvas: Cashmere Taupe Canvas (#FAF6F6)
+   * Surfaces: Frosted Petal White (#FFFFFF / rgba(255, 255, 255, 0.95))
+   * Primary Text: Deep Velvet Mauve (#281327 / #391F38)
+   * Secondary Text: Velvet Purple (#5E3D5C)
+   * Subtext & Muted: Slate Lavender Grey (#7D7992 / #534F64)
+   * Primary Action / CTA: Vibrant Cherry Blossom Rose (#D97387 -> #C45A6F)
+   * Accents & Borders: Soft Rose Petal (rgba(217, 115, 135, 0.22) / #E5E0E2)
+   */
+  html, body {
+    font-family: var(--font-inter-tight), 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
+  .sv-dash {
+    background-color: #FAF6F6;
+    color: #281327;
+    font-family: var(--font-inter-tight), 'Inter Tight', var(--font-sans), sans-serif;
+  }
+
+  /* 🌸 Cherry Blossom & Velvet Purple Regal Gradients */
+  .bg-regal-gradient {
+    background: linear-gradient(135deg, #281327 0%, #391F38 35%, #5E3D5C 70%, #764D74 100%);
+  }
+
+  .bg-cherry-gradient {
+    background: linear-gradient(135deg, #5E3D5C 0%, #D97387 50%, #FAD3CE 100%);
+  }
+
+  .bg-blush-gradient {
+    background: linear-gradient(135deg, #FFF9F8 0%, #FCE5E2 50%, #FAD3CE 100%);
+  }
+
+  .bg-rose-cta {
+    background: linear-gradient(135deg, #D97387 0%, #C45A6F 100%);
+  }
+
+  /* Ensure text inside cards, headings, and labels renders in deep royal velvet mauve */
+  .sv-dash .text-white,
+  .sv-dash h1.text-white,
+  .sv-dash h2.text-white,
+  .sv-dash h3.text-white,
+  .sv-dash p.text-white,
+  .sv-dash span.text-white {
+    color: #281327 !important;
+  }
+
+  .sv-dash .text-white\/80,
+  .sv-dash .text-white\/70,
+  .sv-dash .text-white\/60 {
+    color: #5E3D5C !important;
+  }
+
+  .sv-dash .text-white\/50,
+  .sv-dash .text-white\/40 {
+    color: #7D7992 !important;
+  }
+
+  .sv-dash .text-white\/30,
+  .sv-dash .text-white\/20 {
+    color: #9D99AF !important;
+  }
+
+  /* Retain crisp white text on intentionally dark or vibrant CTA buttons & badges ONLY */
+  .sv-dash button[class*="bg-gradient-to-r"] *,
+  .sv-dash button[class*="bg-gradient-to-br"] *,
+  .sv-dash a[class*="bg-gradient-to-r"] *,
+  .sv-dash a[class*="bg-gradient-to-br"] *,
+  .sv-dash .bg-rose-cta *,
+  .sv-dash button[class*="bg-[#5E3D5C]"] *,
+  .sv-dash button[class*="bg-[#391F38]"] *,
+  .sv-dash button[class*="bg-[#281327]"] *,
+  .sv-dash button[class*="bg-[#D97387]"] *,
+  .sv-dash button[class*="bg-[#C45A6F]"] *,
+  .sv-dash button[class*="bg-emerald"] *,
+  .sv-dash button[class*="bg-rose"] * {
+    color: #FFFFFF !important;
+  }
+
+  .sv-dash button[class*="bg-[#5E3D5C]"] svg,
+  .sv-dash button[class*="bg-[#391F38]"] svg,
+  .sv-dash button[class*="bg-gradient-to-r"] svg {
+    color: #FFFFFF !important;
+  }
+
+  /* The dark button or link itself (not only its children) keeps white text. */
+  .sv-dash :is(button, a)[class*="bg-[#281327]"],
+  .sv-dash :is(button, a)[class*="bg-[#391F38]"],
+  .sv-dash :is(button, a)[class*="bg-[#5E3D5C]"],
+  .sv-dash :is(button, a)[class*="bg-[#D97387]"],
+  .sv-dash :is(button, a)[class*="bg-[#C45A6F]"],
+  .sv-dash :is(button, a)[class*="bg-emerald-6"],
+  .sv-dash :is(button, a)[class*="bg-emerald-7"],
+  .sv-dash :is(button, a)[class*="bg-emerald-8"],
+  .sv-dash :is(button, a)[class*="bg-emerald-9"],
+  .sv-dash :is(button, a)[class*="bg-emerald-8"] *,
+  .sv-dash :is(button, a)[class*="bg-gradient-to-r"],
+  .sv-dash a[class*="bg-[#281327]"] * {
+    color: #FFFFFF !important;
+  }
+
+  /* Light green buttons (bg-emerald-50/100) are not dark: keep dark green text. */
+  .sv-dash :is(button, a)[class*="bg-emerald-50"],
+  .sv-dash :is(button, a)[class*="bg-emerald-50"] *,
+  .sv-dash :is(button, a)[class*="bg-emerald-100"],
+  .sv-dash :is(button, a)[class*="bg-emerald-100"] * {
+    color: #065F46 !important;
+  }
+
+  /* Cards & Containers: Frosted Petal Luxury Card */
+  .sv-dash .bg-brand-gray,
+  .sv-dash [class*="bg-brand-gray"] {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-color: #E8E3E5 !important;
+    box-shadow: 0 4px 24px -2px rgba(94, 61, 92, 0.05);
+  }
+
+  .sv-dash [class*="bg-brand-gray/60"],
+  .sv-dash [class*="bg-brand-gray/80"] {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    border-color: #E8E3E5 !important;
+    box-shadow: 0 2px 12px -1px rgba(94, 61, 92, 0.04);
+  }
+
+  .sv-dash [class*="bg-brand-gray/40"] {
+    background-color: #FFF9F9 !important;
+    border-color: #E5E0E2 !important;
+  }
+
+  /* Modal backdrops & fixed overlays */
+  .sv-dash .fixed[class*="bg-black"],
+  .sv-dash [class*="fixed"][class*="bg-black"],
+  .sv-dash [class*="absolute"][class*="bg-black"] {
+    background-color: rgba(40, 19, 39, 0.70) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  /* Modals: Crisp white with neutral border and luxury shadow */
+  .sv-dash form[class*="bg-brand-gray"],
+  .sv-dash div[class*="bg-brand-gray"][class*="shadow-2xl"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2DCDE !important;
+    box-shadow: 0 25px 50px -12px rgba(94, 61, 92, 0.12) !important;
+  }
+
+  /* Interactive selects, inputs, and textareas */
+  .sv-dash input:not([type="checkbox"]):not([type="radio"]),
+  .sv-dash select,
+  .sv-dash textarea {
+    background-color: #FFFFFF !important;
+    color: #281327 !important;
+    border: 1px solid #E2DCDE !important;
+    border-radius: 0.75rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  /* Ensure select native appearance + text is always visible */
+  .sv-dash select {
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+    -moz-appearance: auto !important;
+    color: #281327 !important;
+    background-color: #FFF9F9 !important;
+    min-height: 2.5rem;
+    cursor: pointer;
+  }
+
+  .sv-dash input::placeholder,
+  .sv-dash textarea::placeholder {
+    color: #9D99AF !important;
+    opacity: 1 !important;
+  }
+
+  .sv-dash input:focus,
+  .sv-dash select:focus,
+  .sv-dash textarea:focus {
+    border-color: #D97387 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(217, 115, 135, 0.18) !important;
+  }
+
+  .sv-dash select option {
+    background-color: #FFFFFF !important;
+    color: #281327 !important;
+  }
+
+  /* Soft Petal Buttons & Interactive Chips */
+  .sv-dash [class*="bg-white/5"],
+  .sv-dash [class*="bg-white/10"],
+  .sv-dash [class*="bg-white/15"],
+  .sv-dash [class*="bg-white/[0.03]"] {
+    background-color: #FFF2F0 !important;
+    color: #5E3D5C !important;
+    border-color: rgba(217, 115, 135, 0.25) !important;
+  }
+
+  .sv-dash button[class*="bg-white/5"]:hover,
+  .sv-dash button[class*="bg-white/10"]:hover,
+  .sv-dash [class*="bg-white/5"]:hover {
+    background-color: #FCE5E2 !important;
+    color: #281327 !important;
+    border-color: rgba(217, 115, 135, 0.45) !important;
+  }
+
+  /* Border overrides for subtle white borders */
+  .sv-dash [class*="border-white/"] {
+    border-color: rgba(217, 115, 135, 0.22) !important;
+  }
+
+  /* Headings typography: Editorial Playfair & Outfit */
+  .sv-dash h1,
+  .sv-dash h2,
+  .sv-dash h3 {
+    font-family: 'Playfair Display', 'Outfit', serif;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    color: #281327;
+  }
+
+  .sv-dash h1 {
+    font-size: 1.4em;
+  }
+
+  .sv-dash .sv-no-hand,
+  .sv-dash .sv-no-hand * {
+    font-family: 'Outfit', 'Inter', sans-serif;
+  }
+
+  /* Cherry Blossom Luxury Card — glassmorphism with delicate rose outline */
+  .sv-card {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(217, 115, 135, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px -10px rgba(94, 61, 92, 0.07), 0 2px 6px -1px rgba(217, 115, 135, 0.05);
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease,
+      transform 0.18s ease,
+      background-color 0.18s ease;
+  }
+
+  .sv-card:hover {
+    background-color: rgba(255, 255, 255, 0.98);
+    border-color: rgba(217, 115, 135, 0.45);
+    box-shadow: 0 14px 34px -8px rgba(94, 61, 92, 0.12), 0 4px 10px -2px rgba(217, 115, 135, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* Elegant luxury pill badge */
+  .sv-pill {
+    border: 1px solid transparent;
+    border-radius: 9999px;
+  }
+
+  /*
+   * sv-modal-card — Crisp white modal surface.
+   * Apply to the inner modal panel (the white card inside the backdrop).
+   * Ensures all text, labels, and form elements render correctly.
+   */
+  .sv-modal-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(217, 115, 135, 0.30);
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 60px -12px rgba(94, 61, 92, 0.22), 0 8px 20px -4px rgba(217, 115, 135, 0.10);
+    color: #281327 !important;
+    padding: 1.5rem;
+  }
+
+  /* ── Universal modal content colour reset ──
+   * Wins over the aggressive .sv-dash gradient-descendant overrides
+   * because [class*="bg-gradient-to-r"] * is lower specificity than
+   * .sv-modal-card element.class selectors below.
+   */
+
+  /* All immediate text inside the modal defaults to deep velvet ink */
+  .sv-modal-card,
+  .sv-modal-card * {
+    /* reset any !important white that bleeds from bg-gradient-to-r * rules */
+    --tw-text-opacity: 1;
+  }
+
+  /* Labels inside modal cards must always be visible */
+  .sv-modal-card label {
+    color: #7D7992 !important;
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    display: block;
+    margin-bottom: 0.375rem;
+  }
+
+  /* Modal heading + sub-heading */
+  .sv-modal-card h1,
+  .sv-modal-card h2,
+  .sv-modal-card h3,
+  .sv-modal-card h4 {
+    color: #281327 !important;
+    font-family: 'Playfair Display', 'Outfit', serif;
+    font-weight: 700;
+  }
+
+  .sv-modal-card p {
+    color: #7D7992 !important;
+  }
+
+  /* Muted / subtext inside modals */
+  .sv-modal-card [class*="text-[#7D7992]"] {
+    color: #7D7992 !important;
+  }
+
+  .sv-modal-card [class*="text-[#281327]"] {
+    color: #281327 !important;
+  }
+
+  .sv-modal-card [class*="text-[#5E3D5C]"] {
+    color: #5E3D5C !important;
+  }
+
+  /* Cancel / secondary buttons inside modal cards */
+  .sv-modal-card button.sv-btn-cancel,
+  .sv-btn-cancel {
+    color: #5E3D5C !important;
+    background-color: transparent !important;
+    border: 1px solid rgba(217, 115, 135, 0.35) !important;
+  }
+
+  .sv-modal-card button.sv-btn-cancel:hover,
+  .sv-btn-cancel:hover {
+    background-color: #FFF2F0 !important;
+  }
+
+  /* Gradient CTA buttons inside modals: keep text white */
+  .sv-modal-card button[class*="bg-gradient-to-r"],
+  .sv-modal-card button[class*="bg-gradient-to-br"] {
+    color: #FFFFFF !important;
+  }
+
+  .sv-modal-card button[class*="bg-gradient-to-r"] *,
+  .sv-modal-card button[class*="bg-gradient-to-br"] * {
+    color: #FFFFFF !important;
+  }
+
+  /* Initials avatar with gradient: keep text white */
+  .sv-modal-card div[class*="bg-gradient-to-br"],
+  .sv-modal-card div[class*="bg-gradient-to-r"] {
+    color: #FFFFFF !important;
+  }
+
+  /* Backdrop for modals */
+  .sv-modal-backdrop {
+    background-color: rgba(40, 19, 39, 0.60);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+
+  /* Subtle Cherry Blossom Rose accent line */
+  .sv-underline {
+    background-image: linear-gradient(to right, #D97387, #FAD3CE);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 2px;
+    padding-bottom: 4px;
+  }
+
+  /* Crisp Cherry Blossom jaali lattice pattern (non-blurry sub-pixel dots) */
+  .sv-doodle {
+    background-image: radial-gradient(circle, rgba(217, 115, 135, 0.18) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    background-position: 0 0;
+  }
+
+  /* Refined Cherry Blossom rose scrollbars */
+  .sv-dash *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .sv-dash *::-webkit-scrollbar-thumb {
+    background: #D8D2D5;
+    border-radius: 999px;
+  }
+  .sv-dash *::-webkit-scrollbar-thumb:hover {
+    background: #D97387;
+  }
+  .sv-dash *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Selection highlight */
+  .sv-dash ::selection {
+    background-color: #FCE5E2;
+    color: #5E3D5C;
+  }
+
+  /*
+   * Auth page reveal animations — pure CSS (no JS hydration needed, so the
+   * form is visible and clickable immediately on slow connections).
+   * Staggered via animation-delay on .auth-reveal-1 … .auth-reveal-6.
+   */
+  .auth-reveal {
+    opacity: 0;
+    animation: auth-fade-up 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98) forwards;
+    will-change: opacity, transform;
+  }
+  .auth-reveal-1 { animation-delay: 0.2s; }
+  .auth-reveal-2 { animation-delay: 0.35s; }
+  .auth-reveal-3 { animation-delay: 0.5s; }
+  .auth-reveal-4 { animation-delay: 0.65s; }
+  .auth-reveal-5 { animation-delay: 0.8s; }
+  .auth-reveal-6 { animation-delay: 0.95s; }
+}
+
+@keyframes auth-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Landing hero + navbar reveal — pure CSS like .auth-reveal, so the headline
+ * and buttons appear even if JavaScript is slow, blocked or fails to load.
+ */
+.hero-reveal {
+  animation: hero-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-reveal-1 { animation-delay: 0.25s; }
+.hero-reveal-2 { animation-delay: 0.39s; }
+.hero-reveal-3 { animation-delay: 0.53s; }
+.hero-reveal-4 { animation-delay: 0.67s; }
+.nav-reveal {
+  animation: nav-fade-down 0.7s ease-out both;
+}
+
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nav-fade-down {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .nav-reveal {
+    animation: none;
+  }
+}
+
+/* Printing a desk page (minutes, travel sheet view): just the content. */
+@media print {
+  .sv-dash aside,
+  .sv-dash header,
+  .sv-dash [role="dialog"] {
+    display: none !important;
+  }
+  .sv-dash .lg\:pl-64 {
+    padding-left: 0 !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}

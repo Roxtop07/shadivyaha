@@ -5,6 +5,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # Demo mode: the site runs on built-in sample data and never calls the API.
+  # When the backend is live, delete NEXT_PUBLIC_DEMO_MODE and set
+  # NEXT_PUBLIC_API_URL to its https URL (then redeploy).
   NEXT_PUBLIC_API_URL = "https://shadivyaha-api.onrender.com"
 
 [[redirects]]

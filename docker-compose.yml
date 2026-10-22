@@ -1,0 +1,76 @@
+version: "3.9"
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: shaddi_vivah_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "6260"
+      POSTGRES_DB: shaddi_vivah
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shaddi_vivah"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - shaddi_net
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: shaddi_vivah_backend
+    restart: unless-stopped
+    # Local development only: auto-reload on code changes.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: development
+      DEBUG: "true"
+      DATABASE_URL: postgresql+asyncpg://postgres:6260@db:5432/shaddi_vivah
+      JWT_SECRET: dev-only-insecure-secret-change-me-0000000000000000
+      JWT_ALGORITHM: HS256
+      STAFF_TOKEN_TTL_MINUTES: "720"
+      CLIENT_TOKEN_TTL_MINUTES: "720"
+      GUEST_TOKEN_TTL_MINUTES: "4320"
+      OTP_LENGTH: "6"
+      OTP_TTL_SECONDS: "600"
+      OTP_MAX_ATTEMPTS: "5"
+      OTP_RESEND_COOLDOWN_SECONDS: "60"
+      OTP_DEV_ECHO: "true"
+      WHATSAPP_PROVIDER: mock
+      NOTIFICATION_WEBHOOK_TOKEN: dev-webhook-token-change-me
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_DIR: /app/var/uploads
+      CORS_ORIGINS: "http://localhost:3000,http://localhost:3001"
+      ENABLE_PHASE2_VENDORS: "false"
+      ENABLE_PHASE2_PAYMENTS: "false"
+      ENABLE_PHASE3_MEDIA: "false"
+      ENABLE_FACE_RECOGNITION: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_uploads:/app/var/uploads
+    networks:
+      - shaddi_net
+
+volumes:
+  postgres_data:
+    driver: local
+  backend_uploads:
+    driver: local
+
+networks:
+  shaddi_net:
+    driver: bridge

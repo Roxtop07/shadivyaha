@@ -47,6 +47,7 @@ _UNAUTHENTICATED = HTTPException(
 
 async def get_principal(
     request: Request,
+    db: DbSession,
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)] = None,
 ) -> AuthPrincipal:
     """Decode the bearer token into a principal. 401 if absent or invalid."""
@@ -60,6 +61,22 @@ async def get_principal(
             detail=str(exc),
             headers={"WWW-Authenticate": "Bearer"},
         ) from exc
+    if principal.kind is Principal.STAFF:
+        # A 12-hour token must not outlive a deactivation or a role change.
+        row = (
+            await db.execute(
+                select(StaffUser.is_active, StaffUser.role).where(
+                    StaffUser.id == principal.subject_id,
+                    StaffUser.organization_id == principal.organization_id,
+                )
+            )
+        ).first()
+        if row is None or not row.is_active:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Account disabled")
+        if principal.role is not None and principal.role is not row.role:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED, detail="Your role changed. Please sign in again."
+            )
     # Stashed for the audit service and the guard middleware.
     request.state.principal = principal
     return principal

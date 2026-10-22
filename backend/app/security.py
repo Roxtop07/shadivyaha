@@ -71,6 +71,15 @@ def verify_otp(code: str, hashed: str) -> bool:
         return False
 
 
+def as_utc(dt: datetime) -> datetime:
+    """Treat a timezone-less timestamp as UTC.
+
+    Postgres ``timestamptz`` columns come back aware; SQLite (local runs and
+    tests) returns naive values. Comparing the two raises ``TypeError``.
+    """
+    return dt if dt.tzinfo is not None else dt.replace(tzinfo=UTC)
+
+
 def constant_time_equals(a: str, b: str) -> bool:
     return hmac.compare_digest(a.encode("utf-8"), b.encode("utf-8"))
 
@@ -95,6 +104,7 @@ class AuthPrincipal:
     event_id: uuid.UUID | None = None
     label: str = ""
     token_id: str = ""
+    role: StaffRole | None = None
 
     # -- predicates ---------------------------------------------------------
     @property
@@ -246,6 +256,14 @@ def decode_token(token: str, *, expected_kind: Principal | None = None) -> AuthP
             raise TokenError("guest token missing event binding")
         scopes = set(GUEST_SCOPES)
 
+    role_claim = claims.get("role")
+    role: StaffRole | None = None
+    if role_claim:
+        try:
+            role = StaffRole(role_claim)
+        except ValueError:
+            role = None
+
     return AuthPrincipal(
         kind=kind,
         subject_id=subject_id,
@@ -254,4 +272,5 @@ def decode_token(token: str, *, expected_kind: Principal | None = None) -> AuthP
         event_id=event_id,
         label=str(claims.get("label") or ""),
         token_id=str(claims.get("jti") or ""),
+        role=role,
     )

@@ -165,6 +165,8 @@ class Vehicle(Base, UUIDMixin, OrgScopedMixin, TimestampMixin):
     luggage_capacity: Mapped[int | None] = mapped_column(Integer)
     has_ac: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     wheelchair_accessible: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    #: Roof luggage carrier fitted (extra bags for big families).
+    has_luggage_carrier: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     default_driver_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("driver.id", ondelete="SET NULL"), index=True
     )

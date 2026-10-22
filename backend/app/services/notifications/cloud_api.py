@@ -8,7 +8,6 @@ webhooks, and inbound guest replies.
 from __future__ import annotations
 
 import re
-import uuid
 from datetime import UTC, datetime
 from typing import Any
 
@@ -16,7 +15,7 @@ import httpx
 
 from app.config import settings
 from app.logging_config import get_logger
-from app.models.enums import MessageStatus
+from app.models.enums import NotificationPurpose, MessageStatus
 from app.services.notifications.base import (
     DeliveryStatusUpdate,
     InboundMessage,
@@ -61,18 +60,15 @@ class MetaCloudApiProvider(NotificationProvider):
         """Send message via Meta Graph API."""
         to_digits = self._normalize_phone(message.to_phone)
         
-        # If API token or Phone Number ID is not set in environment, simulate graceful success
+        # Not configured: nothing can be sent. Say so instead of pretending.
         if not self._token or not self._phone_number_id:
-            logger.warning(
-                "whatsapp.cloud_api.dry_run",
-                reason="WHATSAPP_CLOUD_API_TOKEN or WHATSAPP_CLOUD_PHONE_NUMBER_ID not set; recording as delivered.",
-                to_phone=message.to_phone,
-            )
+            logger.warning("whatsapp.cloud_api.not_configured")
             return SendResult(
                 provider=self.name,
-                status=MessageStatus.DELIVERED,
-                provider_message_id=f"wamid.mock.{uuid.uuid4().hex[:16]}",
-                raw_status="delivered_dry_run",
+                status=MessageStatus.FAILED,
+                raw_status="not_configured",
+                error_code="not_configured",
+                error_message="WhatsApp Cloud API is not configured (token or phone number id missing).",
             )
 
         url = f"{self._base_url}/{self._phone_number_id}/messages"
@@ -87,6 +83,15 @@ class MetaCloudApiProvider(NotificationProvider):
             if message.variables:
                 parameters = [{"type": "text", "text": v} for v in message.variables]
                 components.append({"type": "body", "parameters": parameters})
+            if message.purpose == NotificationPurpose.OTP and message.variables:
+                # Meta authentication templates carry the code again on the
+                # copy-code button; without it the send is rejected.
+                components.append({
+                    "type": "button",
+                    "sub_type": "url",
+                    "index": "0",
+                    "parameters": [{"type": "text", "text": message.variables[0]}],
+                })
 
             payload = {
                 "messaging_product": "whatsapp",
@@ -97,6 +102,24 @@ class MetaCloudApiProvider(NotificationProvider):
                     "name": message.template_name,
                     "language": {"code": message.language or "en"},
                     "components": components,
+                },
+            }
+        elif message.reply_buttons:
+            # WhatsApp allows three reply buttons, titles up to 20 characters.
+            payload = {
+                "messaging_product": "whatsapp",
+                "recipient_type": "individual",
+                "to": to_digits,
+                "type": "interactive",
+                "interactive": {
+                    "type": "button",
+                    "body": {"text": message.body},
+                    "action": {
+                        "buttons": [
+                            {"type": "reply", "reply": {"id": bid, "title": title[:20]}}
+                            for bid, title in message.reply_buttons[:3]
+                        ]
+                    },
                 },
             }
         else:
@@ -121,7 +144,7 @@ class MetaCloudApiProvider(NotificationProvider):
                 return SendResult(
                     provider=self.name,
                     status=MessageStatus.SENT,
-                    provider_message_id=provider_msg_id or f"wamid.{uuid.uuid4().hex[:16]}",
+                    provider_message_id=provider_msg_id,
                     raw_status="accepted",
                     raw_response=body,
                 )
@@ -150,7 +173,7 @@ class MetaCloudApiProvider(NotificationProvider):
             )
 
     def parse_status_webhook(
-        self, payload: dict[str, Any], headers: dict[str, str]
+        self, payload: dict[str, Any], headers: dict[str, str] | None = None
     ) -> list[DeliveryStatusUpdate]:
         """Parse Meta Cloud API status webhook callback."""
         updates: list[DeliveryStatusUpdate] = []
@@ -189,7 +212,7 @@ class MetaCloudApiProvider(NotificationProvider):
         return updates
 
     def parse_inbound_webhook(
-        self, payload: dict[str, Any], headers: dict[str, str]
+        self, payload: dict[str, Any], headers: dict[str, str] | None = None
     ) -> list[InboundMessage]:
         """Parse inbound messages received from guests on WhatsApp."""
         inbound: list[InboundMessage] = []
@@ -224,6 +247,7 @@ class MetaCloudApiProvider(NotificationProvider):
                                 button_payload=button_payload,
                                 provider_message_id=m.get("id"),
                                 received_at=datetime.now(UTC),
+                                context_message_id=(m.get("context") or {}).get("id"),
                             )
                         )
         except Exception:
@@ -234,3 +258,26 @@ class MetaCloudApiProvider(NotificationProvider):
     async def fetch_status(self, provider_message_id: str) -> DeliveryStatusUpdate | None:
         """Meta Cloud API is webhook-driven."""
         return None
+
+    async def mark_read(self, provider_message_id: str, *, typing: bool = False) -> None:
+        """Blue ticks for the guest; with ``typing``, "typing…" until our reply lands."""
+        if not self._token or not self._phone_number_id or not provider_message_id:
+            return
+        body: dict[str, Any] = {
+            "messaging_product": "whatsapp",
+            "status": "read",
+            "message_id": provider_message_id,
+        }
+        if typing:
+            body["typing_indicator"] = {"type": "text"}
+        try:
+            resp = await self._client.post(
+                f"{self._base_url}/{self._phone_number_id}/messages",
+                json=body,
+                headers={"Authorization": f"Bearer {self._token}"},
+            )
+            if resp.status_code >= 400:
+                logger.info("whatsapp.cloud_api.mark_read_failed", status=resp.status_code)
+        except Exception as exc:
+            # Read receipts are a courtesy: never fail the webhook over one.
+            logger.info("whatsapp.cloud_api.mark_read_error", exc=str(exc))

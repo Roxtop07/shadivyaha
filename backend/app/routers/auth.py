@@ -7,6 +7,7 @@ through unauthenticated.
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
+import uuid
 
 from fastapi import APIRouter, HTTPException, Request, status
 from sqlalchemy import select
@@ -27,7 +28,7 @@ from app.schemas.auth import (
     StaffLoginRequest,
     TokenResponse,
 )
-from app.security import CLIENT_SCOPES, create_token, scopes_for_role, verify_password
+from app.security import CLIENT_SCOPES, as_utc, create_token, scopes_for_role, verify_password
 from app.services import audit
 from app.services.notifications import dispatch
 from app.services.otp import OtpError, request_otp, verify_and_issue_token
@@ -58,7 +59,7 @@ async def staff_login(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password"
         )
 
-    if user.locked_until and user.locked_until > now:
+    if user.locked_until and as_utc(user.locked_until) > now:
         raise HTTPException(
             status_code=status.HTTP_423_LOCKED,
             detail="Account temporarily locked after repeated failed logins",
@@ -96,6 +97,7 @@ async def staff_login(
         organization_id=user.organization_id,
         scopes=scopes,
         label=user.full_name,
+        extra_claims={"role": user.role.value if user.role else None},
     )
 
     await audit.record(
@@ -119,6 +121,7 @@ async def staff_login(
             kind=Principal.STAFF,
             id=user.id,
             label=user.full_name,
+            email=user.email,
             organization_id=user.organization_id,
             scopes=sorted(s.value for s in scopes),
             role=user.role,
@@ -190,6 +193,18 @@ async def client_login(
     )
 
 
+async def _resolve_event(db: DbSession, event_identifier: str) -> Event | None:
+    try:
+        ev_id = uuid.UUID(event_identifier)
+        stmt = select(Event).where(Event.id == ev_id)
+    except ValueError:
+        stmt = select(Event).where(
+            (Event.code.ilike(event_identifier))
+            | (Event.name.ilike(f"%{event_identifier}%"))
+        )
+    return (await db.execute(stmt)).scalars().first()
+
+
 @router.post("/guest/otp/request", response_model=OtpRequestResponse)
 async def guest_request_otp(
     body: OtpRequestBody, request: Request, db: DbSession
@@ -199,9 +214,7 @@ async def guest_request_otp(
     The response is identical whether or not the number is on the guest list —
     the portal must not double as a way to test who was invited.
     """
-    event = (
-        await db.execute(select(Event).where(Event.id == body.event_id))
-    ).scalar_one_or_none()
+    event = await _resolve_event(db, body.event_id)
     if event is None:
         # Same shape as "no matching guest": don't confirm event ids either.
         return OtpRequestResponse(
@@ -214,7 +227,7 @@ async def guest_request_otp(
     try:
         challenge = await request_otp(
             db,
-            event_id=body.event_id,
+            event_id=event.id,
             phone=body.phone,
             request_ip=request.client.host if request.client else None,
         )
@@ -228,7 +241,7 @@ async def guest_request_otp(
             event=event,
             guest_id=challenge.guest_id,
             phone=body.phone,
-            code=challenge.code,
+            code=challenge.deliver_code,
             purpose=NotificationPurpose.OTP,
         )
 
@@ -248,15 +261,13 @@ async def guest_verify_otp(
     body: OtpVerifyBody, request: Request, db: DbSession
 ) -> GuestSessionResponse:
     """Exchange a valid code for a guest token bound to this wedding."""
-    event = (
-        await db.execute(select(Event).where(Event.id == body.event_id))
-    ).scalar_one_or_none()
+    event = await _resolve_event(db, body.event_id)
     if event is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid code")
 
     try:
         guest, token, expires_at = await verify_and_issue_token(
-            db, event_id=body.event_id, phone=body.phone, code=body.code
+            db, event_id=event.id, phone=body.phone, code=body.code
         )
     except OtpError as exc:
         await db.commit()
@@ -282,13 +293,26 @@ async def guest_verify_otp(
 
 
 @router.get("/me", response_model=PrincipalInfo)
-async def whoami(principal: CurrentPrincipal) -> PrincipalInfo:
+async def whoami(principal: CurrentPrincipal, db: DbSession) -> PrincipalInfo:
     """Echo the decoded token. Cheap way for a client to check session validity."""
+    # Try to fetch email for staff principals from DB
+    email: str | None = None
+    if principal.kind.value == "staff":
+        try:
+            user = (
+                await db.execute(select(StaffUser).where(StaffUser.id == principal.subject_id))
+            ).scalar_one_or_none()
+            if user:
+                email = user.email
+        except Exception:
+            pass
     return PrincipalInfo(
         kind=principal.kind,
         id=principal.subject_id,
         label=principal.label,
+        email=email,
         organization_id=principal.organization_id,
         scopes=sorted(s.value for s in principal.scopes),
         event_id=principal.event_id,
+        role=principal.role,
     )

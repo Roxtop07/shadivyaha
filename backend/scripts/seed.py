@@ -1,10 +1,13 @@
 """Database seeding script for ShadiVyaha backend."""
 
 import asyncio
+import os
+import secrets
 import uuid
 from datetime import date, datetime, time, timedelta, timezone
 
 from sqlalchemy import select
+from app.config import settings
 from app.database import engine, SessionLocal
 from app.models.base import Base
 from app.models.enums import (
@@ -22,7 +25,7 @@ from app.models.enums import (
     TransportMode,
     TripDirection,
 )
-from app.models.org import Organization, StaffUser
+from app.models.org import EventStaffAssignment, Organization, StaffUser
 from app.models.event import Client, Event, EventFunction
 from app.models.venue import Venue, VenueRoom, EventVenue, RoomAllocation
 from app.models.guest import Guest, GuestGroup, GuestMember, GuestFunctionRsvp
@@ -32,7 +35,21 @@ from app.models.checklist import ChecklistTemplate, ChecklistTemplateItem
 from app.security import hash_password
 from app.services.seed_data import PICKUP_SOP_ITEMS, PICKUP_SOP_SLUG
 
+def _seed_password(env_var: str) -> str:
+    """Password for a demo account: from the environment, else random.
+
+    There are no shared default passwords; a random one is printed once so a
+    developer can log in locally.
+    """
+    return os.environ.get(env_var) or secrets.token_urlsafe(12)
+
+
 async def seed():
+    if settings.is_production:
+        raise SystemExit("Refusing to load demo seed data into a production database.")
+    staff_password = _seed_password("SEED_STAFF_PASSWORD")
+    client_password = _seed_password("SEED_CLIENT_PASSWORD")
+
     async with SessionLocal() as db:
         # Check if already seeded
         existing_org = (await db.execute(select(Organization))).scalar_one_or_none()
@@ -60,7 +77,7 @@ async def seed():
             full_name="Karan Sharma",
             phone="+919811122233",
             role=StaffRole.COORDINATOR,
-            password_hash=hash_password("coordinator123"),
+            password_hash=hash_password(staff_password),
             is_active=True,
         )
         pooja = StaffUser(
@@ -70,7 +87,7 @@ async def seed():
             full_name="Pooja Verma",
             phone="+919822233344",
             role=StaffRole.HOSPITALITY,
-            password_hash=hash_password("coordinator123"),
+            password_hash=hash_password(staff_password),
             is_active=True,
         )
         owner = StaffUser(
@@ -80,7 +97,7 @@ async def seed():
             full_name="Manish Admin",
             phone="+919833344455",
             role=StaffRole.OWNER,
-            password_hash=hash_password("coordinator123"),
+            password_hash=hash_password(staff_password),
             is_active=True,
         )
         db.add_all([karan, pooja, owner])
@@ -94,7 +111,7 @@ async def seed():
             primary_contact_name="Rajesh Malhotra",
             email="client@shadivyaha.com",
             phone="+919810012345",
-            password_hash=hash_password("client123"),
+            password_hash=hash_password(client_password),
             is_active=True,
         )
         db.add(client)
@@ -118,6 +135,15 @@ async def seed():
             hospitality_contact_phone="+91 98290 12345",
         )
         db.add(event)
+        await db.flush()
+
+        # Non-owner staff only see weddings they are assigned to.
+        db.add_all(
+            [
+                EventStaffAssignment(event_id=event.id, staff_user_id=karan.id, role_on_event=StaffRole.COORDINATOR, is_lead=True),
+                EventStaffAssignment(event_id=event.id, staff_user_id=pooja.id, role_on_event=StaffRole.HOSPITALITY),
+            ]
+        )
         await db.flush()
 
         # 5. Functions
@@ -415,6 +441,10 @@ async def seed():
 
         await db.commit()
         print("Database seeded successfully with test organization, staff, event, guests, and venues!")
+        if not os.environ.get("SEED_STAFF_PASSWORD"):
+            print(f"Demo staff password (all staff accounts): {staff_password}")
+        if not os.environ.get("SEED_CLIENT_PASSWORD"):
+            print(f"Demo client password: {client_password}")
 
 if __name__ == "__main__":
     asyncio.run(seed())

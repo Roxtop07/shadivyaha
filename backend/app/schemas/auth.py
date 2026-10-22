@@ -34,6 +34,7 @@ class PrincipalInfo(ORMModel):
     kind: Principal
     id: uuid.UUID
     label: str
+    email: str | None = None
     organization_id: uuid.UUID
     scopes: list[str]
     #: Guest tokens only — the wedding this session is pinned to.
@@ -44,11 +45,10 @@ class PrincipalInfo(ORMModel):
 class OtpRequestBody(BaseModel):
     """Guest asks for a login code.
 
-    ``event_id`` is required: the same phone number can legitimately be a guest
-    at two weddings run by the same company, and a code must be scoped to one.
+    ``event_id`` is required: either a UUID or wedding code string.
     """
 
-    event_id: uuid.UUID
+    event_id: str
     phone: Annotated[str, Field(min_length=6, max_length=24)]
 
     @field_validator("phone")
@@ -75,7 +75,7 @@ class OtpRequestResponse(BaseModel):
 
 
 class OtpVerifyBody(BaseModel):
-    event_id: uuid.UUID
+    event_id: str
     phone: Annotated[str, Field(min_length=6, max_length=24)]
     code: Annotated[str, Field(min_length=4, max_length=10)]
 

@@ -4,10 +4,17 @@ from __future__ import annotations
 
 import uuid
 from typing import Any
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 from sqlalchemy import select
-from app.deps import DbSession
+from app.config import settings
+from app.deps import (
+    DbSession,
+    get_event_for_principal,
+    require_coordinator,
+    require_hospitality,
+    require_staff,
+)
 from app.models.enums import NotificationPurpose
 from app.models.guest import Guest
 from app.services.notifications.automation import (
@@ -15,11 +22,14 @@ from app.services.notifications.automation import (
     trigger_room_allocation_alert,
     trigger_pickup_driver_alert,
     send_automated_whatsapp_message,
-    process_inbound_guest_whatsapp,
     build_whatsapp_direct_link,
 )
 
-router = APIRouter(prefix="/api/v1/admin/events/{event_id}/whatsapp", tags=["admin_whatsapp"])
+router = APIRouter(
+    prefix="/api/v1/admin/events/{event_id}/whatsapp",
+    tags=["admin_whatsapp"],
+    dependencies=[Depends(require_staff), Depends(get_event_for_principal)],
+)
 
 
 class SendDirectWhatsAppRequest(BaseModel):
@@ -28,12 +38,7 @@ class SendDirectWhatsAppRequest(BaseModel):
     purpose: NotificationPurpose = NotificationPurpose.CUSTOM
 
 
-class SimulateGuestReplyRequest(BaseModel):
-    from_phone: str
-    text: str
-
-
-@router.post("/trigger-rsvp-reminders")
+@router.post("/trigger-rsvp-reminders", dependencies=[Depends(require_hospitality)])
 async def api_trigger_bulk_rsvp_reminders(
     event_id: uuid.UUID,
     db: DbSession,
@@ -46,7 +51,7 @@ async def api_trigger_bulk_rsvp_reminders(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
 
 
-@router.post("/trigger-room-alert/{guest_id}")
+@router.post("/trigger-room-alert/{guest_id}", dependencies=[Depends(require_hospitality)])
 async def api_trigger_room_alert(
     event_id: uuid.UUID,
     guest_id: uuid.UUID,
@@ -59,7 +64,7 @@ async def api_trigger_room_alert(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
 
 
-@router.post("/trigger-pickup-alert/{guest_id}")
+@router.post("/trigger-pickup-alert/{guest_id}", dependencies=[Depends(require_hospitality)])
 async def api_trigger_pickup_alert(
     event_id: uuid.UUID,
     guest_id: uuid.UUID,
@@ -72,15 +77,20 @@ async def api_trigger_pickup_alert(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
 
 
-@router.post("/send-to-guest")
+@router.post("/send-to-guest", dependencies=[Depends(require_coordinator)])
 async def api_send_direct_to_guest(
     event_id: uuid.UUID,
     body: SendDirectWhatsAppRequest,
     db: DbSession,
 ) -> dict[str, Any]:
     """Dispatch a custom WhatsApp message to a specific guest."""
-    g_uuid = uuid.UUID(body.guest_id)
-    guest = (await db.execute(select(Guest).where(Guest.id == g_uuid))).scalar_one_or_none()
+    try:
+        g_uuid = uuid.UUID(body.guest_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Guest not found") from exc
+    guest = (
+        await db.execute(select(Guest).where(Guest.id == g_uuid, Guest.event_id == event_id))
+    ).scalar_one_or_none()
     if not guest:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Guest not found")
 
@@ -93,11 +103,21 @@ async def api_send_direct_to_guest(
     )
 
 
-@router.post("/simulate-guest-reply")
-async def api_simulate_guest_reply(
-    event_id: uuid.UUID,
-    body: SimulateGuestReplyRequest,
-    db: DbSession,
-) -> dict[str, Any]:
-    """Simulate a live WhatsApp message from a guest (e.g. 'YES, 4 of us are coming!') and watch auto-RSVP execute."""
-    return await process_inbound_guest_whatsapp(db, body.from_phone, body.text)
+@router.get("/status")
+async def whatsapp_status() -> dict[str, Any]:
+    """Is WhatsApp ready to reach guests? What to enter in Meta's webhook settings?"""
+    problems = settings.whatsapp_problems()
+    base = settings.public_api_url.rstrip("/")
+    return {
+        "provider": settings.whatsapp_provider,
+        "ready": not problems,
+        "problems": problems,
+        "webhook_url": f"{base}/api/v1/whatsapp/webhook" if base else None,
+        "templates": {
+            "rsvp": settings.whatsapp_rsvp_template or None,
+            "room": settings.whatsapp_room_template or None,
+            "pickup": settings.whatsapp_pickup_template or None,
+            "language": settings.whatsapp_template_language,
+        },
+        "phone_number_id_set": bool(settings.whatsapp_cloud_phone_number_id),
+    }

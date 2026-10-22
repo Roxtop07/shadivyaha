@@ -14,13 +14,15 @@ the attempt is logged.
 
 from __future__ import annotations
 
+import re
+
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 
 from app.database import SessionLocal
 from app.logging_config import get_logger
-from app.models.enums import Principal
+from app.models.enums import Principal, StaffRole
 from app.security import TokenError, decode_token
 from app.services import audit
 
@@ -32,6 +34,16 @@ PREFIX_AUDIENCES: dict[str, frozenset[Principal]] = {
     "/api/v1/client": frozenset({Principal.CLIENT, Principal.STAFF}),
     "/api/v1/portal": frozenset({Principal.GUEST}),
 }
+
+_UUID = r"[0-9a-fA-F-]{36}"
+#: The only admin URLs a department-staff login may use: its tasks, the
+#: timeline, its departments, and the wedding / team-name lists those pages need.
+DEPARTMENT_STAFF_PATHS = (
+    re.compile(r"^/api/v1/admin/events$"),
+    re.compile(rf"^/api/v1/admin/events/{_UUID}$"),
+    re.compile(r"^/api/v1/admin/events/staff/list$"),
+    re.compile(rf"^/api/v1/admin/events/{_UUID}/(tasks|timeline|departments)(/.*)?$"),
+)
 
 #: Paths that never require a token.
 OPEN_PREFIXES: tuple[str, ...] = (
@@ -81,6 +93,16 @@ class PrincipalGuardMiddleware(BaseHTTPMiddleware):
                 status_code=403,
                 content={"detail": "This endpoint is not available to your account type"},
             )
+
+        if (
+            principal.kind is Principal.STAFF
+            and principal.role is StaffRole.DEPARTMENT_STAFF
+            and guarded_prefix == "/api/v1/admin"
+            and not any(p.match(path) for p in DEPARTMENT_STAFF_PATHS)
+        ):
+            logger.warning("principal_guard.department_staff_blocked", path=path)
+            await self._log_denied(request, principal, "department staff desk")
+            return JSONResponse(status_code=403, content={"detail": "Not available to department staff"})
 
         request.state.principal = principal
         return await call_next(request)

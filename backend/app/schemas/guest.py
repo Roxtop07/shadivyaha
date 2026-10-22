@@ -95,6 +95,8 @@ class GuestUpdate(BaseModel):
     vip_notes: str | None = None
     dietary_preference: str | None = None
     preferences: str | None = None
+    overall_rsvp_status: RsvpStatus | None = None
+    city: str | None = None
 class GuestCreate(BaseModel):
     full_name: str
     phone: str

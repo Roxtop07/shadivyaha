@@ -1,0 +1,16 @@
+# Netlify: the Next.js site (server-rendered; route handlers and the /api proxy
+# run as Netlify Functions). The API is a separate service (see /render.yaml);
+# set BACKEND_URL in Netlify's environment variables to its https address.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # Public address of the site: canonical links, sitemap, secure cookies, HSTS.
+  NEXT_PUBLIC_SITE_URL = "https://benevolent-bienenstitch-be12d8.netlify.app"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

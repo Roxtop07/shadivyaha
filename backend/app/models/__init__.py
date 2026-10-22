@@ -33,6 +33,7 @@ from app.models.notification import (
 )
 from app.models.org import EventStaffAssignment, Organization, StaffUser
 from app.models.payment import LedgerEntry, Payment
+from app.models.planning import DepartmentMember, MeetingMinute, ProcurementItem, Task, WeddingDepartment
 from app.models.travel import Driver, GuestTrip, Pickup, PickupChecklistItem, Vehicle
 from app.models.vendor import (
     Vendor,
@@ -69,6 +70,7 @@ __all__ = [
     "GuestOtp",
     "GuestTrip",
     "LedgerEntry",
+    "MeetingMinute",
     "MediaAsset",
     "MediaGuestTag",
     "NotificationMessage",
@@ -77,9 +79,13 @@ __all__ = [
     "Payment",
     "Pickup",
     "PickupChecklistItem",
+    "ProcurementItem",
     "ReminderSchedule",
     "RoomAllocation",
     "StaffUser",
+    "Task",
+    "WeddingDepartment",
+    "DepartmentMember",
     "Vehicle",
     "Vendor",
     "VendorBooking",

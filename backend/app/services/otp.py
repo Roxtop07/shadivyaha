@@ -26,7 +26,7 @@ from app.config import settings
 from app.logging_config import get_logger
 from app.models.enums import AuditAction, Principal
 from app.models.guest import Guest, GuestOtp
-from app.security import GUEST_SCOPES, create_token, generate_otp, hash_otp, verify_otp
+from app.security import GUEST_SCOPES, as_utc, create_token, generate_otp, hash_otp, verify_otp
 from app.services import audit
 
 logger = get_logger(__name__)
@@ -63,6 +63,9 @@ class OtpChallenge:
     expires_at: datetime
     resend_after_seconds: int
     code: str | None = None
+    #: The code to deliver over WhatsApp. Always set when a code was issued;
+    #: never returned to the caller of the API.
+    deliver_code: str | None = None
 
 
 async def request_otp(
@@ -155,6 +158,7 @@ async def request_otp(
         expires_at=expires_at,
         resend_after_seconds=settings.otp_resend_cooldown_seconds,
         code=echo,
+        deliver_code=code,
     )
 
 
@@ -189,7 +193,7 @@ async def verify_and_issue_token(
         )
     ).scalar_one_or_none()
 
-    if record is None or record.expires_at <= now:
+    if record is None or as_utc(record.expires_at) <= now:
         raise OtpInvalid("Code expired. Request a new one.")
 
     if record.attempts >= record.max_attempts:

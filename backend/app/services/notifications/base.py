@@ -43,6 +43,11 @@ class OutboundMessage:
     template_name: str | None = None
     variables: list[str] = field(default_factory=list)
     quick_replies: list[str] = field(default_factory=list)
+    #: Tap-to-reply buttons as (id, title) for a free-form message inside the
+    #: 24-hour reply window. The id comes back on the guest's tap. Providers
+    #: without interactive messages send ``body`` alone, which must still read
+    #: on its own ("reply YES or NO").
+    reply_buttons: list[tuple[str, str]] = field(default_factory=list)
     footer: str | None = None
     #: Our message row id, forwarded to the provider as a correlation id where
     #: the API supports it so webhooks can be matched even before we store the
@@ -126,6 +131,10 @@ class NotificationProvider(ABC):
 
     async def fetch_status(self, provider_message_id: str) -> DeliveryStatusUpdate | None:
         """Poll one message's status. Optional — return ``None`` if unsupported."""
+        return None
+
+    async def mark_read(self, provider_message_id: str, *, typing: bool = False) -> None:
+        """Show the guest blue ticks (and a typing indicator). Optional, best effort."""
         return None
 
     async def close(self) -> None:

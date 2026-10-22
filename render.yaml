@@ -1,0 +1,74 @@
+# Render blueprint for the ShadiVyaha API (FastAPI) and its Postgres database.
+# The website itself is on Netlify and reaches this API through its /api proxy.
+#
+# Render dashboard -> New -> Blueprint -> pick this repository. Render asks for the
+# values marked `sync: false`. On first start the API creates its tables and, if
+# there are no staff yet, the master account from BOOTSTRAP_OWNER_EMAIL/PASSWORD.
+#
+# Plans below are paid (about US$7 + US$6 a month, plus US$0.25 for the 1 GB
+# disk): the free web plan sleeps after 15 minutes idle and the free database
+# is deleted after 30 days. Change them in the dashboard if you prefer.
+
+services:
+  - type: web
+    name: shadivyaha-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    region: singapore
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    # Guest documents (ID uploads) live here and survive redeploys.
+    disk:
+      name: uploads
+      mountPath: /app/var/uploads
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: OTP_DEV_ECHO
+        value: "false"
+      - key: PORT
+        value: "8000"
+      # Render's proxy sits in front; take the visitor IP the website forwards.
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shadivyaha-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NOTIFICATION_WEBHOOK_TOKEN
+        generateValue: true
+      - key: WHATSAPP_WEBHOOK_VERIFY_TOKEN
+        generateValue: true
+      # The website address: used in links sent to guests and for CORS.
+      - key: PUBLIC_APP_URL
+        value: https://benevolent-bienenstitch-be12d8.netlify.app
+      - key: CORS_ORIGINS
+        value: https://benevolent-bienenstitch-be12d8.netlify.app
+      - key: BOOTSTRAP_ORG_NAME
+        value: ShadiVyaha
+      - key: BOOTSTRAP_OWNER_NAME
+        sync: false
+      - key: BOOTSTRAP_OWNER_EMAIL
+        sync: false
+      - key: BOOTSTRAP_OWNER_PASSWORD
+        sync: false
+      # WhatsApp stays "mock" (logged, not sent) until the Meta app is set up;
+      # then set the WHATSAPP_* values from backend/.env.example.
+      - key: WHATSAPP_PROVIDER
+        value: mock
+
+databases:
+  - name: shadivyaha-db
+    databaseName: shadivyaha
+    user: shadivyaha
+    region: singapore
+    plan: basic-256mb
+    # Reachable only from inside Render (the API), not the internet.
+    ipAllowList: []

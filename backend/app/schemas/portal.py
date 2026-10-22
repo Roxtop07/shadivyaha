@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import date
+from datetime import date, datetime
 from pydantic import BaseModel
 from app.models.enums import DriveArrangement, RsvpStatus, TransportMode
 from app.schemas.event import EventFunctionOut
@@ -29,6 +29,8 @@ class GuestPortalGuestOut(BaseModel):
     elders_count: int
     children_count: int
     side: str | None = None
+    overall_rsvp_status: RsvpStatus = RsvpStatus.PENDING
+    rsvp_confirmed_pax: int | None = None
 
 class GuestPortalOverviewOut(BaseModel):
     event: GuestPortalEventOut
@@ -62,6 +64,13 @@ class GuestRsvpSubmissionBody(BaseModel):
     dietary_preference: str | None = None
     personal_wishes: str | None = None
 
+class GuestRsvpStateOut(BaseModel):
+    """What the guest already answered, so the form reopens with their choices."""
+
+    function_rsvps: list[FunctionRsvpItem]
+    dietary_preference: str | None = None
+    responded_at: datetime | None = None
+
 class GuestRoomViewOut(BaseModel):
     is_assigned: bool
     hotel_name: str | None = None
@@ -70,7 +79,24 @@ class GuestRoomViewOut(BaseModel):
     floor: str | None = None
     check_in_date: str | None = None
     check_out_date: str | None = None
-    hospitality_phone: str | None = "+91 98290 12345"
+    hospitality_phone: str | None = None
+
+class GuestPickupViewOut(BaseModel):
+    """The car ShadiVyaha is sending, once the travel desk has assigned it."""
+
+    is_assigned: bool
+    #: False when the guest is arranging their own transport.
+    needs_vehicle: bool = True
+    driver_name: str | None = None
+    driver_phone: str | None = None
+    driver_languages: list[str] = []
+    vehicle_number: str | None = None
+    vehicle_model: str | None = None
+    pickup_point: str | None = None
+    placard_text: str | None = None
+    arrival_date: str | None = None
+    arrival_time: str | None = None
+
 
 class GuestDocumentUploadBody(BaseModel):
     file_name: str

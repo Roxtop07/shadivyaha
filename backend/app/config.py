@@ -47,16 +47,48 @@ class Settings(BaseSettings):
     otp_resend_cooldown_seconds: int = 60
     otp_dev_echo: bool = True
 
+    #: Requests per minute per client IP on the unauthenticated auth endpoints.
+    auth_rate_limit_per_minute: int = 10
+
+    # -- first start ----------------------------------------------------------
+    #: On a database with no staff at all, create the company and its master
+    #: (owner) account from these. Ignored once any staff account exists.
+    bootstrap_org_name: str = "ShadiVyaha"
+    bootstrap_owner_email: str = ""
+    bootstrap_owner_password: str = ""
+    bootstrap_owner_name: str = "Master"
+
+    # -- public links -------------------------------------------------------
+    #: Base URL of the deployed frontend; used in links sent to guests.
+    public_app_url: str = "https://shadivyaha.netlify.app"
+
     # -- notifications ------------------------------------------------------
     whatsapp_provider: WhatsAppProvider = "mock"
     notification_webhook_token: str = "dev-webhook-token-change-me"
     whatsapp_webhook_verify_token: str = "shaddi_vivah_verify_token_2026"
+    #: Meta app secret; signs every webhook POST (``X-Hub-Signature-256``).
+    whatsapp_app_secret: str = ""
 
     # Meta WhatsApp Cloud API (Graph API)
     whatsapp_cloud_api_token: str = ""
     whatsapp_cloud_phone_number_id: str = ""
     whatsapp_cloud_business_account_id: str = ""
-    whatsapp_cloud_base_url: str = "https://graph.facebook.com/v20.0"
+    whatsapp_cloud_base_url: str = "https://graph.facebook.com/v25.0"
+
+    # Approved Meta message templates. WhatsApp only delivers business-started
+    # messages as templates, so reminders/alerts use these when set.
+    #: Body variables {{1}} guest name, {{2}} couple, {{3}} dates, {{4}} portal link.
+    whatsapp_rsvp_template: str = ""
+    #: {{1}} guest name, {{2}} couple, {{3}} hotel, {{4}} room, {{5}} check-in date.
+    whatsapp_room_template: str = ""
+    #: {{1}} guest name, {{2}} couple, {{3}} driver, {{4}} driver phone, {{5}} vehicle, {{6}} meeting point.
+    whatsapp_pickup_template: str = ""
+    #: Meta *authentication* template for guest login codes (body {{1}} = code,
+    #: with a copy-code button). Without it guests cannot sign in.
+    whatsapp_otp_template: str = ""
+    whatsapp_template_language: str = "en"
+    #: Public https base of this API, shown as the webhook URL to paste into Meta.
+    public_api_url: str = ""
 
     interakt_api_key: str = ""
     interakt_base_url: str = "https://api.interakt.ai/v1/public"
@@ -95,6 +127,15 @@ class Settings(BaseSettings):
         description="Days-before-event on which RSVP reminders fire, per event override in DB.",
     )
 
+    @field_validator("database_url")
+    @classmethod
+    def _async_driver(cls, v: str) -> str:
+        # Hosts (Render, Railway, Heroku) hand out postgres:// URLs; the app needs asyncpg.
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+asyncpg://" + v[len(prefix):]
+        return v
+
     @field_validator("cors_origins")
     @classmethod
     def _strip_origins(cls, v: str) -> str:
@@ -114,6 +155,56 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.app_env.lower() in {"production", "prod"}
+
+    def portal_login_url(self, event_ref: object) -> str:
+        """Guest sign-in link for one wedding (its code or id) on the website."""
+        return f"{self.public_app_url.rstrip('/')}/signin?event={event_ref}"
+
+    def whatsapp_problems(self) -> list[str]:
+        """Why WhatsApp messages would not reach guests. Empty means ready."""
+        problems: list[str] = []
+        if self.whatsapp_provider == "mock":
+            problems.append("WHATSAPP_PROVIDER is 'mock': messages are only logged, never sent")
+        if self.whatsapp_provider in {"cloud_api", "meta"}:
+            if not self.whatsapp_cloud_api_token:
+                problems.append("WHATSAPP_CLOUD_API_TOKEN is not set")
+            if not self.whatsapp_cloud_phone_number_id:
+                problems.append("WHATSAPP_CLOUD_PHONE_NUMBER_ID is not set")
+            if not self.whatsapp_app_secret:
+                problems.append("WHATSAPP_APP_SECRET is not set (needed to trust incoming replies)")
+            if not self.whatsapp_otp_template:
+                problems.append("WHATSAPP_OTP_TEMPLATE is not set: guests cannot receive login codes")
+            if not self.whatsapp_rsvp_template:
+                problems.append("WHATSAPP_RSVP_TEMPLATE is not set: reminders reach only guests who messaged in the last 24h")
+        return problems
+
+    def production_problems(self) -> list[str]:
+        """Settings that are unsafe to run in production. Empty means OK."""
+        defaults = type(self).model_fields
+        problems: list[str] = []
+        for name in (
+            "jwt_secret",
+            "notification_webhook_token",
+            "whatsapp_webhook_verify_token",
+        ):
+            if getattr(self, name) == defaults[name].default:
+                problems.append(f"{name.upper()} is still the development default")
+        if len(self.jwt_secret) < 32:
+            problems.append("JWT_SECRET must be at least 32 characters")
+        if self.debug:
+            problems.append("DEBUG must be false")
+        if self.otp_dev_echo:
+            problems.append("OTP_DEV_ECHO must be false")
+        if "*" in self.cors_origin_list:
+            problems.append("CORS_ORIGINS must list explicit origins, not *")
+        if self.bootstrap_owner_password and len(self.bootstrap_owner_password) < 12:
+            problems.append("BOOTSTRAP_OWNER_PASSWORD must be at least 12 characters")
+        # Real WhatsApp without the app secret would trust unsigned replies.
+        if self.whatsapp_provider in {"cloud_api", "meta"} and not self.whatsapp_app_secret:
+            problems.append("WHATSAPP_APP_SECRET is not set (needed to trust incoming replies)")
+        # The rest of WhatsApp setup is reported (startup log, Inbox banner), not
+        # fatal: staff can work while Meta reviews the templates.
+        return problems
 
 
 @lru_cache

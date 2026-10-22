@@ -10,6 +10,8 @@ call the functions here.
 
 from __future__ import annotations
 
+from app.config import settings
+
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -171,7 +173,7 @@ async def send_otp(
         db,
         row,
         rendered_variables=[code or ""],
-        template_name=rendered.provider_template_name,
+        template_name=settings.whatsapp_otp_template or rendered.provider_template_name,
         quick_replies=[],
         footer=rendered.footer,
         body_override=rendered.body,

@@ -5,10 +5,20 @@ from __future__ import annotations
 import uuid
 from datetime import date, datetime, timezone
 import logging
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
-from app.deps import DbSession
+from app.config import settings
+from app.deps import (
+    CurrentEvent,
+    DbSession,
+    get_event_for_principal,
+    require_coordinator,
+    require_hospitality,
+    require_owner,
+    require_staff,
+)
 from app.models.enums import (
     DriveArrangement,
     MessageDirection,
@@ -25,10 +35,32 @@ from app.models.notification import NotificationMessage
 from app.models.venue import EventVenue, RoomAllocation
 from app.schemas.guest import GuestCreate, GuestOut, GuestUpdate, ImportGuestsRequest
 from app.schemas.notification import NotificationMessageOut
+from app.services.phone import InvalidPhoneNumber, normalise_phone
+from app.services.notifications.automation import (
+    send_rsvp_reminder,
+    send_automated_whatsapp_message,
+)
 
 logger = logging.getLogger("shaddi_vivah")
 
-router = APIRouter(prefix="/api/v1/admin/events/{event_id}/guests", tags=["admin_guests"])
+
+def _phone_or_422(raw: str) -> str:
+    """E.164 phone, the form OTP login looks up; 422 if it isn't a phone number."""
+    try:
+        phone = normalise_phone(raw)
+    except InvalidPhoneNumber as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=f"Invalid phone number: {raw}"
+        ) from exc
+    if not phone:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Phone number is required")
+    return phone
+
+router = APIRouter(
+    prefix="/api/v1/admin/events/{event_id}/guests",
+    tags=["admin_guests"],
+    dependencies=[Depends(require_staff), Depends(get_event_for_principal)],
+)
 
 @router.get("", response_model=list[GuestOut])
 async def list_guests(
@@ -93,7 +125,12 @@ async def list_guests(
 
     return result
 
-@router.post("", response_model=GuestOut, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    response_model=GuestOut,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_coordinator)],
+)
 async def create_guest(
     event_id: uuid.UUID,
     body: GuestCreate,
@@ -112,9 +149,6 @@ async def create_guest(
                     pass
         except Exception:
             pass
-    if not travel_date:
-        travel_date = date(2026, 8, 22)
-
     # Mode parsing
     raw_mode = (body.mode or "flight").lower().strip()
     mode = TransportMode.FLIGHT
@@ -137,10 +171,10 @@ async def create_guest(
         event_id=event_id,
         full_name=body.full_name.strip(),
         pax=max(body.pax, 1),
-        phone=body.phone.strip(),
-        side=body.side or "Groom Side",
+        phone=_phone_or_422(body.phone),
+        side=body.side or None,
         is_vip=body.is_vip,
-        city=body.city or "New Delhi",
+        city=body.city or None,
         elders_count=body.elders_count,
         children_count=body.children_count,
         dietary_preference=body.dietary_preference,
@@ -154,25 +188,27 @@ async def create_guest(
     db.add(guest)
     await db.flush()
 
-    trip = GuestTrip(
-        event_id=event_id,
-        guest_id=guest.id,
-        direction=TripDirection.ARRIVAL,
-        travel_date=travel_date,
-        scheduled_time_text=body.arrival_time or "12:00 PM",
-        mode=mode,
-        origin_city=body.city or "New Delhi",
-        drive_arrangement=drive_arrangement,
-        pax_travelling=body.pax,
-        carrier=body.carrier,
-        service_number=body.service_number,
-        self_reported=False,
-        is_confirmed=False,
-    )
-    db.add(trip)
-    await db.flush()
-
-    guest.primary_arrival_trip_id = trip.id
+    # Only record an arrival the coordinator actually gave us: an invented date
+    # would put a fake pickup on the travel desk's board.
+    if travel_date:
+        trip = GuestTrip(
+            event_id=event_id,
+            guest_id=guest.id,
+            direction=TripDirection.ARRIVAL,
+            travel_date=travel_date,
+            scheduled_time_text=body.arrival_time or None,
+            mode=mode,
+            origin_city=body.city or None,
+            drive_arrangement=drive_arrangement,
+            pax_travelling=body.pax,
+            carrier=body.carrier,
+            service_number=body.service_number,
+            self_reported=False,
+            is_confirmed=False,
+        )
+        db.add(trip)
+        await db.flush()
+        guest.primary_arrival_trip_id = trip.id
     await db.commit()
 
     # Re-fetch with eager loaded relationships
@@ -189,7 +225,7 @@ async def create_guest(
     loaded_guest = (await db.execute(stmt)).scalar_one()
     return GuestOut.model_validate(loaded_guest)
 
-@router.patch("/{guest_id}", response_model=GuestOut)
+@router.patch("/{guest_id}", response_model=GuestOut, dependencies=[Depends(require_hospitality)])
 async def update_guest(
     event_id: uuid.UUID,
     guest_id: uuid.UUID,
@@ -203,6 +239,9 @@ async def update_guest(
             selectinload(Guest.primary_arrival_trip),
             selectinload(Guest.rsvps),
             selectinload(Guest.members),
+            selectinload(Guest.room_allocations)
+            .selectinload(RoomAllocation.event_venue)
+            .selectinload(EventVenue.venue),
         )
         .where(Guest.event_id == event_id, Guest.id == guest_id)
     )
@@ -211,14 +250,29 @@ async def update_guest(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Guest not found")
 
     update_dict = body.model_dump(exclude_unset=True)
+    if update_dict.get("phone") is not None:
+        update_dict["phone"] = _phone_or_422(update_dict["phone"])
     for k, v in update_dict.items():
         setattr(guest, k, v)
 
     await db.commit()
     await db.refresh(guest)
-    return GuestOut.model_validate(guest)
 
-@router.post("/import")
+    # Extract assigned room if any
+    assigned_room = None
+    assigned_hotel = None
+    if guest.room_allocations:
+        alloc = guest.room_allocations[0]
+        assigned_room = alloc.room_label
+        if alloc.event_venue and alloc.event_venue.venue:
+            assigned_hotel = alloc.event_venue.venue.name
+
+    out = GuestOut.model_validate(guest)
+    out.assigned_room_number = assigned_room
+    out.assigned_hotel_name = assigned_hotel
+    return out
+
+@router.post("/import", dependencies=[Depends(require_coordinator)])
 async def import_guests(
     event_id: uuid.UUID,
     body: ImportGuestsRequest,
@@ -230,18 +284,23 @@ async def import_guests(
     
     for idx, row in enumerate(body.rows):
         try:
-            phone = str(row.get("phone") or f"+9199000{1000 + idx}")
-            full_name = str(row.get("full_name") or f"Imported Guest {idx + 1}")
+            # Never invent a phone number: messages would reach a stranger.
+            phone = normalise_phone(str(row.get("phone") or ""))
+            if not phone:
+                raise ValueError("missing phone number")
+            full_name = str(row.get("full_name") or "").strip()
+            if not full_name:
+                raise ValueError("missing guest name")
             
             try:
                 pax = int(row.get("pax") or 1)
             except (ValueError, TypeError):
                 pax = 1
                 
-            side = str(row.get("side") or "Groom Side")
+            side = str(row.get("side") or "").strip() or None
             vip_val = row.get("is_vip")
             is_vip = vip_val in (True, 1, "1", "true", "TRUE", "yes", "YES", "Yes")
-            city = str(row.get("origin_city") or "New Delhi")
+            city = str(row.get("origin_city") or "").strip() or None
 
             try:
                 elders_count = int(row.get("elders_count") or 0)
@@ -269,9 +328,6 @@ async def import_guests(
                             break
                         except ValueError:
                             pass
-            if not travel_date:
-                travel_date = date(2026, 8, 22)
-
             # Safe transport mode parsing
             raw_mode = str(row.get("mode") or "flight").lower().strip()
             mode = TransportMode.FLIGHT
@@ -290,76 +346,110 @@ async def import_guests(
             elif "chauffeur" in raw_drive:
                 drive_arrangement = DriveArrangement.CHAUFFEUR
 
-            guest = Guest(
-                event_id=event_id,
-                full_name=full_name,
-                pax=max(pax, 1),
-                phone=phone,
-                side=side,
-                is_vip=is_vip,
-                city=city,
-                elders_count=elders_count,
-                children_count=children_count,
-                luggage_details=str(row.get("luggage_details") or "") if row.get("luggage_details") else None,
-                preferences=str(row.get("preferences") or "") if row.get("preferences") else None,
-                overall_rsvp_status=RsvpStatus.PENDING,
-                portal_enabled=True,
-                needs_accommodation=True,
-                needs_pickup=True,
-            )
-            db.add(guest)
-            await db.flush()
+            # Savepoint per row: a bad row (e.g. duplicate phone) can't poison the batch.
+            async with db.begin_nested():
+                guest = Guest(
+                    event_id=event_id,
+                    full_name=full_name,
+                    pax=max(pax, 1),
+                    phone=phone,
+                    side=side,
+                    is_vip=is_vip,
+                    city=city,
+                    elders_count=elders_count,
+                    children_count=children_count,
+                    luggage_details=str(row.get("luggage_details") or "") if row.get("luggage_details") else None,
+                    preferences=str(row.get("preferences") or "") if row.get("preferences") else None,
+                    overall_rsvp_status=RsvpStatus.PENDING,
+                    portal_enabled=True,
+                    needs_accommodation=True,
+                    needs_pickup=True,
+                )
+                db.add(guest)
+                await db.flush()
 
-            # Add arrival trip
-            trip = GuestTrip(
-                event_id=event_id,
-                guest_id=guest.id,
-                direction=TripDirection.ARRIVAL,
-                travel_date=travel_date,
-                scheduled_time_text=str(row.get("arrival_time") or "12:00 PM"),
-                mode=mode,
-                origin_city=city,
-                drive_arrangement=drive_arrangement,
-                pax_travelling=pax,
-                self_reported=False,
-                is_confirmed=False,
-            )
-            db.add(trip)
-            await db.flush()
-            guest.primary_arrival_trip_id = trip.id
+                # Arrival trip only when the sheet gives a date (see create_guest).
+                if travel_date:
+                    trip = GuestTrip(
+                        event_id=event_id,
+                        guest_id=guest.id,
+                        direction=TripDirection.ARRIVAL,
+                        travel_date=travel_date,
+                        scheduled_time_text=str(row.get("arrival_time") or "") or None,
+                        mode=mode,
+                        origin_city=city,
+                        drive_arrangement=drive_arrangement,
+                        pax_travelling=pax,
+                        self_reported=False,
+                        is_confirmed=False,
+                    )
+                    db.add(trip)
+                    await db.flush()
+                    guest.primary_arrival_trip_id = trip.id
             imported_count += 1
+        except IntegrityError:
+            errors.append(f"Row {idx + 1}: this phone number is already on the guest list")
         except Exception as err:
-            logger.exception("guest.import_row_error: %s", str(err))
-            errors.append(f"Row {idx + 1}: {str(err)}")
+            # No row content in logs: it holds guests' names and phone numbers.
+            logger.warning("guest.import_row_error row=%s type=%s", idx + 1, type(err).__name__)
+            errors.append(f"Row {idx + 1}: {err}")
 
     await db.commit()
     return {"imported": imported_count, "errors": errors}
 
-@router.post("/{guest_id}/remind", response_model=NotificationMessageOut)
+@router.post(
+    "/{guest_id}/remind",
+    response_model=NotificationMessageOut,
+    dependencies=[Depends(require_coordinator)],
+)
 async def send_guest_reminder(
     event_id: uuid.UUID,
     guest_id: uuid.UUID,
+    event: CurrentEvent,
     db: DbSession,
 ) -> NotificationMessageOut:
     """Send WhatsApp reminder to a specific guest."""
-    guest = (await db.execute(select(Guest).where(Guest.id == guest_id))).scalar_one_or_none()
+    guest = (
+        await db.execute(select(Guest).where(Guest.id == guest_id, Guest.event_id == event_id))
+    ).scalar_one_or_none()
     if not guest:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Guest not found")
 
-    notif = NotificationMessage(
-        event_id=event_id,
-        guest_id=guest.id,
-        to_phone=guest.phone,
-        direction=MessageDirection.OUTBOUND,
-        channel=NotificationChannel.WHATSAPP,
-        purpose=NotificationPurpose.RSVP_REMINDER,
-        status=MessageStatus.DELIVERED,
-        body=f"Namaste {guest.full_name}! Reminder regarding Aarav & Ananya's wedding. Please confirm your attendance: https://shaddivivah.app/portal/home",
-    )
-    db.add(notif)
-    await db.commit()
-    await db.refresh(notif)
-    
+    # Send through the configured WhatsApp provider; the log row records the
+    # provider's real result rather than assuming delivery.
+    result = await send_rsvp_reminder(db, event, guest)
+    notif = await db.get(NotificationMessage, uuid.UUID(result["message_id"]))
+    if notif is None or notif.status == MessageStatus.FAILED:
+        reason = (notif.error_message if notif else None) or "Please try again."
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=f"WhatsApp did not accept the reminder. {reason}",
+        )
+
     out = NotificationMessageOut.model_validate(notif)
     out.guest_name = guest.full_name
     return out
+
+
+@router.delete(
+    "/{guest_id}",
+    status_code=status.HTTP_200_OK,
+    dependencies=[Depends(require_owner)],
+)
+async def delete_guest(
+    event_id: uuid.UUID,
+    guest_id: uuid.UUID,
+    db: DbSession,
+) -> dict:
+    """Delete a guest from the wedding. Super Admin (owner) only."""
+    guest = (
+        await db.execute(select(Guest).where(Guest.id == guest_id, Guest.event_id == event_id))
+    ).scalar_one_or_none()
+    if not guest:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Guest not found")
+
+    deleted_name = guest.full_name
+    await db.delete(guest)
+    await db.commit()
+    return {"success": True, "deleted_guest_id": str(guest_id), "guest_name": deleted_name}
+

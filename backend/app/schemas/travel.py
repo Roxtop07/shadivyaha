@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import uuid
 from datetime import date, datetime
-from pydantic import BaseModel
-from app.models.enums import PickupStatus, TransportMode
+from pydantic import BaseModel, Field
+from app.models.enums import DriveArrangement, PickupStatus, TransportMode
 from app.schemas.common import ORMModel
 
 class PickupSopItemOut(BaseModel):
@@ -41,11 +41,37 @@ class PickupOut(BaseModel):
     assigned_coordinator_name: str | None = None
     is_vip: bool = False
     special_requirements: str | None = None
+    drive_arrangement: DriveArrangement | None = None
+    pickup_point: str | None = None
+    #: Couple / family name shown on the driver's welcome placard.
+    placard_text: str = ""
+    vehicle_id: str | None = None
+    driver_id: str | None = None
+    vehicle_model: str | None = None
+    vehicle_capacity: int | None = None
+    driver_languages: list[str] = []
     sop_checklist: list[PickupSopItemOut] = []
 
 class ToggleSopRequest(BaseModel):
+    """Who ticked the step comes from the signed-in staff token, not the request."""
+
     is_checked: bool
-    staff_name: str | None = "Coordinator"
+
+class AssignChauffeurRequest(BaseModel):
+    """Pick a car and driver from the vehicle master, or type them in.
+
+    With ``vehicle_id`` the car's details (and its regular driver, unless
+    ``driver_id`` or a typed driver is given) are copied onto the pickup.
+    """
+
+    vehicle_id: uuid.UUID | None = None
+    driver_id: uuid.UUID | None = None
+    driver_name: str | None = Field(default=None, min_length=2, max_length=160)
+    driver_phone: str | None = Field(default=None, min_length=6, max_length=24)
+    vehicle_number: str | None = Field(default=None, max_length=24)
+    pickup_point: str | None = Field(default=None, max_length=200)
+    #: Name on the welcome placard; defaults to the couple / family name.
+    placard_text: str | None = Field(default=None, max_length=200)
 
 class UpdatePickupStatusRequest(BaseModel):
     status: PickupStatus

@@ -20,6 +20,8 @@ class StaffRole(StrEnum):
     COORDINATOR = "coordinator"
     HOSPITALITY = "hospitality"
     VENDOR_MANAGER = "vendor_manager"
+    #: A department team member (decor, catering, photo...): tasks and timeline only.
+    DEPARTMENT_STAFF = "department_staff"
 
 
 class Principal(StrEnum):
@@ -52,6 +54,8 @@ ROLE_SCOPES: dict[StaffRole, list[Scope]] = {
     StaffRole.COORDINATOR: [Scope.COORDINATOR, Scope.HOSPITALITY],
     StaffRole.HOSPITALITY: [Scope.HOSPITALITY],
     StaffRole.VENDOR_MANAGER: [Scope.VENDOR_MANAGER],
+    # No scopes: reads only what the principal guard lets through (tasks, timeline, departments).
+    StaffRole.DEPARTMENT_STAFF: [],
 }
 
 
@@ -299,3 +303,27 @@ class CustomFieldType(StrEnum):
     DATE = "date"
     SINGLE_CHOICE = "single_choice"
     MULTI_CHOICE = "multi_choice"
+
+
+class TaskStatus(StrEnum):
+    TODO = "todo"
+    IN_PROGRESS = "in_progress"
+    BLOCKED = "blocked"
+    DONE = "done"
+
+
+class TaskPriority(StrEnum):
+    """URGENT and HIGH tasks are "important": they show on the wedding timeline."""
+
+    URGENT = "urgent"
+    HIGH = "high"
+    NORMAL = "normal"
+    LOW = "low"
+
+
+class ProcurementStatus(StrEnum):
+    REQUESTED = "requested"
+    QUOTED = "quoted"
+    ORDERED = "ordered"
+    DELIVERED = "delivered"
+    CANCELLED = "cancelled"
