@@ -74,7 +74,7 @@ export default function GuestsPage() {
   const [actionBusyId, setActionBusyId] = useState<string | null>(null)
   const [bulkBusy, setBulkBusy] = useState(false)
   const [roomModalGuest, setRoomModalGuest] = useState<{ id: string; name: string; currentRoom?: string } | null>(null)
-  const [selectedBlock, setSelectedBlock] = useState('Rambagh Palace Jaipur')
+  const [selectedBlock, setSelectedBlock] = useState('')
   const [selectedRoomNumber, setSelectedRoomNumber] = useState('101')
   const [selectedRoomType, setSelectedRoomType] = useState('Deluxe Palace Room')
   const [allocatingRoom, setAllocatingRoom] = useState(false)
@@ -190,6 +190,11 @@ export default function GuestsPage() {
   async function handleAllocateRoomSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!roomModalGuest) return
+    // Never allot a room in a hotel that was not added for this wedding.
+    if (venues.length === 0 || !selectedBlock) {
+      setNotice({ type: 'error', text: 'Add a hotel under Hospitality & Rooms before allotting rooms.' })
+      return
+    }
     setAllocatingRoom(true)
     try {
       const res = await fetch('/api/guests/allocate', {
@@ -551,7 +556,7 @@ export default function GuestsPage() {
                         <button
                           type="button"
                           onClick={() => {
-                            const defaultVenueName = g.room?.block || venues[0]?.name || 'Rambagh Palace Jaipur'
+                            const defaultVenueName = g.room?.block || venues[0]?.name || ''
                             setRoomModalGuest({ id: g.id, name: g.name, currentRoom: `${g.room?.block} ${g.room?.number}` })
                             setSelectedBlock(defaultVenueName)
                             setSelectedRoomNumber(g.room?.number || '101')
@@ -567,7 +572,7 @@ export default function GuestsPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        const defaultVenueName = venues[0]?.name || 'Rambagh Palace Jaipur'
+                        const defaultVenueName = venues[0]?.name || ''
                         const v = venues.find((vn) => vn.name === defaultVenueName) || venues[0]
                         const vRooms = v?.rooms || []
                         const occ = new Set(allocations.filter((a) => a.event_venue_id === v?.id || a.venue_name === v?.name).map((a) => a.room_number))
@@ -873,11 +878,9 @@ export default function GuestsPage() {
                       </option>
                     ))
                   ) : (
-                    <>
-                      <option value="Rambagh Palace Jaipur">Rambagh Palace Jaipur</option>
-                      <option value="Palace Wing">The Oberoi Udaivilas — Palace Wing</option>
-                      <option value="Lake Wing">Taj Jai Mahal Palace — Lake Wing</option>
-                    </>
+                    <option value="" disabled>
+                      No hotels yet: add one under Hospitality &amp; Rooms
+                    </option>
                   )}
                 </select>
               </div>

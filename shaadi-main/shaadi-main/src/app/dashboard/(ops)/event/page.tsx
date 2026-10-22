@@ -194,33 +194,13 @@ export default function EventPage() {
     else setLoading(true)
 
     try {
-      // 1. Try backendClient first
+      // Only the backend's data: no demo fallback.
       let currentEv: EventData | null = activeWeddingId ? await backendClient.admin.getEvent(activeWeddingId).catch(() => null) : null
       const eventsList = await backendClient.admin.getEvents().catch(() => [])
       if (Array.isArray(eventsList) && eventsList.length > 0) {
         setAllEvents(eventsList)
         if (!currentEv) {
           currentEv = eventsList[0]
-        }
-      }
-
-      // 2. Fetch full details from database API route (/api/weddings)
-      if (!currentEv || !currentEv.functions || currentEv.functions.length === 0) {
-        const res = await fetch(`/api/weddings?weddingId=${activeWeddingId || ''}&details=true`).catch(() => null)
-        if (res && res.ok) {
-          const dbData = await res.json()
-          if (dbData.wedding) {
-            currentEv = {
-              ...dbData.wedding,
-              ...(currentEv || {}),
-              functions: (currentEv?.functions && currentEv.functions.length > 0) ? currentEv.functions : dbData.wedding.functions,
-              groom_family: currentEv?.groom_family || dbData.wedding.groom_family,
-              bride_family: currentEv?.bride_family || dbData.wedding.bride_family,
-              venues: currentEv?.venues || dbData.wedding.venues,
-              stats: dbData.wedding.stats,
-              invitee_breakdown: currentEv?.invitee_breakdown || dbData.wedding.invitee_breakdown,
-            }
-          }
         }
       }
 
@@ -266,29 +246,6 @@ export default function EventPage() {
         status: (editForm.status || 'planning').toLowerCase(),
       })
 
-      await fetch('/api/weddings', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: editForm.id,
-          name: editForm.name.trim(),
-          code: editForm.code.trim().toUpperCase(),
-          bride_name: editForm.bride_name.trim(),
-          groom_name: editForm.groom_name.trim(),
-          hashtag: editForm.hashtag.trim(),
-          primary_city: editForm.primary_city.trim(),
-          start_date: editForm.start_date,
-          end_date: editForm.end_date,
-          expected_guest_count: Number(editForm.expected_guest_count) || 200,
-          hospitality_contact_phone: editForm.hospitality_contact_phone.trim(),
-          status: editForm.status,
-        }),
-      }).catch(() => null)
-
-      setFeedback({
-        type: 'success',
-        message: `Wedding details for "${res.name}" updated successfully.`,
-      })
       setShowEditModal(false)
       await loadEventData(true)
     } catch (err: any) {
@@ -826,7 +783,21 @@ export default function EventPage() {
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-[#E5E0E2] bg-[#FFF9F9] p-10 text-center">
-          <p className="text-sm text-[#7D7992]">No wedding event found.</p>
+          <p className="text-base font-semibold text-[#281327]">No weddings yet</p>
+          <p className="mx-auto mt-1 max-w-md text-sm text-[#7D7992]">
+            {can('wedding.manage')
+              ? 'Create the first wedding to start adding guests, rooms, travel and the timeline.'
+              : 'The master has not added you to a wedding yet.'}
+          </p>
+          {can('wedding.manage') && (
+            <button
+              type="button"
+              onClick={() => setShowCreateModal(true)}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D97387] to-[#C45A6F] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:opacity-95"
+            >
+              + Create your first wedding
+            </button>
+          )}
         </div>
       )}
 
